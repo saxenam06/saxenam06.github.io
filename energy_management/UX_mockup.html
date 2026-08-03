@@ -98,6 +98,12 @@ body{
   flex:1;min-width:0;
 }
 .topbar-title .stream{color:var(--ink-4)}
+.topbar-personas{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+.topbar-personas .tp-label{
+  font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;white-space:nowrap;
+}
+.topbar-personas .personas{flex-wrap:nowrap;padding:0}
 .topbar-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .tb-btn{
   font-family:var(--mono);font-size:11px;color:var(--ink-2);
@@ -502,6 +508,10 @@ body{
     <div class="topbar-title">
       Agentic Energy Intelligence<span id="tbStream" class="stream"></span>
     </div>
+    <div class="topbar-personas" id="personaGroup" style="display:none">
+      <span class="tp-label">Active personas</span>
+      <div class="personas" id="personaList"></div>
+    </div>
     <div class="topbar-right">
       <button class="tb-btn">+ New session</button>
       <div class="pill" id="enginePill"><span class="dot"></span><span id="engineTxt">connecting</span></div>
@@ -526,10 +536,6 @@ body{
           <div class="session">ses-4f2a91c8</div>
         </div>
 
-        <div class="rail-group" id="personaGroup" style="display:none">
-          <div class="rail-label">Active personas</div>
-          <div class="personas" id="personaList"></div>
-        </div>
       </div>
 
       <div>
@@ -883,7 +889,7 @@ function render(){
 
   /* personas rail */
   const pg=$("#personaGroup");
-  pg.style.display = S.personas.length?"block":"none";
+  pg.style.display = S.personas.length?"flex":"none";
   $("#personaList").innerHTML = S.personas.map(p=>
     `<span class="p-chip" style="color:${M(p).color};background:${M(p).soft};border-color:${M(p).line}">${M(p).ico} ${p}</span>`).join("");
 
