@@ -881,9 +881,10 @@ const $ = s => document.querySelector(s);
    scroll position and makes static regions (the hero ring, the plots) flicker. */
 function setHTML(sel, html){
   const el = $(sel);
-  if(!el || el.__last === html) return;
+  if(!el || el.__last === html) return false;
   el.__last = html;
   el.innerHTML = html;
+  return true;
 }
 const M = p => PERSONA_META[p] || PERSONA_META.supervisor;
 
@@ -1350,9 +1351,25 @@ function toggleCount(sel,v){
   if(v==null){el.style.display="none";} else {el.style.display="inline";el.textContent=v;}
 }
 
-function panelScroll(where){
-  const pb=$("#panelBody"); if(!pb) return;
-  pb.scrollTo({top: where==="top" ? 0 : pb.scrollHeight, behavior:"smooth"});
+/* Hand-driven scroll rather than behavior:"smooth". The native one lands in
+   ~400 ms whatever the distance, so a long read of the signal stack became
+   a jump followed by a stare. This glides over the full duration instead —
+   slow, but never idle. */
+let scrollAnim = null;
+function panelScroll(where, dur){
+  const pb = $("#panelBody"); if(!pb) return;
+  const max  = Math.max(0, (pb.scrollHeight||0) - (pb.clientHeight||0));
+  const from = pb.scrollTop || 0;
+  const to   = where === "top" ? 0 : max;
+  if(scrollAnim) cancelAnimationFrame(scrollAnim);
+  if(!dur || from === to){ pb.scrollTop = to; return; }
+  const t0 = performance.now();
+  (function step(now){
+    const k = Math.min(1, (now - t0) / dur);
+    const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;   /* easeInOutQuad */
+    pb.scrollTop = from + (to - from) * e;
+    scrollAnim = k < 1 ? requestAnimationFrame(step) : null;
+  })(t0);
 }
 
 function paintTabs(){
@@ -1361,9 +1378,11 @@ function paintTabs(){
   if(S.tab==="kpis")       html = S.badges.kpi ? kpiPanel()   : `<div class="empty">No safety summary yet</div>`;
   else if(S.tab==="plots") html = S.badges.plot? plotsPanel() : `<div class="empty">No signals yet</div>`;
   else                     html = personaPanel(S.feedN);
-  setHTML("#panelBody", html);
+  /* Only reset the scroll when the panel content actually changed — otherwise
+     a no-op render would yank an in-flight scroll animation back to the top. */
+  const changed = setHTML("#panelBody", html);
   const pb=$("#panelBody");
-  if(S.tab==="personas") pb.scrollTop = pb.scrollHeight; else pb.scrollTop = 0;
+  if(changed) pb.scrollTop = S.tab==="personas" ? pb.scrollHeight : 0;
   if(S.tab==="kpis" && S.kpiAnim){ S.kpiAnim=false; countUp(); }
 }
 
@@ -1582,10 +1601,10 @@ function play(){
   at(DONE, ()=>{ S.spin=false; S.feedN=21; S.badges.pers=21; S.badges.kpi=1;
     S.log=LOG_RUN; S.nowText="Composing the final answer…"; S.steps="31 steps"; render(); });
 
-  /* let the recovered phase plane hold, then scroll the signal stack —
-     brisk on the way back up, the detail has already been shown */
-  at(DONE+1400, ()=>panelScroll("bottom"));
-  at(DONE+4200, ()=>panelScroll("top"));
+  /* Read the recovered signal stack: one continuous glide down, then straight
+     back up — no pause at either end. Slow enough to follow, never parked. */
+  at(DONE+700,  ()=>panelScroll("bottom", 2400));   /* ends DONE+3100 */
+  at(DONE+3100, ()=>panelScroll("top",    1900));   /* ends DONE+5000 */
 
   /* ── ACT 6 · the summary and the answer ───────────────────────────── */
   at(DONE+5100, ()=>moveTo('.tab[data-tab="kpis"]',600));
