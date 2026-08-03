@@ -1512,29 +1512,33 @@ function play(){
     S.feedN=1; S.personas=["supervisor"]; S.badges.pers=1; render(); });
 
   /* ── a beat on the phase plane, then over to the agent's reasoning ── */
-  const TO_TRACE = ASK + 8000;                             /* 20400 */
+  const TO_TRACE = ASK + 4600;                             /* 16000 */
   at(TO_TRACE,     ()=>moveTo('.tab[data-tab="personas"]',650));
   at(TO_TRACE+800, ()=>{ clickFx(); S.tab="personas"; render(); });
 
   /* ── ACT 3 · monitoring → diagnosis → recommendation ──────────────── */
+  /* The tab flips to Trace early, and the planning + tool_start entries fill
+     the run-up so the panel is visibly working rather than idle. Only the
+     monitor RESULT is pinned late: its payload describes sample 5, which does
+     not land until ≈19.9 s, so that beat cannot fire before then. */
   const beats=[
     /* offset, feedN, logN, steps,      subagents */
-    [1400,   4, 3,  "7 steps",  ["supervisor","monitoring"]],
-    [2800,   6, 5,  "11 steps", ["supervisor","monitoring","diagnosis"]],
-    [4200,  10, 7,  "16 steps", ["supervisor","monitoring","diagnosis"]],
-    [5600,  13, 9,  "22 steps", ["supervisor","monitoring","diagnosis","recommendation"]],
-    [7000,  15, 11, "25 steps", ["supervisor","monitoring","diagnosis","recommendation"]]
+    [ 1600,  2,  2,  "5 steps",  ["supervisor"]],
+    [ 2800,  3,  3,  "6 steps",  ["supervisor","monitoring"]],
+    [ 4600,  4,  4,  "8 steps",  ["supervisor","monitoring"]],   /* monitor result */
+    [ 6000,  6,  5,  "11 steps", ["supervisor","monitoring","diagnosis"]],
+    [ 7400, 10,  7,  "16 steps", ["supervisor","monitoring","diagnosis"]],
+    [ 8800, 13,  9,  "22 steps", ["supervisor","monitoring","diagnosis","recommendation"]],
+    [10200, 15, 11, "25 steps", ["supervisor","monitoring","diagnosis","recommendation"]]
   ];
-  /* base placed so the monitor beat fires while sample 5 is still the newest
-     one on the chart — that's the sample its payload describes */
-  beats.forEach(([off,n,logN,steps,subs])=>at(TO_TRACE+1200+off,()=>{
+  beats.forEach(([off,n,logN,steps,subs])=>at(TO_TRACE+off,()=>{
     S.feedN=n; S.badges.pers=n; S.personas=subs;
     S.log=LOG_PLAN.slice(0,logN);
     S.nowText=LOG_PLAN[logN-1][1];
     S.steps=steps; render(); }));
 
   /* ── ACT 4 · the gate — and straight back to the phase plane ──────── */
-  const GATE = TO_TRACE + 9500;                            /* ≈ 35900 */
+  const GATE = TO_TRACE + 11800;                           /* ≈ 27800 */
   at(GATE, ()=>{ S.gate=true; S.bubble=null;
     /* surface the `interrupt` trace entry while the operator is deciding —
        the pause itself is the thing worth showing */
