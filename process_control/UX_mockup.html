@@ -1477,11 +1477,13 @@ function play(){
   /* The operator asks the moment the rise is unmistakable — two samples in,
      already +7.9 K and accelerating. Whole question, one pass, straight to
      send at 12.4 s. */
-  at(5200, ()=>moveTo("#composerInput",800));
-  at(6000, ()=>typeInto(QUESTION,4400));    /* ≈37 ms/char — brisker, still legible */
+  at(4800, ()=>moveTo("#composerInput",800));
+  at(5600, ()=>typeInto(QUESTION,5200));    /* ≈44 ms/char — unhurried; starts
+                                               a touch earlier so the send only
+                                               slips 400 ms */
 
   /* ── ACT 2 · send, then STAY on the phase plane ───────────────────── */
-  const ASK = 11000;                        /* typing ends ≈10400, then send */
+  const ASK = 11400;                        /* typing ends ≈10800, then send */
   at(ASK-600, ()=>moveTo(".send",450));
   at(ASK, ()=>{ clickFx();
     S.user=true; S.bubble="thinking"; S.typed="";
