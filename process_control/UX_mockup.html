@@ -1580,16 +1580,17 @@ function play(){
   at(DONE, ()=>{ S.spin=false; S.feedN=21; S.badges.pers=21; S.badges.kpi=1;
     S.log=LOG_RUN; S.nowText="Composing the final answer…"; S.steps="31 steps"; render(); });
 
-  /* let the recovered phase plane hold, then scroll the signal stack */
+  /* let the recovered phase plane hold, then scroll the signal stack —
+     brisk on the way back up, the detail has already been shown */
   at(DONE+1400, ()=>panelScroll("bottom"));
-  at(DONE+5400, ()=>panelScroll("top"));
+  at(DONE+4200, ()=>panelScroll("top"));
 
   /* ── ACT 6 · the summary and the answer ───────────────────────────── */
-  at(DONE+6500, ()=>moveTo('.tab[data-tab="kpis"]',650));
-  at(DONE+7350, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
-  at(DONE+10800,()=>{ S.bubble="answer"; S.topStream=true; render(); });
+  at(DONE+5100, ()=>moveTo('.tab[data-tab="kpis"]',600));
+  at(DONE+5900, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
+  at(DONE+8100, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
 
-  at(DONE+17500, ()=>{ if(looping) play(); });
+  at(DONE+14500, ()=>{ if(looping) play(); });
 }
 
 document.querySelectorAll(".tab").forEach(b=>{
