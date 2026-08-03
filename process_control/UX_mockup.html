@@ -1603,15 +1603,15 @@ function play(){
 
   /* Read the recovered signal stack: one continuous glide down, then straight
      back up — no pause at either end. Slow enough to follow, never parked. */
-  at(DONE+700,  ()=>panelScroll("bottom", 2400));   /* ends DONE+3100 */
-  at(DONE+3100, ()=>panelScroll("top",    1900));   /* ends DONE+5000 */
+  at(DONE+700,  ()=>panelScroll("bottom", 3400));   /* ends DONE+4100 */
+  at(DONE+4100, ()=>panelScroll("top",    2600));   /* ends DONE+6700 */
 
   /* ── ACT 6 · the summary and the answer ───────────────────────────── */
-  at(DONE+5100, ()=>moveTo('.tab[data-tab="kpis"]',600));
-  at(DONE+5900, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
-  at(DONE+8100, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
+  at(DONE+6800, ()=>moveTo('.tab[data-tab="kpis"]',600));
+  at(DONE+7600, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
+  at(DONE+9800, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
 
-  at(DONE+14500, ()=>{ if(looping) play(); });
+  at(DONE+16200, ()=>{ if(looping) play(); });
 }
 
 document.querySelectorAll(".tab").forEach(b=>{
