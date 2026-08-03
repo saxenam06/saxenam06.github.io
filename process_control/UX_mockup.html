@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZenryxAI — Agentic Process Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --canvas:#fbfbfa;
+  --rail:#f5f6f5;
+  --line:#e4e6e4;
+  --line-soft:#eeefee;
+  --ink:#1b201e;
+  --ink-2:#4c5450;
+  --ink-3:#8b938f;
+  --ink-4:#a9b0ac;
+  --accent:#2f9e79;
+  --accent-soft:#e6f2ee;
+  --accent-line:#bcdfd2;
+  --amber:#c8791f;
+  --amber-soft:#fbf1e3;
+  --amber-line:#eed9b8;
+  --danger:#c0392b;
+  --danger-soft:#fbeceb;
+  --danger-line:#f0cdc8;
+  --bolt:#e2622b;
+  --user-bubble:#dcebe6;
+  --user-line:#c3ddd4;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  background:#e8eae9;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;
+  padding:22px 18px 60px;
+  gap:16px;
+}
+
+/* ---------- state switcher (outside the mock) ---------- */
+.switcher{
+  position:sticky;top:10px;z-index:50;
+  display:flex;gap:4px;background:#fff;padding:4px;border-radius:8px;
+  border:1px solid #d3d7d5;font-family:var(--mono);font-size:11px;
+  box-shadow:0 4px 14px -6px rgba(20,30,26,.35);flex-wrap:wrap;justify-content:center;
+}
+.switcher .sep{width:1px;background:#e0e3e1;margin:4px 3px}
+.switcher .play{background:var(--ink);color:#fff}
+.switcher .play:hover{background:#000}
+.switcher button{
+  font:inherit;border:0;background:transparent;color:var(--ink-2);
+  padding:6px 12px;border-radius:5px;cursor:pointer;letter-spacing:.02em;
+}
+.switcher button:hover{background:#f1f3f2}
+.switcher button[aria-selected="true"]{background:var(--ink);color:#fff}
+.switcher button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- app frame ---------- */
+.app{
+  width:min(1440px,100%);
+  height:min(860px,calc(100vh - 118px));
+  min-height:500px;
+  background:var(--bg);
+  border:1px solid #d3d7d5;
+  border-radius:10px;
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  grid-template-columns:minmax(0,1fr);
+  box-shadow:0 12px 34px -18px rgba(20,30,26,.45),0 2px 6px rgba(20,30,26,.06);
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  display:flex;align-items:center;gap:16px;min-width:0;
+  padding:0 16px;height:56px;
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+.brand{display:flex;align-items:center;gap:9px;width:320px;flex:0 0 320px}
+.brand-mark{width:30px;height:auto;flex:0 0 30px;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-size:13.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.brand-tag{
+  font-family:var(--mono);font-size:7.5px;letter-spacing:.10em;
+  color:var(--accent);text-transform:uppercase;margin-top:3px;font-weight:500;
+}
+.topbar-title{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;
+  color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  flex:1;min-width:0;
+}
+.topbar-title .stream{color:var(--ink-4)}
+.topbar-personas{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+.topbar-personas .tp-label{
+  font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;white-space:nowrap;
+}
+.topbar-personas .personas{flex-wrap:nowrap;padding:0}
+.topbar-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.tb-btn{
+  font-family:var(--mono);font-size:11px;color:var(--ink-2);
+  border:1px solid var(--line);background:var(--bg);
+  padding:5px 10px;border-radius:5px;cursor:pointer;
+}
+.tb-btn:hover{background:var(--rail)}
+.pill{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+  display:flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:5px;border:1px solid var(--line);
+  color:var(--ink-2);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ink-4)}
+.pill.live{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.pill.live .dot{background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sim-count{font-family:var(--mono);font-size:11px;color:var(--ink-3);padding:0 2px}
+
+/* ---------- body grid ---------- */
+.body{display:grid;grid-template-columns:320px minmax(0,1fr) 400px;min-width:0;max-width:100%;min-height:0;overflow:hidden}
+
+/* ---------- left rail ---------- */
+.rail{
+  background:var(--rail);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;
+}
+/* Domain + Thread size to their content and are never squeezed — the
+   examples list below is what gives way on a short viewport. */
+.rail-scroll{flex:0 0 auto;padding:14px 0 4px}
+.rail-foot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.rail-foot .examples{flex:1 1 auto;min-height:0;overflow-y:auto}
+.rail-label{
+  font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+  color:var(--ink-4);text-transform:uppercase;padding:0 14px 7px;
+}
+.rail + .rail-label{padding-top:16px}
+.rail-group{margin-bottom:16px}
+.dom-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:6px 14px;font-size:12px;color:var(--ink-2);
+}
+.dom-row .dk{flex:0 0 auto}
+.dom-row .dv{
+  font-family:var(--mono);font-size:11px;color:var(--ink-4);
+  text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dom-row .dv.set{color:var(--ink)}
+.dom-row .dv.warn{color:var(--danger)}
+.session{
+  margin:0 12px;padding:7px 10px;background:var(--bg);
+  border:1px solid var(--line);border-radius:var(--r);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.personas{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px}
+.p-chip{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:10.5px;
+  padding:3px 8px;border-radius:20px;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:#25735a;
+}
+.examples{padding:0 12px 14px;display:flex;flex-direction:column;gap:7px}
+.ex{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r);
+  padding:8px 10px;font-size:11.5px;line-height:1.42;color:var(--ink-2);cursor:pointer;
+}
+.ex:hover{border-color:var(--accent-line);background:#fbfdfc}
+.ex .tag{color:var(--ink-4);font-family:var(--mono);font-size:10px}
+
+/* ---------- center ---------- */
+.center{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--canvas)}
+.thread{flex:1 1 0;min-height:0;overflow-y:auto;padding:26px 30px 8px;display:flex;flex-direction:column;gap:16px}
+.thread > *{flex:0 0 auto}
+#workingSlot{flex:0 0 auto}
+.composer{flex:0 0 auto}
+
+/* hero — the four capabilities as one closed cycle */
+.hero{margin:auto;text-align:center;max-width:640px;padding-bottom:30px}
+.hero-bolt{font-size:30px;color:var(--bolt);line-height:1;margin-bottom:14px}
+.hero h1{font-size:22px;letter-spacing:-.02em;font-weight:700;margin-bottom:20px}
+
+.loop{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);
+  grid-template-rows:auto 44px auto;
+  gap:6px;align-items:center;text-align:left;
+  max-width:560px;margin:0 auto;
+}
+/* the cycle drawn as one continuous ring behind the cards — the arcs show
+   through the four gaps, so the flow reads as a circle, not a square */
+.loop .ring{
+  position:absolute;inset:-6px -4px;width:calc(100% + 8px);height:calc(100% + 12px);
+  z-index:0;pointer-events:none;overflow:visible;
+}
+.loop .ring ellipse{animation:ringFlow 14s linear infinite}
+@keyframes ringFlow{to{stroke-dashoffset:-260}}
+.cap{
+  position:relative;z-index:1;
+  border:1px solid var(--line);background:var(--bg);
+  border-radius:8px;padding:10px 12px;cursor:pointer;
+  transition:border-color .18s,background .18s;
+  height:100%;
+}
+.cap:hover{border-color:var(--accent-line);background:#fbfdfc}
+.cap-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.cap-ico{font-size:15px;line-height:1}
+.cap-n{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  width:16px;height:16px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--accent-soft);color:#25735a;border:1px solid var(--accent-line);
+}
+.cap-name{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:3px;line-height:1.3}
+.cap-desc{font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+
+/* cards sit on the ring's four corners; the hub holds the centre */
+.cap-1{grid-area:1/1/2/2}
+.cap-2{grid-area:1/3/2/4}
+.cap-3{grid-area:3/3/4/4}
+.cap-4{grid-area:3/1/4/2}
+.hub{
+  grid-area:2/2/3/3;position:relative;z-index:1;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
+}
+.hub-ring{
+  width:22px;height:22px;border-radius:50%;
+  border:1px dashed var(--accent-line);background:var(--accent-soft);
+  color:var(--accent);font-size:11px;display:grid;place-items:center;
+  animation:spin 9s linear infinite;
+}
+.hub-t{
+  font-family:var(--mono);font-size:6.5px;letter-spacing:.06em;
+  color:var(--ink-4);text-transform:uppercase;
+}
+.loop-note{display:none}
+
+@media (max-width:760px){
+  .loop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:7px}
+  .cap{grid-area:auto!important}
+  .cap-1{order:1}.cap-2{order:2}.cap-3{order:3}.cap-4{order:4}
+  .loop .ring,.hub{display:none}
+  .loop-note{
+    display:block;margin-top:10px;text-align:center;
+    font-family:var(--mono);font-size:10px;color:var(--accent);
+  }
+}
+
+/* messages */
+.msg{display:flex;gap:10px;max-width:680px}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{
+  width:22px;height:22px;flex:0 0 22px;border-radius:5px;
+  display:grid;place-items:center;font-size:10px;
+  border:1px solid var(--line);background:var(--bg);margin-top:2px;
+}
+.avatar.bot{background:var(--accent-soft);border-color:var(--accent-line)}
+.bubble{border-radius:8px;padding:10px 13px}
+.msg.user .bubble{background:var(--user-bubble);border:1px solid var(--user-line)}
+.msg.bot .bubble{background:var(--bg);border:1px solid var(--line)}
+.who{
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
+  color:var(--ink-4);text-transform:uppercase;margin-bottom:5px;
+}
+.bubble p{font-size:12.5px;line-height:1.62;color:var(--ink);overflow-wrap:anywhere}
+.bubble code{font-family:var(--mono);font-size:11.5px;background:var(--rail);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.thinking{font-size:12.5px;font-style:italic;color:var(--ink-3)}
+.evidence{
+  margin-top:9px;display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10.5px;color:#25735a;
+  border:1px solid var(--accent-line);background:var(--accent-soft);
+  padding:3px 8px;border-radius:4px;cursor:pointer;
+}
+
+/* HITL interrupt card */
+.plan{
+  max-width:680px;background:var(--bg);
+  border:1px solid var(--amber-line);border-radius:8px;overflow:hidden;
+}
+.plan-banner{
+  display:flex;align-items:center;gap:7px;
+  background:var(--amber-soft);border-bottom:1px solid var(--amber-line);
+  padding:8px 13px;font-family:var(--mono);font-size:11px;color:var(--amber);
+  letter-spacing:.02em;line-height:1.45;
+}
+.plan-banner.urgent{
+  background:var(--danger-soft);border-bottom-color:var(--danger-line);color:var(--danger);
+}
+.plan.urgent-card{border-color:var(--danger-line)}
+.plan-head{padding:13px 15px 11px;border-bottom:1px solid var(--line-soft)}
+.plan-kicker{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink);font-weight:700;margin-bottom:5px;
+}
+.plan-meta{font-size:11.5px;font-style:italic;color:var(--ink-3)}
+.step{
+  padding:11px 15px 4px;font-family:var(--mono);font-size:11px;
+  color:var(--ink-2);letter-spacing:.02em;
+}
+.step b{color:var(--ink)}
+.ptable{padding:2px 15px 12px}
+.prow{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:12px;
+}
+.prow:last-child{border-bottom:0}
+.prow .k{color:var(--ink-2)}
+.prow .v{font-family:var(--mono);font-size:12px;color:var(--ink);text-align:right}
+.prow .v.bad{color:var(--danger)}
+.prow .v.good{color:#25735a}
+.sub-label{
+  font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-4);padding:8px 15px 6px;
+  border-top:1px solid var(--line-soft);
+}
+.crow{display:flex;align-items:center;gap:8px;padding:5px 15px 6px}
+.crow .cname{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);flex:1}
+.mini-sel,.mini-in{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink);
+  border:1px solid var(--line);border-radius:4px;background:var(--bg);
+  padding:3px 7px;
+}
+.mini-sel{width:62px}
+.mini-sel.wide{width:150px}
+.mini-in{width:82px;text-align:right}
+.mini-in:focus,.mini-sel:focus{outline:2px solid var(--accent-line);outline-offset:0}
+
+/* scripted stand-in for a native <select> — a real popup can't be driven */
+.sel-wrap{position:relative}
+.mini-sel.fake{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  cursor:pointer;user-select:none;
+}
+.mini-sel.fake .caret{font-style:normal;color:var(--ink-4);font-size:9px}
+.mini-sel.fake.open{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.opt-list{
+  position:absolute;top:calc(100% + 3px);left:0;z-index:20;width:236px;
+  background:var(--bg);border:1px solid var(--line);border-radius:5px;
+  box-shadow:0 10px 24px -10px rgba(20,30,26,.45);overflow:hidden;
+}
+.opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:6px 9px;font-family:var(--mono);font-size:11px;color:var(--ink-2);
+  border-bottom:1px solid var(--line-soft);
+}
+.opt:last-child{border-bottom:0}
+.opt.hot{background:var(--accent-soft)}
+.opt.cur .opt-m{font-weight:700;color:var(--ink)}
+.opt.cur .opt-m::after{content:" ✓";color:var(--accent)}
+.opt-n{font-size:9.5px;white-space:nowrap}
+.opt-n.ok{color:#25735a}
+.opt-n.bad{color:var(--danger)}
+.plan-actions{display:flex;gap:9px;padding:12px 15px 14px;border-top:1px solid var(--line-soft)}
+.btn{
+  font-family:var(--mono);font-size:11.5px;padding:7px 13px;border-radius:5px;
+  cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);
+  display:flex;align-items:center;gap:6px;
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.btn.primary:hover{background:#288a69}
+.btn:hover{background:var(--rail)}
+.btn.reject{color:var(--danger);border-color:var(--danger-line)}
+.btn.reject:hover{background:var(--danger-soft)}
+.btn.primary:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* agent working */
+.working{
+  margin:0 30px 10px;background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;
+}
+.working-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 13px;border-bottom:1px solid var(--line-soft);
+}
+.working-head .t{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
+.spinner{
+  width:9px;height:9px;border-radius:50%;
+  border:1.5px solid var(--accent-line);border-top-color:var(--accent);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steps-n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.log{max-height:150px;overflow-y:auto;padding:7px 0}
+.log-line{
+  display:flex;align-items:baseline;gap:8px;
+  padding:2.5px 13px;font-family:var(--mono);font-size:11px;
+  color:var(--ink-2);line-height:1.5;
+}
+.log-line .bul{color:var(--ink-4);flex:0 0 auto}
+.log-line .ico{flex:0 0 auto}
+.log-line .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log-line .live{color:var(--ink-4);font-size:10px;flex:0 0 auto}
+.log-now{
+  display:flex;align-items:baseline;gap:8px;
+  padding:7px 13px;border-top:1px solid var(--line-soft);
+  font-size:11.5px;color:var(--ink-2);
+}
+.log-now b{font-family:var(--mono);font-size:11px;color:var(--ink)}
+.log-now .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* composer */
+.composer{padding:0 30px 14px}
+.input-wrap{
+  display:flex;align-items:flex-end;gap:9px;background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:9px 9px 9px 14px;
+}
+.input-wrap:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.input-wrap textarea{
+  flex:1 1 0;min-width:0;border:0;outline:0;font-family:var(--sans);font-size:12.5px;
+  color:var(--ink);background:transparent;resize:none;overflow-y:auto;
+  line-height:1.5;height:19px;max-height:76px;padding:0;margin:0;display:block;
+}
+.input-wrap textarea::placeholder{color:var(--ink-4)}
+/* solid caret, no blink — it still reads as "cursor is here" without flashing */
+.input-wrap textarea.typing{border-right:1.5px solid var(--accent)}
+/* No entry animations anywhere. render() rewrites innerHTML wholesale, so any
+   entry animation restarts on every already-visible element each time the
+   state ticks — which reads as the whole panel blinking. Content appears
+   instantly instead; the only motion left is genuinely continuous (spinner,
+   live dot, loop ring). */
+.send{
+  width:26px;height:26px;border-radius:5px;border:0;background:var(--accent);
+  color:#fff;cursor:pointer;display:grid;place-items:center;font-size:12px;flex:0 0 26px;
+}
+.send:hover{background:#288a69}
+.hint{
+  display:flex;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-4);
+  padding:8px 4px 0;
+}
+.hint b{color:var(--ink-3);font-weight:400}
+
+/* ---------- right panel ---------- */
+.panel{border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg);min-height:0;min-width:0;width:100%;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 4px;font-size:11.5px;color:var(--ink-3);cursor:pointer;
+  border-bottom:2px solid transparent;background:transparent;border-top:0;border-left:0;border-right:0;
+  font-family:var(--sans);
+}
+.tab:hover{color:var(--ink-2)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
+.tab .n{
+  font-family:var(--mono);font-size:9.5px;background:var(--rail);
+  color:var(--ink-3);padding:1px 5px;border-radius:9px;
+}
+.tab[aria-selected="true"] .n{background:var(--accent-soft);color:#25735a}
+.panel-body{flex:1;overflow-y:auto}
+.empty{padding:34px 20px;text-align:center;font-size:12px;color:var(--ink-4)}
+
+.run-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 14px;border-bottom:1px solid var(--line-soft);
+}
+.run-id{font-family:var(--mono);font-size:11px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
+.run-tags{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.tag-ok{
+  font-family:var(--mono);font-size:10px;color:#25735a;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  padding:2px 7px;border-radius:4px;
+}
+.tag-bad{
+  font-family:var(--mono);font-size:10px;color:var(--danger);
+  background:var(--danger-soft);border:1px solid var(--danger-line);
+  padding:2px 7px;border-radius:4px;
+}
+.tag-live{font-family:var(--mono);font-size:10px;color:var(--ink-4)}
+.kpi{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-bottom:1px solid var(--line-soft);
+}
+.kpi .k{font-size:12px;color:var(--ink-2);line-height:1.35;min-width:0;flex:1 1 auto}
+.kpi .k em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-4);display:block;margin-top:3px}
+.kpi .v{font-family:var(--mono);font-size:13px;font-weight:700;white-space:nowrap;flex:0 0 auto}
+.kpi .v span{font-size:11px;font-weight:400;color:var(--ink-3);margin-left:2px}
+.ranges{padding:10px 14px 16px;border-top:1px solid var(--line)}
+.rrow{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:4px 0;font-size:11.5px;color:var(--ink-2);
+}
+.rrow .rv{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.rrow .rv.good{color:#25735a}
+
+.feed{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.feed-item{
+  border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);
+}
+.feed-item.gate{border-color:var(--amber-line);background:#fffdf9}
+.feed-top{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.feed-persona{
+  font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:20px;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:#25735a;
+}
+.feed-kind{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-4);text-transform:uppercase}
+.feed-text{font-size:11.5px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+
+/* ---------- plots ---------- */
+.sig{border-bottom:1px solid var(--line-soft);padding:10px 12px 8px}
+.sig:last-child{border-bottom:0}
+.sig-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sig-name{font-size:11.5px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0}
+.sig-name .sig-sub{font-weight:400;font-size:9.5px;color:var(--ink-4);font-family:var(--mono)}
+.sig-unit{font-family:var(--mono);font-size:9.5px;color:var(--ink-4);white-space:nowrap;flex:0 0 auto}
+.sig-legend{display:inline-flex;align-items:center;gap:10px}
+.sig-legend span{display:inline-flex;align-items:center;gap:4px}
+.sig-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:0 0 8px}
+.sig-body{display:flex;gap:8px;align-items:stretch}
+.sig-axis{
+  display:flex;flex-direction:column;justify-content:space-between;
+  font-family:var(--mono);font-size:9px;color:var(--ink-4);
+  text-align:right;flex:0 0 46px;padding:1px 0;
+}
+.sig-axis .mid{color:var(--accent)}
+.sig-body svg{display:block;flex:1;min-width:0;height:58px}
+.sig-x{
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:9px;color:var(--ink-4);
+  padding-left:54px;margin-top:3px;
+}
+.sig-x .mk{color:var(--accent)}
+
+/* phase-plane card */
+.sig.phase{padding:10px 12px 10px}
+.sig.phase svg{display:block;width:100%;height:auto}
+.phase-legend{
+  display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;
+  font-family:var(--mono);font-size:9px;color:var(--ink-3);
+}
+.phase-legend span{display:inline-flex;align-items:center;gap:5px}
+.phase-legend i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:0 0 9px}
+
+/* scrollbars */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#d8dcda;border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+.caption{
+  font-family:var(--mono);font-size:10.5px;color:#6b7472;text-align:center;
+  max-width:900px;line-height:1.6;
+}
+
+.fake-cursor{
+  position:fixed;left:0;top:0;z-index:9999;pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));will-change:transform;
+}
+.fake-cursor.click{transform-origin:0 0}
+.fake-cursor.click svg{transform:scale(.82);transition:transform .12s}
+.click-ring{
+  position:fixed;z-index:9998;pointer-events:none;
+  width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  border:2px solid var(--accent);animation:ring .5s ease-out forwards;
+}
+@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(4.2);opacity:0}}
+.btn.primary.pressed{transform:translateY(1px);background:#22775a}
+.spinner.done{
+  border:0;color:var(--accent);font-size:10px;line-height:1;
+  width:auto;height:auto;animation:none;
+}
+@media (max-height:760px){
+  .log{max-height:96px}
+  .thread{padding-top:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1180px){
+  .body{grid-template-columns:280px minmax(0,1fr) 340px}
+}
+@media (max-width:900px){
+  .body{grid-template-columns:1fr}
+  .rail,.panel{display:none}
+  .app{height:auto;min-height:0}
+  .brand{width:auto;flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+
+<div class="switcher" role="tablist" aria-label="Demo states">
+  <button class="play" id="playBtn" title="Replay the sequence">▶ play</button>
+</div>
+
+<div class="app">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACfCAYAAADH91QdAAB0xklEQVR4nO29d5wlV3Ev/q063X3D5JkNCggRbAOysf3AJNl+IhgQySSPyAYERiYISQiBcHizYz9jgoTAMgKEjRFIBmts/MBCZGw9EwwmGqMf8BSQtNqg3dnJN3T3qfr9cc7p2/fOndlZaYPC1H56Z+beDqe7T51K36oCNunYkyoBwFNfcekjnvbyS57jP6VjN6BNuqcQH+sBbBKAHTtIoZRn6blpnr/tseddXAOg2GTiTToIbTLwsSZVwvS0PPb5F53eaJkXKNX/x8ABnAYAU1NTmwy8SevS5gQ5tkSA4skvvag+O8/Xmsrw/xwdG4LND3xiYmXLy2ZmzrBuH+ixHugm3T1pUwIfS5qaIoB0YYFfyTT0PyVPLBAhjqpPmR/a/zC3y6YU3qS1aXNyHCtSJRDpb734sgctH2j8a612/P0zKzK6tYb6AHhl8Y4/+8pHXzcFKAG0KYE3qS9tSuBjRbSDCITW4sqbk8r4/VVJlJRBjMhEMMa85LlnX34/gDR4qTdpk3ppk4GPBU1NMTAtv/WC956qUnmp4ZoqlIgIgDIxa61Wf3CrKc8EgKkdOzYZeJP60ubEOOqkBBBePvWvlR9/5zufNNH2Z4NiAQnnKhiZqGF4pCosbW4u7ftGrNHpn/nIq5d9VGlTld6kLtqUwEeddhAA/ckPfvDsPE+eCRi1JGwJEAhUCQpwLqQc1x6Xx9nTAOjU1KYU3qTVtDkpjio56fucl10xftO+XZ+Po+2/EXFVxAgrEfLcYmyijpGxCvI8E2bmlcWd//Lgx8TPv/ysszJshpQ2qYc2JfDRJCdFdef83pdxNPgbESeiECZlsDKYCFAFRCEEUiZwXH3Sbd+TRwOgzZDSJvXS5oQ4auSk72kv+MDJCwsrX4lrWx+EnIWYGEQAMay1GBxNMDZeQaYCUCQRMm4t7vnrL3zkdWdvhpQ2qZc2JfDRIsd2ury8+Pq4MvogaCLKzEoEBUFVoSDkuUBBAAgqCqIYSVJ51jNf86H7A6TOg71Jm+RoczIcFZpiEOljnn/JY6w1rybEqhrCRh0lSL2FqyDPwsIiKlwZPFkZkwAwdWxuYJPuprSpQh95IkBx9tmfS/7vDT/+hyTe+mxCIkrEThvuvAJRRa1uMLG97j3SCoURZmVp7f3+6Lbq46+aftliQHEdu1vapLsLbUrgI00e7/ztW3/2TGj1GdBEVIkIBCg7ses38hugABGUCUrCEFWi6q/N39F4KgBMnjGz+d42CcCmBD7C5BxXp7/k40N79+3+clQ97lGikTCIiQi9AEkVRaXGGD++CgsB4P1bShKTcmNlzzUn0yOfd/nlv5FjM5y0SdiUwEeYXNho1+ze13Ay8iiCEdJ1njkpRC1EAfLOaUeWlBkcmyfuNF9/FACd2nRmbRI2GfjIkcc7n/qC9z0Yas6LogFVFWJmEJGL+fYSEVQFolrSjRQgJati69WJOiR5KQBMH7072aS7MW0y8JEiz2GNA403VJOxE6BGlbznqY/6HEjVZxp6PzSBQTCAKJNGII2e/7TXX/pLmJ6WTSm8SZsT4EiQl76Pfc5fPRqcvII5UatCAEP9P9E+JqwC0uPUYhB8uIkygZjK4DYWftlRv6dNulvSphPr8BMBismpmfhn37r5E0my/XkgB5mEGrdDSX1Wz8jFZ2wxvn0IcZUKNxX7iJEqiyHL7eaeG8dr9d++6r0v270ZUrpv06YEPtzkw0Y3fX/Xs4Vrz4ImHlrlGNQDNECQvoeriN+PANjSfgQCGELK0eiDD7TbZwCbucL3ddp8+YeVXNjoSS+7YvyO3Xu/UBk8/pEkRgBlLWxaFAKzv0PaYuK4YSQ1gtW8rEK7GLGIUETcaOz65kh9+Ukzl5zfxGaW0t2KFC4nlI6CZrQpgQ8rubDRgf27XxXHA4+EGFGAFeTiuaRewSaPd+5HDhcdPNVE5HKEFRAoBEpqrUYUP2qlUXkKsFn47u5CCqXJyUlDID0azAtsSuDDSC5T6Lcn/+qBC/Mr/7daPeFES7ESiIEO8zoOXvuxq1qMbR3AwHACqxkI5Bxb8PayAgSRyFheWdz9qVNP2jc5PT2t2JTAx5CUJifP4JmZGQsA5z7vLx8Uk55S/5X2tdPT0/1tpcNEmxL4sBFBVWlxuXEeRyP3g8aqqnfi+RJEBAJFP0e1438mqwkorj7pm3ds/x/YBHYcK6LJyUkDkM7MzNgLn3PpxBsfv+Mcare/omQfOH0UQn2bL/1wkHtJ+tu/9/5H29y8nE1dc1gCFEICIW/vKvvSVuK2NUhVAFgALsFB/UbkN4BYjVSr4yOS8UsAYHp6x6YEPnrkGReOcZ/xl2OvPW3H2bP79v17nFTfGxEvDgzkHwYArx0dMdpk4LtOhOkdOjX1r1FjpXVBEk8MA0bBSv3AVhsha3VdNZtIoJoTCQHAGc96w+UP3MwVPirUxbjnP/ndA2/4zf911spi/m+cJ39VodrDBuuDWo+Grpi+Yro1NaWMI2zabL7wu0o+bPTZ73/36bny7zIbJRAZMs4Rpew9yeolL7wkXv3oHcNr6XcA3gvdyR0mKBhKIIHRKBk9sZmnzwM2c4WPINEUnJY1MzNjz5s8r/a6x/2vFzVXlq8zPPBBltqvck752MioKOT2Vt7+R3fYjiM/sCN+hXs1ubDR5Gu+NPyTW77/xVpl+6OBSFTBYDjIpHjmo+BnWseJRYBKjvpQBWPbqrAiCEzb9+oKAZSz9t4fbBmrP/Hv3/GSuU1gx2ElmpycLJxTU8/8UH3P/tueCdA5EUenGhqAzUmYFGOjdR0Yjs3c8uwH3nHtha+bmpriI+3AAjYl8F0jX6Tuptt/8LI4Hn00UU2gzGAq9CbvP+76y/3dH0qpCliRvs0YtPTP/SUMQA1Vf3V5ceVJwGau8GEi8s4nnZmZse87+9rKqx994Yt+vvumL9ks+odYR05VGVSbkxgIj48O0uBQ1ay05nIT6ScB0PXX//JREY6bEvhOky9S99zLT5xvLH+1OnDcL4pln8TbYdAgC7WQpFr6sJfXFNbmqA7G2HLcYIGXDnBLLTm+XHxYAWExJuesfcc1zW27n3vd9LTFEba77s00OTlpgsS9+mo1X37PhU/PLb1JrHl8zHUwxUpKSgAzWYwMVzA2OmDVWF5uLX6dxrY9efqKV7ZcSYYj/x42V+s7S176LreXX5fE478oFiIqd/F5Eoh9admNvnpSgkaAxk8cmz9pM1f4TpK3cWlmZsYSEV516oVP/9JFf3qN5JXPVHT08RUaVNZISJQIYNIcA7UIwyM1ZNLkdtokBa6avuKVrampKT4azAtsSuA7R1NTjOlpeeyzL314muHfknh8zAqrEtgVy1mtImvJKbWeh1k0R1whbD1+2CUlOVV5zf0ZDCjEcJtteuDyay4766zN8rMbpylMscv8dPbqa0+98CmttpxHiJ+cmGFDxAohheYMMg7OqimqFYOJLcMwLGKRczNf3mli87jpf75wp0KJjtLz31yp7wxNA1NT/xq10uZbo3hwXEW1r1v5TpIVgahn2r5oDhSeaVf4TkiQIBf+3UkfUtqUwuuTk7hTPI1pAabltb89deqZj7hwJk/52oFo7PSqGTOkFUvCDtXKBkwAkKOSECbGhxCxhWgGckUaPjH9zxfunMIUHy3mBYDoaF3oXkNe+n7+O8OnQ+MXqCQqpERwr43gBawXsj5W6/9Y6712KnAQGIB1wA0vyanzZZ8jXYkAqyomHjyumS28BMD/vus3eu8krypjOkjc3/qzR+Zp+w1pQ19Qi7bUVAGxZAnMgBoQ+9ejUM0Qx4wtW0cQGYGIVTLMzbTRtMr/6C9wVMulbKrQh0SdInW79t7x+aS67XFWWYjBRAxW71yijqOKvFnc+ayfCt3ZX5VAxmLrCYNg071fP807OLigkMgoZ8391w9ux2/PTP/Bgc2QUod6GffVv/mWX4bQ2cgrL0loaNCKghQWMMyuXYZbHMkV3IfmSCJgy7YxJDEg0oJCLTGZlfbyNbzUfO70ddPWX+6oPfNNNeuQyDmu9s7teRXFA4+zRCIk7Mrg3IV35hmzfI6Dna8DryyAHgyBxsngKe1Fej6wmSsMuAyhKa8qT2Nazjz1goe8/BHnX2wb9I3Ejp5ldGAws2pFRRVqwjLp2JZ9mV8LYwTbt41hoBaBYWGYAVJuZ01wZD4+fd107rPCjuqCeZ9/wRunKQam9Qkv+NCDZueX/zVOtpwk6sJGRAx2SUc9oA10TON+QA7qJOtDQxohoGyx5fg64iTqZupyoTs4BmZwcW4SSGSYs2z2/z5yYujJ09NnZKUD7lOkUDqjlCH0yt8690F2JfpD1ejV9WhkTJRAYEsAUxn35hFvrq5gBCYBURvbto1ieLAKFQuIQJBLzpaXmov/NTFRO+28K86bxzHIy96UwBumHQpAl5vZq+J44iSmSFzKLuNwrYMHA0/3SmW3WFgAAlIFkbCIqKDyuB/MLz8BgE5OXn0fe8dKk3A5uTMzM/asx5534it+4y1T2qj8e9UMX1DlkTFIbMkaJSVTZl6g4zN0fCwQpJgYHcRYvQqyGciDbUAEgYJi/vh5V5w3H4AfR/tuNyXwhsgVqfutyQ+csrjQ+kq1umW7dT2MKEAdQ5nYDhOGmYDuv0sfFtVjy29BAYsMW46vo1JNvDc6VPCg4vxUzDQvfV2eMBSRBYtpreyaOfX4179werqsDtyrqQv2eObvXHCCLERn2ty+qhYNPICQADaxqsIMokIJ6nERlJvdqKYYH6njuIlRkFooKQQCUSiYaSmb35nG/Ni3z5x/+9EMHZXpPrY631ly2UbNVnZhkowepyL+PffHKYfSsB2Nqve9+s/K7urwmf9TiiiSdOCTWj5d+djOT4GwtaoCPv07cx/wucKHL8R1N6SuDKHXP+nCiVf8xpvfjHnz9QRDfz5gtjyApGbVGiXAsBe6ITVz1Tv0IBoRi5HhGsbHhmAlL6qTiVqIWFHJQST/8vaZ8293wI1j4yy8N7/Yw0NTUwyQXvOD7z0ly/SFEVfUgXE6L75LgGoXl/VQN7P3CuvwR0cCBH2tczUqCvJo975AgHsQxGilMj6Ut82LAGD6KGTFHANaldr3qkefd1Z7If/3Oo+9u8pbH8CSWIgRUmMYEYHYmx0E17aGezK9AGKCwqJeq2BsbNAtiWIhaqEiUHHFQZu63I4YnwCA66+//phpspsq9PpEgGLyvJnqj39042cHB056gggJ4LxXbgcCUfc62GXLBkdVWSKvwkKXwk4K5JpjfGsNtaEKRHL3OXfOSegOKQsCs/vLKKlRpVZ7dufoePKbM+98+a1HKzvmKFCXqnze5MW1pVt2TyrFbzAaPapCQ5A8klwVTMpY10fRvdASAbnkqCTA8VtGYRh+oQxmDAGApQqZpXT+S78SP/hpZ8ycYXEMnFeBNiXwuuRyfX/8o5ufY2jo8aSxEBxcktltZcZan+iQIM5SGGlaXIMVIFFAOmex6hVsApQJXsqQQiWKq/dbnM+e6/bcscEr332pnJM7NTmVnPkbf/yyxRsPXEc6eEWdxx8VYVQyG4sCTFA+JPFEgIiiEjGOGx9GQurtmI6arVDkRnglbcJaveqMmTNs0AKOxP1ucNib1J8cBz3xhX+zbc/s7Bdq1fv9GiMWUM7du4RHyEW2UKeA3aETqcCqYHi8huHRCkSyVRIe3sYWB4OGhA4OfhwAoCLCpJy3Zr99/xPsEy6fPquBYygp7gpNYtLMYEYA6Ide86H42z+84XlZbs+tUP2xMY0A6hqzKhGH7qy+rCtAtM4Nhy4ZAlJBRIITto2hEhNELDg4D6lYM0Ui5cX2/E1D48OP/qOPnz17rHHnmxJ4LZraQQDpgYXlM6vVLb/GagQeGNvZUNo6oAocJBy0PrkZ6KCUvUEOAOqzgcnP01LKoYqWOj0wQ1XZRI/cs59cX+F7WEipyBDCjAWgZz76zU/5+n/+5IuaxZ+sYetjSQfUWoiKEFS5EwMKavNBwnLowDYMWxy3ZQS1xEAEAd9cquHtlkqbZ1CRT//Rx8+enfL+kSP2ADZAm1jovqSEaZLHPe+ihy4t2zfUkgFVYSLY7t38y/fH4C4rNMG7rIAGRzc6Nlwnlb+ze7m+dAc1re4wZUmSQZO1971kamrq09PTk/cIG9ghp3boNEhAwMseefZpkkbn2SY/o1YZi8SyWmvUsLIDm5ekrKKLp3Td10IABAzB9vFhDNQqUJv2dI4Mz9+qkpiV1nIrjs0n1jvr0aR71Ip8lIgAYHLyarM8n70lioZOsDZXV1uy/zsL/chQ4J0PbVEunFLegy2qEIEPHVGxqboa0aqdapUd5nb2LzwW2/1jViIoJU/57/0PegTu5llK3RlCpC/79fNOe+mvnvtPSOOvVM3Is2Mej/K0IirGZwg5T7KrEcYes6xFjDzATdeGpSogGbaPD2N4oO6qgZJxXn5VFMyrBCISwwwy9NWH137he8CRrzi5EdqUwL00NUWYJvl5+t7Hs6m9yFBFrSoRBK7chqM7XXKyD3XaAZMvKYsis6ksMrskb8/lXR5yz3mhlKuRuDI61MoOvBLAd1z52enDNvbDQb2JBmc+6oLfSFP7Roh5QS0aScQqyEYWBDZGONx8wIK7P3CIMpEASbF1dBATQwPIJUPwemmvzwEEMHHLtjSOow8H51XwhB9LuluoAXcjIgB4+cv/tfKd2771L5Xatt+BNaIMViYYJl+trpuBSw7jrr8PejHt/KJwdbBICaKC2kCEiW2DyKkzR7Trt/AXly4aBlIqvSNQYoVN9++uEZ36qctefUtIidzYKI8c9TLuqx7z5l/VPHs9JH5xbEYHVSJA2LoC+dQJ1/oVr/A5FHjzDlKtF/dGvidzYaXYDKMDCY7bMuQ9VJ3H0SuxRVk0Ul5MZ787PHLCaRdc+fsrxwp51UubEriLpgiYlv+64zsviszgE0lIBEIuK0UA4aNjdBCgIk6NNgcXLdITnwqRLQaBDIiJxVQHT2g0970IwDumcGxlsEJpB3ZQYNzff9RbfpnFniM2nqzHW0clN1CrlgBWhmFQd5G/UrqmiHib9eCrZgF6sTmGazG2T4xA1a7CsyHUGwv7syDXNqzmH7ngyt9fmZycNDRDx1z6ApsMXCIlgOSJL3zv9n37mhckySArSIiIVOEajTH7jGAqfhYanOq6kreD0OqzkxcLVEhRgkrn/MHW7az31HUt6plwpOSlEQqHjDE1MCUve8ZrL/vQ9PTr5o9FrnBgXHIqgr78cW97qG21z+YcL6glWydEEkgGK6JMgAlgVcD/LO6TCmcVEUGo5MrT0g9CoRYX4lcyDNYZ2yeGwZD+jdbJ/+euJWSUm+2lW5TonwDglJlTjrnkDbTJwIGmdhCmoXOzC38Qx1se5iATykQGrJ20hQKGHH5uOLJaVnv7qHkljtTCibXeBaj7t8Ij7o5hENhDLhXKItAkGXqYYuXZAD46tWMHTx+lmLBC6QycweRSp/QVv/HHJymy10vDvmqgsmWLoSrUsoVaVoVxwJVeIx/oLi9Uei6kEChYCRC/ALJfaH2ih5AAIqiwYuv4ENgoRAIkNYyz9ED86Z3PUCAkM3/5mT/Ze3dDtG0yMAAvjeRRT/2zXyaR18dRVVu5hTEOZEPs0VDkpKSW7F8pvMeHcziegWXj5y2ylIjAEKcZFHFROLCDqXHaXHjN+e/+wsz0BU9dwSEsP3eOlCY7jGvPPHXqBJutvBKS/0GVx06mJAYsWwUzSA0Tr6sJawBnBIBFETPvfO8+1wL1ZvxnogIT5di2ZRyxIahYbz+Xz6+dJdYBQFQZZqm9sGwS+vjhey6HjzYZGABc5QqVhTtGWy07XhuqU6YRjInAZIDYAByBYMDGQAwD5JQzLgL9rn8vSnqf8yiHpdzNqD7up+J4wMElTYgFa5dMQK8ZWCbnhaYC9Oekh1ts3N/EYqFC0aNv3H3LEwBcMzU1RUcmFOIYdwZkZwD78tOmjqOV5Vfm7eZrqzx6Eps6rCVx6yKZQl1dj3kR/A+dZ0LS7XAqAC5FG9bw2BUEwfaJEVRqDLE5mD0Go9y6FZ0VTd1qIcJiwPmXpv/pj/9LoUTT63SlOwa0ycAA4Cfxg066339/63vf+jFR7X9wPK6ZEhEZEIeKGw77LEwwUfibEUUJiBmGGMo+ucHr3Orjur5pu6duVdrR+m1U1qMCGVb6O5zeSXMF3GIicWXUtJr7XjE1NXXtEWBemsRkwbgve9SFE5q2fh8LzbMr8cgDGRVIFokCYBLuhohuXBlQhGokYeHSriN7IwQqObZODGCgGsFKG4ZC7v16z1ohJNzKGiJMHwWAMybPYMz0onmOLd1tg/pHmRQAzcxcuABrv5k2FsC2qVUmREQwAFgdYockA+cptNmEba4gW1lCa3EerYU5tOcPIJ2bR3t+AenCIrLlFeTNJqTVAvIMLIIIggSCBICBU/GMqvspYSiAR2t4Sdt/ogUIJ7OWmqeJP9xNcgkbAIUwhKA2Pv27+7f8OnDYisDTJHxqH2bsBb/7zqGX/NobzpJm61+rGHlPzYw/EHnV5jmLM8+VyUvFjZO6XFwNbWc6z4RBLtGj7IlXZ0qotjE+UsfYYA3WtgupHTI1VwM9goRXIQjlNv2vkYH4KwAwMzNzt5K+wCYDl2iSAYAN/YdIC63mAtm8BWY39cuQRfJOLXZKNQwILAoSgdoMkjaRNZeQLs0jW5hDPj+H9MABtGf3ozW7D+2FWeTLC7CNRaDdALIUlFsYFRi1iEhAHk1FbDy+unu0oXx8R9iU5HtpUgZPNvlgqMJIpT4+kFl60WF4aJ2cXMzYqdP+evAlv/qmM3fftO/fKjz+wXqy/eHMgyJiRF35mhCwLdT9jZP27E/lr1afiyxE2xgarGJifBDQrMvt55QSXe2/IHjUsyAXARF//IIrL1iZnLz6mGYdrUVHUYWe4qkp99s0AEzv6FkzjzW50EA1rny/1V5ZiqLa0NLyAR0a2UJkal3vWYv/gA54wv1kD2IMTiRS36hbrFP0LGAzhaAJIecrRmhFyuy8pxEBxqDZSBBHsbO1mUFMYPI+Zna8wOydOCp+jAoRcUwvYXQdx5vz1zEYld971hs/fNH09B/svTMhpYBEmpmZsRdPXl37/o3ffcHPZm95XWLqj6pU6lAxIkIgtcxM5ZUGgeOCE2qj7nwmQj+/XsCIl94GVCyGBqrYtmUEqqkLOXXJK2eyCHqY30lnBTG38pVZJNH/AYBTTvnx3WiudujQDa47Rwz00ZemptjztO8wf0wZmgDo6aefXfnvH9/0laGhid+0WVU4rnN9cAJMiXcKrXZBrYW1VRVA1jCZiACP3yX10kUV4oulKQGVraOQQWevGRDYEJKkAmaGiWJEUQQGu789UgxwZV+IGCriHdAM/xtYASWrRtpE+cqr/s9lr/7IoYRGfIlWBaBXX321+cJFP3xeu529xVDyGwnXoMri0WpcMEwR4uo8aqLwk3AoimDXk/Z1h8QzcDiTSI6BegXHbx0BKC3YO7y6zlrVx+fgwgoWEZlle+Dvpj/9x2feXVBX/egoMLArCHfKo8960fj4lsdUh4Z+bPP02yc+6AE3XHnx76907zrFk9f/Mp1yyo/12DC0G+v97vf0SwZqY+dGPGDbuRhOqhga2gpwzTNw94vvx8DOeeTs5l4qUg7JdD4Lpq8HJlgVVCaGIUMRMiiYFCRBbVYvUQns2omDAFSSGOQZOYpiECuMMTAcwbABE4NUoSSSGMv5yv4v3z868ZmXXvr01Ltk134yPkMojPSVj/3j36HUvokQPy2iGkRISGIoCVPQEoJzmTfyGt19HIxEO/I2nDY0vyBSqM1RrTKO2zaOhBkqeVE/pTObgp27+j2KApYybdoVG0f2d6f+z5987u6Ce+5HR5iBJw0wY3/hl1/8zLml5tW/9JDH1ca2TSC1ywuk9qdxFH1PWX4Yg75V2XL8T2YuOaPZfbzSlOsCGDI/jjBDu/E+6EHPfWEUVz/BXFFrQSJAVBnGwPBxII1dSAPwDiMFqXgmNv5np5IkwKUc3e7HXUw8D7wIfykpciiSiSHIUOT2K9elI5e+r5p7W05WLSJECuNaFXvV28AY4+z2SDUmBrcW03qcP+tfPnrul9aapGWJCwBnPu6P/6fmeCMJP7dqhthaqOaqrhUJOjjO4n47yleBRS6eXWm8IDB6GLjLwVQqP9QjzV3oTiBqUatEOGHrGKIEgLVdDE+lcfSeS5V8PjWJkuWFbP83H7rt5Ce+8opXtnDE4+V3no4gA3vmfegLn7y4tHw1zNhofWhb/iu//ghDldh30VRktgUgPwCSnxHxd8jgP2Hwwy3HPeinV0w/odV1Sq9yOxv6SDC0k8APfejLfqnZWv5GrT48IbkoEFOmhKQ2hMGBrVAkgFd9AYGq9fZn8HN0T4xAh8LAFopoYhA6lEDQqbtVpBiCAHWTtgtGWboGk0MaiQSPK/yYM6hVO5I2zVicXXnNZ/70ZeiZpJ5xATjt+xWPOv+JeaavTUzl2TUejcUy1KpVItPRkLmLgcP93BkGLhf083cTvsFqBmao5ohixUnbt6IaE0QzgKgoOQTVgzOwKlREUtvkFbv0h+/6wp996O4sfYEjxsCOeU9+2Av/R2th6dooHjsOJpFmmvGDT/k1bD/5QZpnUMNGiYnYgI1RiGSQPANstl+k/TOV1vfY2G8mCX/v4ccfd9P09Blp12UOP56XAOhpp01FN//8e1+u17acJpatwhqBwhKjVh1HfXAUKjGgBs5iDQxcdsp0M3Cp9n8ne6l02VIUF2DAwiIaG4AOV2EVYA8v7DT99ueRwMAlr67/hb3zOoRLAKd2CjJEaa73I6aaLu6vjCaP/djH3nLj1NQUhyyHkGjw0sec/xjK6FySZHIgHjEuDMWW1TAIpOxqurlcXCrpqb0xbnjHlSPtw8DhDijEzLu6Uqxm4BBiEygMC47bMoyhWgJI5pFzriiO+LgxQv0wqHdqldYsBURViMDzK/t30mDr0W//57fvniryk++edAS80FMMTNsHPOx5Jy/OLX2iVhk7jqOqFbEmIoO9u3Zh+0kPoDhKSNS9egjUKilxTeOoxpzwFmi+RdE+Nc+W3tBut/Z946Zd//07L3nv1zObfj2Ok+tf86xzbj+DyPbMmrtKCkzxdddN5yeedPq3rM1OY1Qg3pPMAFqNBRAIteoYQjG5DsOGfkWdE3YXeg8VNToe69Kebq+gdao6J5h6vK4CUINySKuw4srABS3V5ShqELh0RfKMbqxg3MQ0GicSqWxpLK38LoBLdl+z21yOyzMAePmpf/TreZqfx2nye1UzVFdiSGYsFOyKK4cnzx2Pch9nVe/TLZ7Gqq/Ktu1qp1a/F9yxYDNsGR/FyEANkrf9c/DLisslc4zM7B1ftucs/vpEKiRARP94T2Be4LDHgZ0K+ku/9KItS3PNT1ST4YcwxVbFGgBIogiN+QXM3XEHksQ5XnyQkgBisWpyUWrnuaa5SmZrFrxF48pxW6vV458Qx2N/Qqhe08rx9b+cedenf/OlF/8aQIrDWmXi+uDK/VaWNqGas/qVm0VgbIbWyjyydMXFa2Gh3gY+eIOzDSg8XsCICEQ6c6csRZ1Ey8GwpbrGfU6l4uw6P5HFq4l1MCbiGJEIDFU0lviFZ5/9vsrl3708e8lvve2Ulz7qze/llP99BOO/X+eROvLYIjcKUrO6bgD1cOPhaTWz1vMkdVpEcGCpzbF9bBhjg1XHvOQcgR0gi3SKJPipxsxgcNdzE0DFEDeksZjU+e8AuFahd3M6nCo0AdCHPOTMob3zO/+xWhl9SsyVXFQjRhKeHlqZoj6+FY943G8iFx+HC2lh4mYHk3/wVqHWQiRXEKmFwLLyYmsRy+kyWs2560+a2PrMf7/yjTcfviR1twg94AFPfUiWJ1+v18YmxFoFqxNg6hxDggoGh7Yhrgz1iU2uDk+Ui4f3FgDoJpc8kUoOHqnDjA0i15Dz6vdQJ1HBzmZUCecOKmjHqdWlAaiimlvcL6pgiBSRdSJRspW0EvG5s7fd+hAW8/ujZnyMbASI097hAYu9dVq7bNpDpu5XpaXnUjCnP7+qwhT2sV/hiKA2w8TIILZNDEBs2+kZFPanrnP4GjzFGcIv1j8ngdrcWDPfnr36omv+9AUuvnf3dFyV6XBJLgKA0057eXXv3K0fiaORpzASKyJR8CR6BwHi2GBhYR6z+/f5OKZPPPerKlmFzS1s7irhEzGYmZTAbSO8r7moc2mueTSYNzU55eY9O6869YXvPAHT03J4JLHDBz/0ob/0c2vlp3meg4iUlB1kr+CHFhor+5FnLRee8ZIwwPTuCqlLRUKYaoF5AyyygC34Tnm+6Udp6zCuY3YLSA6TpRhDhEEyCJXp3bir0c9vvu3SSOvnDJuJMc0jqyKqgCFmIj60EsuHfsO9DqvweUfrKCcbGACwOQYHqhgfHyyK369/iVJ9rMIeBsh59FVZuJkuWkb6UQCYPGPyHoFSPCw4WACkqvjRT/ZdmsSjvxebJFcVEzyEzlNqob4CYCxt7Ln1FrBah1cVx7Bic1ibQayFj4+4OJ4qUhYcaC1jyaZk44gy5iiqjFqrI4+7/Y7Zj//65F9sPUxMrAD485+/tM1sv6ewcFXifJlXX/aGmSDaRqNxAKI5lAy01K6jeDg9rTsAdApKeO1TSQG1IBVfC8s3S/NY6HLBu478CAUA4IEgzstKkM4FQoE9dVjhIRhMRBEisQ53rQQ2MW7etYv3zi4blYqFZSUVA3LAS0AKDWnViy9f5s4+7HIKn7picgJF6AjVOX/wIShyyVGvRdi2bQggW1jPZU2+qAW4/tWdM4sgTESpbX67+cD5rwKguyPuuR/d1clOrgwNZHz7k99uosqrY1O1qjai8DUAeE+tM+5yVFmxtG83FvbtgSGCWgsVC5UcPmrh/SEKYUXDKPa0FrGUtSBRBPFGUFytGBMPWo23PXF2/+LHH/uqi8edGn1XmXiS3KjtdXneUmZfiqMYGYPUuOwju4Lmyn5AUq9ilrzJXdtqKntHHaN5yatu4qoN38PPxD4MrORDMOWrBDXTqeMMYMAabE1qqHCAewJkDO44cAD/79ZbQCbWxUbDpCpEHciyYyUNnNoHlLLm3R0Cdfv5eu6y42YCFFYzxBEwMT4EIt+ziHQVs5bPsT65FdNKG4b5yksvvbQ9OTl5TFqF3hm6qxOdgWmZ2P7Et8RR/cIkqoqo5d7pVM5VDW5WzVPcfstNgM2c6hy8mMVy7uycpljsacxjwbYhUQRlhjC78lSVCFxNjEXVcrT1qbtu2PPRX3v21ChwV5nY4aIjqv5AcjvnYE/UVTMn3JMhQNIltJdnQZq7+yhCR2s4l8LPEsOGqSpBvfMmh5ZV5i52CRKqEwbpnXKh9E+kFhPGYNgjthQEYoNmluHHN/w/WCuIyFAmFvOtFVjuLDykHYdQv/vYOKP0p/Acy/e3VqqDikVEii1bhpHEBPVmVvGMioFsbElxqzQJkXIzW9lZqdU+BQBXz1x9j5C+wF1i4NMiYMaOb3/yK4hr76jEg0JKxMTk1Mg+pTk9k6oCUWQwe8duLMzugTHswhzkAAvCCmuAZWTY21xEU3JQFEONcfFAYoBdLWCuRlCoIapZE2951oG55t+ceuY7h+4aEzs7ePhxj7hVFT8RN0k0hI1c3WV4uKS7rzxbQrNxoOT36D+tnfvJeUY5hIjgmEqCrRscL6pd6ikr+Q2+zI8Wdrd41bNMrARjFcNsMJJUEAlAagAwiA1uvPlmLCwvIY4iX0fLoNFqYaHdhBjjzIWiaQshoMGE/BhL2/oUbPPy+NiDJ0LBOi7Mk/IGBG1MYJBj65Zh1KoRxObepEEnCgDn0KM1prWoyzJSceV1XMUTUXF46X+cnnnLnmPZKvTO0J2c4JMGuC6fOP5JzwZFH6wkw1CBczNviNTZxJJi5203Q7MWWN1LVlhYBhY1w67WIpbZQiLjJlFAJsBN+BwKJBFMJUGubNQMW1THn3/TDXsvf+ZrPlR3TLzRIq89AwT4+pnpNGZ8W5GDyOsJfpHptFdxIR0iQTtdRJrOg40W5WfXvYiqs/VFu6RcEHYkvSl0fY6Hl2JMXY4rwDkF60LYEtWQKLvCfCBEcQW7Zmdx2549SOIKQB4nDQJzhJVmA6nNIXTs3bBBfWZ1zDs4UHWOu3Wm2sHDeX4/UhWTm8V0sUkRX3lYBnyU6U4wsENZbbnf40+DVq+oV7dUREiViNT7lH1ECWHlDX2EipWYLYhyxJHgwP5dmJ/bhygyPthOWLBt7GkuoMEKiQzU+AnqxJKz7bzzS1ihsStiZtUYQ8OWo/EX/uC/f/aB0993bcUdcGcksbODKaZ/z/MWmJVDBk2ZnOR0EonIotmcg201fMiiM5G0DMwoehj5jgI+16UMtg8+AC3FgjuSr2OLq5DfUFK13fVYBFviKoaUwKpQcllMzbSNG265GYgjuFRGl9EUbk8ALLeasKxd+kS4PlZ5vftpnFr6rjwvAoP1k8qOnO8sqMQKSIrxiWEMDteh1nrJ7G1yEih8dwYAygJl1/BN1Pnny0s4a9CCFOpeCMTqV/jXWt8HlO5OBes2Qoc4sR3z3u9Bkw+HDF1ZrYyNWKvidNqNCrqO5cQEkM1k755bhViRs2J/1sC+9goyVxO1g/MoU+ilS760Smw8YwBqjanwmLU0+vv/9Ykv/dXU1H8nThIf6r06O9iY6nes5HcQExGxdjc3o4BBKR0naDQOIM+XYMI6dicpTPP+YZZuAEfhPvCpiWwFQ2QwbGJXbIBcGMoS8NOf34zlZrMoBcR+c7FS99ybWYqVdnvjStVG7mdDYJdwQy4My5pidKSOkeGaD5kBh/pQ+13XMbZwK22DgCump6dlcvKMe0ToqEyHMOApBmbs/X/pWQ9stpY+UU1G7gclq5By0uf6VIQ1oKRsGSSVJOL9+3fx3v235w3J9IBtIY8Y8JkzpYM71yg7K1QRxcYlw+c5xAqyHBzFw9aaodd88At/e+nZ77u2Age2OYTZOK0A6KSTTtkF5D/yzhXph3wq98JjAEptLK/sQ543HENot2Tse0+ls1GxOWO4kHHa5RpcdWw5rDMAxnaTIMnFObNEQZHBbbt3Y+cde8FxAqi6Hsfk+x3Da0rerl1sNZD6wucHtwq1Z+u+y9U8t77/mkkBzTE0WMeWiVGQ5oD6SAZj3WPXulZw6Hv3nhAT5ZL/f1tHB78I3LOcV4E2yMA+p/eUlx/XWMw+mURDv0wCK2JNr7dw7digAkpKbCwzCGRNnrU4s42boelb9s/u/N8HFncTGQSfNFCCu4VI52oV1iVwmwrBko83q5AVsInGhMzYa66+6iuXTk5dnXjV/hBUhSm67rrpXCX/RpY5aVSGTYYQUOeeXWohAVBJCyYmWBB0tSTo4wUiEELTLlIG1JkHDnesflvfexTngnGOUVcCiQfEMGGlsYKbbv45HMi/Mw6nRPiwfdAsmCCsWGiuINf+qu6qx7UGE4dn030KCiCKVfOFyKnNQ7UEExNjgLrwoo/ZumPWhZCufsbqWNY1Tnf5mRDNAaKPnXPVOYv3NOdVoI0wsE+xe87E/v37rkrM0KONVqxYNUXxwz7ABQrd6wkqYgXkuhyIZqaVzmbN9v6vwmSvGt6y7dH7fj7z7hrtfd/i3p//3NgcIBbFxrRyFYFFDo0ViMNkBIidXInjIUvR0B987XPffO/VV1/Nh8bEDhcdJfwfWd5QwJdAXX9ERTzb2iaWl/dAJPVSem0PaenoYlHQXklGTiL37bqnnhFEMcwxRjiBqoV300JVccPNN6OZNsGGC2YKfl4Dpz6XTQMmRttmWM5akFVpgneNOgtgzxcEqGSo1SJs3T6C2AgIOUhdNRH0WBN9gTJrjDVMUyuiosrLrZX9TPk/HtYbO8p0MAYmAPLMZ07V9x9Y+Lsojp9o2OSquQnJ7Eyu4VdQ+lxQ3dfJ18gSiJiFVVrcTmd3Ntv73h+Z/PH7dn3hd3bd8pmP/Oy7l+8HXhP/8Lor5lv79n+itX8vxRQCIuUkduewKEIrolArfqIzECnIuMqFpKHkqIHCcFwdFK0Ovvbc93zz4qkppY0zsbOD47j2XwS72xW46y+KVBWWLHLNIbBQzQDNILKCpaU7YG3Lq5I+HKOMgJzqhJKCpAVcnnEOaF6EjqwShFwoTZmgpYkajhsAsKVSQUWs71QAxLHBnjv2YM/+vYiSqAO/JIeOIwCmq2hMaYyGsZylaNu8ZA9zn21tEhIoq+9+2i05O8qEM0BEclQqBsdvH0VixD9HFGFJYgU4AIP8aHVjG+CSRBSQ3C38n9nxmbfdqPdA51Wg9Z48AaCpKeVvffs/LiUafpahioVqVNiyAIoMywLqBwGRJVYS5CbNVzTN5r6u2njtltHaow7s/uIbdt36xW84nN6kcdc53gKAqZgPL9x6wz6zskyJq+HqLUHqeCbLAyxNBmGCSSJ0BT7INRhSjSiJRoWS4XP+5kvnv6u000GY2MWDX/KSX92V2fwHrlgcr3rR/fvQduAI1q6g2bgDpC3nuOtjYhBQSEBHXn0uhZKCOR2SGbTs/VVFRXJsixLUBC6hAa4qx1KrgZ/dchPgFzhFDtXcgyBKiRIlh6GWmZkUS2kLGelBn1i/Z9OPVqvACtUUcaTYftwwkhhwsUkGeU85EXfhzrvP1++c3eNQdckOwuBW1syY8Qki0h2+6ss9kdZlYCKSv/7QE//cKs5Morq1ysbZog5IQUTBtlEQW2JSIGUrK6adzu63Mvd3cZQ+8WG/+JjH77rtmg9ef/3MHvgmzgAImPFeCQe6uONHV95MrcZHF3feTAlZLepJlZgjKEsdwFbQBQlciYGYvAXmlnZnLxlSjSmJxyWubDn/fqee/7/dkjC1vifF2cGu4Jvwf1prPXCiZ6cwNukFIrCXboo0W8JK4wCADIWNSFTYnQ7LEMYbnq1TmUO1Ki2FTjogDwZUEdscQybCABgmzwtvrUBxw60/x3LWBBl2ajWcaq0cCsI56RgyNYgAQ+FPFxvOrEU7S52tvCEu7oi+DhP32sede2UVREZw/HGjqFYY1oqzW1f5HHzyC1HpOYYNJd+Ad1zBg0XgK1oqW8OGRPNvRVvyrwE4Qt0pjg6twcCTBoBsO+6JZ5Mmf1RLBizUeZsDdkiVwIjEcGzZCFlqmWY+R2m28EOS1gVbRwcfu+e2z555+y2f/bfrrpvOO9J2WnxYZ7WbS4HxkZEPN/befCDdvZOrIHWomRAXRed9hWMQGJpceYJK5ErQhJU7hEfYECimKBmTqLL1j0867fw/IbdwHIyJAQCVpP6NNG0JGzW6RtMi6vvPkSFGmi6j2ToAotyjqODKwzLBlZTi0hHBjVc+f9mVF96EgPIMQwqMmBhkXVKEqMAYxp4D+3D73j0wJiotgiH8FVQB9e3LO8TkDSN2cWo2Bu00RSZ5UdL24NTtzFr9WRiPgDjD9uNGUK9FEOskb9A2yozfqW+11jmpawtoroBYVRBleQsmok9MXzHduifhnvvQKrwjQqx32/GnP9dac1G1MqpAxBqgzBBlMjaKWMHCmV0xzeb++WZz7pPM9pmPfsT9T92189qLfvzjf7gRQB9puxY5KXzTDz76/6J2+2OLt9xI2mgKgV0jKu/J1AI77O8AHWmsBFAlhhgFGYBNyVvJBMtMqYA4HhUTj/35/U47/20bZeKxLSP/bW1+u7UWQI9UONhT9jYlk6Ddnke7vQDXmod7WN2bJapFfkNAY4X7LDy6cL4GaI4EgvEoQs0KTDHJBSvtBm645eaOQELJyRjOidDBEM55VsS2O8coACFFphaLzQZEpWvEG3kOq59XMMEsRFOMTwyiXoug1gLia1mte84yo6575eIHKUSh3MwaNw0NRPc43HMg1ULN6K1d4pl321MfZ63+bXVgPLFKKq6soXBE1hgQITet1iytNHf/ILfLb6vG+qj5O774or23XvvZa665vOHOM+XLEfaXtusQ1SbiD7aX5g8s3XYrR1nqUL6+rI2bbAFL7Pu/skdDqYASBsVhURWvUbFXqRUASESIozGlePjtJ5523gVYl4mnBQD97u/+7Z5c0+/neQYiko0CEiSgrZjgUE9Asz2PVmvedX3wGkYnr8Hn8xYnEFD4she9pIooF4xHFdSVYMQhtxy2hnDbbbdiaWkBbMgf7x+wB2wU0Wb22euFxHOOJyFxLWXUqezKhJbmWLEpwG5/Qrft2WFUuEIDfooVRQjI2e4irpKJSI6x4TpGB2pA7kL1Lu+5g7cGCErGPcs+r4iVwcoot2gt3SxABAo2gcmBmK5+yz0Q96xQmpy82jj/EeklL//n0RIDO6DGlhN/5xdzya+qV0fHoFFuTKxRnCgZZqu5abYWZpvp7Cc4kWc8/KH3e9y+3Z9/x86dX7wBAHfU5BmLO1VLyDHSrh995qcJ5B+bd9xG+dysJOiOW6618ioREDGiWrTO6q1QAllhJPEWJTP6zpMff/756zPxFE1PkxDj333SxYadHqucLWCwKlrNA8iyRdfXKPzzClGRuO9bf6yWwC4lMLaCYQLGyUMlvTORmTE7O4vbd9+OOI5WLZ+9EpM9Tnoj0pSIsJK2kKqLLRc2O3e2tY4rVwchVohmGBmIMTEyAM0s1ArESknDJu+t7zYkCs+395SvRwH+aRkqFeYVXZ6LK+YKHLI77liS0tSUMoF0ZuYM+943fnr7u8+/+nw7ob/li9qFgubPOLGRtT85MDD+QKIoNWySzLbRbi9CRf8TRJ+uxvE/7Nz5+RsAYM8tgGPaU7wjauawDXmgaj68nDZe2tp1e22oPqSoJ6QqfpJ3nr3CM25hOipMJULOWZGhApQnUJAUTG3LairbYZv0zvuf+qb01m9MXxq0kH5jSqqV7+VZaqNqxXhxTs576hmVBMESDtcJNq0WRjyc0woWy439GBowMDxYqMy91RpdTaseIodzrikwmsSILfnqy04FbmcpfnrzjchUS6V4XH3q7vUkTH5vL3ppFzKcAPiSR2EfR1YEjXYTSbXm1flOeT7XKoZQlJJdYzEQm2GwlmB8bACq3jmI8B6d6A0RDlEpLH/XSiYUq/PPyLvnC+uYnLbjHrU7JxMpjKW8nX3mLz/11p8AStN3s1ahq0lpago0PU0yPQ295Jx/HkVFXtCWxbNg7T80hutfDMuZ3P/hLx5b3rf3nwYHxp9gU0ZmM4htHrDa/nRs8InaL9l/v+W660KdZnZg/5lDVY83PHAi1vETn/ZJY4ZfEG2/v6098AHG4aMdcL1sAhFz4cxyqXaM9oEW0PR9YNFZ/R0Ywh0oTrPUxOTImnvEZktv3PXNSy7zC1qvZ0Qf8pAzT1hc2v+Ngfr4yVARImYgTCiGizAFsEaPm4WCw80PWgELBaOGocEtIE4gylDySCtSWAii0SpopAbb9ZgVNVEcF1cxCEZkHULL+tjoz266ETffvhOmEkMBH3rxcVTq3BKRARQY5AT3G9qCpLRsdTEeoXhmzmMMGAsMVauoxzFYqADUQsO7cFOjuzCfOMFpLeoVwvETo+AoML973KEYvLu8lq7fuffwg7wHXo3DcrvF3J+PwuIOCBGIoe18Ibdo/85ffOqC/3so7WSOBU1NKYcF5t3nf2GgpvqcuII3iMkfu9Ka3/Hmi146DXjmfeQjXxPP7b7lI3FUf0JrpaHLjf3/Ze38hRTbx8zd8dUz79j91S855i3btgdzSt0VOoNVFUmil6pdabf27+Vs9oDGxqnS5EMwHalazquFAw1Uo5B6gvA2VdRX33dOKBILSEZpZmGSrUxUe+/xj3z9q502MbmKC1/4wpP2iOQ/9KyoHWdaR8qtzoPuUEdJUEDF4aaliUbrAFRT55nuQldpl8MuTHJjBaOcYBgGSe4RSlAkJsb84hJu27MbJkk6fmqvjq9+WdqxYXvHWmg61Fl9/AmEFNYoltIm2iJdxdxdkNEvp0TdajU52GscAdsnxhD7Mq/lo7vvdfWvhYRlAzXGZVSZCEIMywbWMKzhjv1MABmyFBGlmn4tml3+BnD3DR25dq+E6WmSs09/X+VDF3z5OSNx/C/1wcqV1Vrtse20/b/efNFLp91+Snz88c+s33DLD94nNn1q1m7+fZq1n3PyicefOrv3q+/cd9hs20OlGQFAu2689huW9EtGhVZ27xE0m4iIQKQw1Kn525ldigB15Qr7uCpQjiN3CuzlsHnuql5apTQjTZItsdLQXx//qDe+2N1rUdhMgUkzPT0tovhabtsgDktGaSHpikF2U9mDrB5bTCpgEmTpMpqtBQC5c1iF1HwViLXFmBmKyOYYEMUIx4hKtdwIhMxa3HTbrRBmMPs0QQ+CUOpv3wYkVtfC0cW4/e5JIaTIIVjOW8i4e5Gh0oJawDK9hExiwvFbx5BEBhZec1F4B1RI8O+cT3uGob7BujAgDFgCLKlLfSTvKCsV9vO6Fqf5MgD7t9PXTed3x9DR1NQUdxBhSn9zwRef9IhH/Pqn4iT5p9rg4BNgDBaXFqfPfdfz/3xqaop3+N5hEZLGU1hktk7Rr+7b9+UbAGB+FjhStu0GSYEpJiLZ+oBn/zXZxtOoSby8axeGfvFBsIUTVovoYKBgv3FsYJMIdiUH+/KroasBB29rCRwCSjkFSzSwvZI29nxw+2PeYPd+66//oWMT+/RC4m+n7VaWRJVotX29zg2VFpBeIhKk7QUwgGp11At4b0srOfgfuf7DlVwxntSRKEPhMoUEChNHuOW2n+PAwgJMEvmi7s5NXNjhpTGQ9+c7ps7h0Fk+Fk3BGx7U7lJZHZ88CjhmamUpmhxhMKr2aAudZxOuWY0Y27aMYjCJkNt83WcWhH7I5+VV+3YqkHSAtwzW7iIECggxcZY2fzYa6TXA3atR99TUFO/YsUOJSKYxjQ+8+Qu/Wa0lr2NTeV4S16ttm9ksb2GpsfS/z3n3s3aoKhFBpwsYT7rwxbm93/nTffv+4wYAdPSl7Vrk0vlOOfnXv8KaX1dRpXTfAdvaO4vImA0sn4q4lgDGJyVqkEDiEZk+44fJY3T9f0RarW0dgh38uxMed94LvSQ2AVY5Ojr230q4xWVLuPTCgjxKqry4l+OfAZSgmgM+TCPej8IQtNqLSNNlgJ0nln2CgrP3AMoFAxxhgA3YN+6y1p1rbnkRN++8HYjYqczkCymUFVQKCq7DuAVvt4MsCoQUytpxpJFA2H0OhsMhk/g61F7FJmApbaGtWQEs6yJyjjniDNsmBjFUrUAVYI4cVp1cN0aFNx8Kaev8HUwGTAbB86zEEL8F8vBoQAUWUgzCLUIEQQ4l/fsLZy5ccKrnsZe+ZYlLRPqhC695zN/80Rf/plYf/MLQ4LYXc1St5tAMyE2z2fzzc971jD+dmpoKRSWK8Ue7d3+3gY47UtbywB4DUmDSXHfddH7cyc96v80aT6hWYm7s3I1kZBhRfQDWJ6orsa/A33GEWFLElQhkDLSdQw8iIdGpKUlKVUkGttWybPZvTvytC+ztX3v3DE6binDdtP3JTz524ISTfu8HCvwClfoylT28Zf9Lf4lLq79TgChHszkHNowoGoaAwV5XFGSoM2M0riKy3hPg7UdrLW648UZkWQaKzTrSnooxBq9tGLeL2Qa3hi/C6R3tTi3tYyer+1RUsJS2EFcHEdQSt2g6h5dIG1vHhjBcr0NEnQjXTmpg0aWIAGFXKysMVHvw1xvhPJfR5W6OIuVGe34uM/aTGzj0iJNfQDA9Pe0k7nmf/7W4gtcmSfWFtdrISG4N2lmesyHK8ka80lyYev07n/5nqkooSd5AoTfS3Ual6CZnCz/g+Ornbrht+XtVrT/SNFPbuHWvGf7FByLnMME6s8bNOyftLADEAmnlAExXGKl7KvR6jJUFkcTVrQPSmv2b4x5zzvKe66Y/h1MmE1xPqcFzv66a/R4hpnCeAvEHFAtJ73U0XCl4xLtQSd7RhhYajf2oDzAM1yEKRMpIxGBrpYa6uJivA64oTMS49fad2H9gP7gSO4AEBQ9t6cpBDUHJrPc/nSTUUBcoPAPvES9GDRSMJsXDVn8/aZ6h1W5jKKmWIJsCm7UxMTaAseEhpy1owKp7aQsCwYTcDacddL2O8vPTPstIN4Uid1BAIMJkTS7ZF9/9qQt/Cue8OiZzXX2XO3JF1PCh8770cI7NH5iIz6jXB7erMtKcRGBBbDnPW7y8Mve/3vCOZ/351JS6RL8+oJO7ewkRBSb5P/5jpimcX5rmi6gYpXTfAbT3zyEhUxSEA/xq7tMMOXcoH1RdlUtCKfG+7FLt8ZJoyNwlw4qKVAe2Dpt46MrjH/OWJ+P6mRSY4pzy/2w1F1NiYlXRQuIJINappAVqKgD6S1sgplKdvrC2EMFKhkZjFpI3QGphcosRk2CAjLPfyaGVyBDmlhZx0223QCPyTdh6egEVp+44lgKRV1uZTBHeCrZx8TzLL8OruhpqUZF2pQMut5toSe690gIrDdTrBqNjI8isRa7O8ZVDnAOKGRpFkCiCZQNh03kopQKG5dlwsNkCde9ZVGDJ8kq6JBTT3wPA1NTUwdSww06qSs5uJSUiff9bvviwD775i+8xMX+pXh0/O4nHtqcZ2yxXzUUIDOQ256XlpenAvNPT/ZkXuPszMIIURsX8c54t/Qja5Iq0ZWXnLnAjRUhyJ1FXKlTLDA0gMqBK3M+/siYRkfdyg9tqJB7YPh4nQ39//0e96UnAtCRUvdGq/NypoapllZWoI8XWomL5oAigqEi4CJUliRiSZ2itLALtBgZJMGRcyaCyfk7G4MZbb0HL5iCzOkuoXFih19G2qvCClrSXniqZ5UiS9JkxpO771ADzaRM5CURSDNQSbNs6AbGuu4YyQQxDDDlVOeQ0+61TTACljbq2DZEbt0QUUZq1/6syNvplAJie3nHUbF9Vj57yjPvh8z7/C5e/9d/+ssrVLw/VJ86rVsa255lIllkVCyMWUM00z5q8uDT7F2e/82k7nLcZijWYFzgi7UUPOykwaQ7cMLM4dtwT35+njQ/GsUG2tIil3bsw8KD7Q/Lgr6SOJQs3GZkIlMTIm01XQH6NOK3xz6icbeVmtOE8MzapTmyxaj920iNf94JbvnvZ1+5//2d/D6q/6OFPbpgeMVRI1BKRT20MjOAH6Mas5FqDe0NQARiKEJHAtBYxJGOoqILVoanECqIkwi27bsPs3BzipOqkPjk91PinhmIcJdPBY8pDuqUqYGDcuYMU9lU8EMYUzhe81+QcgUQM15TbJR8QnCrdSJsYH6hjy9Yxb19bKDlmLSpqkvHvzLtcCoBNcLbpKokb0FoCgoujey80dW6VisMYmc0B0NXTl5/VcMCNI4+8UlXasWMHeVVZP3Del0/kiF8FkjOrcf1kRgXWWnHYH5ecKaoKVtE8NfMrBy4675Jn/0mweQ+G1b4nMDCCFB5Kalc3281z2VQfwsTSvn0XxwNV8MQ4rPVFzqlT7BxwoHxKAI0Umvevs0zeE1pQ8WthcZlM1CaDW05ItXnlCaf+4VPN7Xu+pGpf2JniTmQ4b3ZHRe84VDrnNt47bCgCk0EEg4QiEFz8lskAPnYKVcztuQPpQB3DQ0OoVqquQdzKIm76+c9hklBHyBTDWItUSg6h8u0q3Ni9A1dRYlygS6NRj7lGCC35FqfuObrUw5WshZPGtwFJhCy3YGNKSLSeMZXfQ/GblBbB7gW3KCtUsoaD0q/+P1UoWHi5eWAPKvFRqffsGBcF4773jV/eXqvQi6F0Vq0y+BCmGNZasbDEzEVUzPWQg4pkZmn5wPvmR7/3Vs+82EiixT2EgZ0UvvXWmbmJ7U/9iM1a74o5UkCxeMttGK/XkFeSYoJ0e3cVFJErPZvpqhlUVPQoO2oKliypkCDTytRWq9tPTuflU9GIvrO5MDubcHXCrQwejuQzgcjn0zIYJgD9QYg4gqEYxgMYmAwMm46PSUpOJvHOolywODeP9sIiKrUKaiPDuOG2W9DKU8SVSp/iQL1s4RmQFFqsN1RMekIJtAa/bPWdOv48AXTh/0G9D9/l6yGqDmK5DVQrBGPC+2CvqPinWvI0Fy+lBPPsBbk5paDQEQrIpdvFFtVavD0uxrARm1/73k+/7TaFEh0x6evwyoFxr5r61y3Ly/mLifjVSVR/OFEMtSQWgJ8EviY1QCRKLKqwvLR84K++tqt9/tXv26HYsTHmBe45DIwghaOB+hX50sofRknlgcwsWF7i5dt2YvDBD0RK/dZ4QJkQJRFsM/OqWj9J3PmkNI06f6uClUxmE4lqJ56ScmVKamgjJ1QgqHAEEwqks8ug4YCEAiF0JRIQIAGk4RnC64Bd3nT14IUgHSmB2BwrjSZund2PfcuLoCRCLhaGe6Vvz+wPn3kG6r3tcvnewO4F+GPVU/F7KUqahjtKlcAUoTYwjFZusNTIMDroWsgGqRnCUx1HWanvr1/8Vo3bE3tIJoUQmF8AnPrv4u8WUCXlpdZCVkmijwOgHVM7CNMHdYEdKtHUlBaJBh9665dGjElf1EyzM+u1kUcR1ZBluThO1S4cihZPS9Qi5+XG3MXnvPcZFwCk0EkqhycPOojDfFNHmFzW1MT2J/5ZZAb/lLluLYxpksHoQ34RZusWZI51UKiw5IIPccawcy2o9apuzyOSPk8iQHxDwzFWDcnsYlQYzUXUsxyjVlBVn8RAPm7qj+mo877gX99XQ4XHWAupUvYau84LYIu2prj9wH40YUGGOjnRAbRB8AkLZelWUulLBqPjQcX96hOYiGq+eEBICuh9LmU7IHziARhERbipXhvE6OgWsEaI1GJsMMZghZyU9HnZQSL7O/e/K6C2bAp3P6GuS/t8YyoztHveVsQKrFlo7P7qQx9w3OlnXX5Wvmrgd40KxgWA9539s0qtesvvxbF5XaVSPZW5jqxtBcpQYkap2bq/YUjhCkl5pTH/7te/5/S3lMJMhzTWe4AXukzTAECD1fgjkGyPYbBh0YoKlm7ZCW61YCBdr4u8G0AiQCulehXUvfUj8f9CcElCBSkStqyaJTUscwVNqiJFjAwMq+QhiQaECEDJs6rwnRgdMaS0eSeMWJ9kIT7J383okBZ3YGkRbbUO6+wzf1xtSZe95BIXylzgxx+uXfJKs3dkmS4IVdn84OK48hZQUUU9Ug1MaFCt1pxPQQWZKhZW2miLL8AXijKUPco+7EMgl2l2EJHSQWkRioYqxcMjCAln2gTH8cfOuvyszOOeDwsFFNf0NMnk5NXmgxd+/vTBkZ2fqdYHrhwePO5UpbrmIgImJqNMbIt7DR53ISiRqlLOC80D73r9xad3bN5DZF7gHsfAEGCKbrnlCz9X6McUKYFEYwaw0sDibTtR0ZJn0xPBZdCgag6W/72KChhkCSDvB0INNVhKaphNEixFFVjfS4V9Ubvehb8IhxSMsOFRgJix0mpiud0CjFlzT/FwQhs68a13WoLryEC8qiZ0uO6qQ/rsFypwRCZBUqkhV4VlwBpCM8+wuJLCIoZVQDSHlRzqY9bwS1AHS3Tnp6RCxSSMDM2fxKDPAIenZE53ogHo8rd+4YmnP2TrPyVx9dND9fGnGFPVVpqK1+mZvQ+EwJ3F0nnWvRNdeLk5/+5zLn76W4NqsVGbt5fuaQwciLjKl7Wz1h0EJoVKzQCydx+yfbOIwkPxwURln8EUw5Xb6ZiaHcnSJQ19hwVxCQSr1CAQRAxUGTkbLMcJ5ioxGhT5swYQR590aSpLwVBZgnrOH0i96qloSRt7VhaQFw2XurNuwmfull3apYM5q6vaU2ga3WV5VLxkVKdfCAUctaua0WFWLsZbSHN38SI0V61Wg58GgM8MiyIstdpYSTOAnT+gbBAqqcOEw/ryQtKlGnVakOrqLZTWFV+hkwjCQpbkY+/47Nvm7mrJnJCyNz09LQTSyy743G//zR99+cqkWr1mqD7y7Go8kKSZWFEiUWE4cxdBnaHSBBNYJRYlzs3iyr73nH3RU97qQB53TvIGugcysCt9s+fn196ikCtVcyIiVRLEarF4605oq4WiOWDQ1ADAELhiVlVgXJVipx7N1IepnCVIyAQOUUSK1BAWY8ZsEmEhYqTsUtwObnqVpBn6MbFCWGBJsH9lHi0NxdV7HT3+bOSZOTjH/BCsCnK1Pmlg9UHFGdf1ZqP/Nb0NS2xQrVa6m6T5hATLMRZWUuTi72nVgli+Xu+2Hvl9yPl1jSFupot7cqVPHOTAdanMuADp+990zakfesu1f1dLBq4drG99cRIN1/IUAomUXOnEwsQB+iw2vieOGuGl5oFLzr746W9W7/6/K8wL3CMZuCAiyj6UZSsLzhxSNQxwo4GV23aCrZMoCOU04RQ1TUzhnSp8zH0nbvBrrmYYIUKm6vrnkjtvSsBiFGE2jtAg4xL9guMX/fs6rZqj/V4lMZYbDSw1lsFMfQ7q2tmfxo282DNMLCnV2yq0kP7o4v5LxBqkinq1hmqtVjjsgGCaEohiNHNgoZE6b4JK19NddTrKi++7Peprbc43pMiQS+sz7/v0234+Fep5HwJ1q8qkH3zzlx73gTd96WOxqX9xsLr9FUk0PJinbG1mVDVmIKJQs4tCna6esapPs+IIvLI8996z33X6+aVM8rvsXLsHhZHK5ErQ7t81/bPx45/ySdH0LEPGQsnEbNDeOwcdm0OyfSty62szkbODOY6hSQZu+koS5Muq9nmUxfQKjOixv9YqrDhV1QHAHKY4ZcZiEoEQYSLNwHmKqN+JA+prHXwn+TFbsVhYWeqI03WO6JwueOBLnmjtHO20zY5jC+qrdmjHG14u1duPyoAOQ4SBWt2hxIIn3J+DvPedohiLLYt6QhgwLpnfObbKtbAdSSmzK6hR4V668DZBzVJVjpiXsrlUbXoVALp+8nraaBp7OdFgGtN4//nXPorZvNaQmaxWRwetVWQ5WagwEQwTQ7lciUQRGuUoGEGoClSZVIVyXlo+cMm+d//Hm4MH/a5K3kD3UAbukBrz/twuvKySjNbERgoYii1jZddujI0MQ5LYJ3x3yrpElRhotly/IULRRJtK6mlA/JTJWbe+12DX8/dBHxJkYCzGxq3KqhiybRivBXSkobNNN0KziwtYUVfGNWCOi6tuFBvch9RLYuOZtmtsnV8Pfg4RJJUakiRxC1IfqGqw0YUM5pZTxMMxIsqLZxBs6FBbjFedozOiwPRuTXJLrDKJEEyWZ19bOu6EbwIbS9rvQU/hsjd+4Vc44bNA/JJqMjwmlpBlZMl1XzXhoYgKYL2z0q94QkHz8e9INDhSzNLK/MWvf9fTLlBV7DgManOZ7sEM7DyCczs/96OJ4570acR4ERNZFTIUMfLlJpZ37sbQL9wfLe/gUBEoCaJEkccC5Ay1jrmFgj3XmbqFr7ckyJiAVG1p/w6FEItlYDkGWA0ojTFgc8QeVaUAOiVqpHSBcK6QTE9YThtYSFcgpvjIU5DGa7EZ99nv4Cwp4gu2E0HWWByc1iAdVVkJ1VrN1ajyse/ylQEHSAlholaeY7FlMVF39bCUnROLQN43IaU4fpEp7FnVx5H9BQotgZVa2QKUso9f7kJHZmZm7bz2XtjjX59/zckRV/6ANH5lNRk8wYpALFsv4k23penejxC7DiB+HM7kLzQrBYkSiVlszr7vde966gWvO4xqc5nuwQwMuJpVM5YpvixL28+vVCqxq90mVGGD5t69iMbqSMYnkFkLZePkZ2SAJEKe5V0opALz2zN5izpLCmQSKi32C+W443I4RKTGERQGmqUYzNp9j+hHREAqGWaX510q5CqJRLgLwtdfw7cTlc5CVK7g0VHvteuY8u8KII4T1Ot1FyGnrt1XkRCgscFSmqISJRhMDNzT6n4yIR2yfHkhA8B2qQoEhaiKiuVGe+XGoXqtCB31s+wVSjtKsMe3v/6KibHKxCvjqP6HlerQg60lSA5hMkRkTPkZeLW3hPsuzRv/vMip81ASJQIvrcz99R3v/sabCIdXbS7TPZyBZywAevxvDX3z377RulZVn0NEFkqG1CIWwfItuzAxOAIkiSt+TgCg4CSCXcnQkUydZ1vG4QaJ46QAQ8T6vKd+5J03CkAjZKxYigRADCHFYJYjEQsQwZIrmdMhHwoBQQ0wu7yAlqSgouzqWipz2cnTfzx9vcdeHe8godZaEbrnHBEgEhBmLnTExhR1yrqODCpncQ6HOM+UMNtsoVoZQCzG295UZBKFHOPydCftpxETwM4aZ5hPTc+cf2Bqaop7cc8KpTMmZ5hmyGIa+hdv/Pvtwzzy3CSJzxqqD/86UYwsFyEQkWFfrp6hZD12XIPjwNfJ7n5vgURUiVQAa1aai5feUf/audO6wxcYOfzMC9zjGRgApmhmZtpuP/l5f5XlzWfEEUfQSCFKETOyxQYaO/di4MEno6V5oapRzDCRAdLghV4vrAFvd/kOd2tO9rKEcq6NjAkrUUeRNZmAVYuEgPJ1FA5UsZQ2sJQ2QMYxCaMfWmz1wrM+E4e/Sn9rUMvXE+flhU07k1cVkYkwODDgiwWufY5iiQl2P0doicVCI8Vo3S2sZYRa+aCwCHAfh584Hds0WstLSaKrSuY4ibvDJTLMwF70mqu2tCAvlYb8wcD2wVNGB7eg1U5FVMHM7Do9dJyXnUqZ4X2uZbyEkBGEKTcrrblL9777G+fu0B26A4dfbS7TvYCBXfG7P7zl4ddddsIPvhjF+gyQWDAMSFGNCK1duxGNDMJsGYUVCyEGxzGoYiBpClojmtaNYXXMa0XgGoevnrJdE9yTZUILBjYWGGVE4puQ+XpWnXxbp2allGN2eQ62lB+l3E8hvHNUqIAImkahQGPtRaw7Rh2gkvVKBVESw4p0Jv1GBqEAU4z5lkVcFQwahvpoQVhLw2jWg1YyQZTYqKbXvP2fL/w+gKIs62RJ4r799Z+ayFbaL2opXhtHI6doJMiFNMtFoREzwQFJwpqqnk2JfJZT594KbHvpPYsr4WMJauYX93/owNi3zp3GDsWOHUe8hM+9gIGhwKSZxrTdQs+4LM+WT4/NEIt/xi5Cp1i8dSe2DtahFXZQQxagboBli9Kb6wqhlJ0XwozcIegdw69yKLn9Q6nb8J3rmODs2JUoAmmEYSgGqIVIstKVATKK+eYSGjYFog5irGObr7eQd49jo4+O4OCUnTpe3TZeMCG6HWgAmFGpV92CiM7jWI/himR+AICBqMHCYobqSAJwXjj3Asy0/C764dUV4GY6nyGxfwdAJycnDTCJmRmyMzOw7zv748Nz8+0XNBeXz61VR08xzLC5ihWF5IZF4FNd2KvxrpRu1yLMcItr+FOcRBZxmVNKrqMck5rl1vzlP27ddvbl0zs8jx/5+lv3BgZGSDU8+bgTv3Tr3luvi2jgiURsoWoAIGIDWW5hZedeDD74RDTUdTuMkhh5JYa017ZqAzEIueSHXv3PM58oo80RNFGABZQZDIsFBY8uASt5Gwday667tpZUz3WwyQe/fLdjTjSUsS3VuyrQWxuT8wJFHCeoJFVvI9JGDy0NjECsaFnBQiPFxFAC2Pygh3VCaWRNRMZm7a8/eOuWf7t68mrz45kf6zTOkKnTpqp60gOev++AvDEyg4+uRHVIzk7nMcRWLPI8h7U5VAjqVwwRv4j33guVNCDq1BuzIkoqyixmuTF/6b7vfeNNl183nau+5pBSAu8K3UsY2Enh73738uy4E0//gNjGEyMz5DqYgBApYBho7NmH6sgwKluH0fSF5ziJIK0U5Cd0X2WVBCIEa8UhrLrezVq/+0+81LEEiBrkrD46IYgEqNsUBjlSJuxfWkQGKcISxTn6qOZ9Btl93XVAIl1HkZN4zoFU1h36nTd4mgn1gUGQiZxJcZBrqHSfA4Cr/gOAuIKVdopKIhhMDEhy9At7hUdOvrAe2FCuKeLIXHnW5WdlYb8/edmHn64avyWKhk9jiqFK4ovcM/lcRVWGtW4lEOvDVoWvqrQgaaitHb4L2gcB6pLxAcsrzbm/esMlp58LF0E6aswL3HsYGEEKn3jc/a/ddcft3wLVH0OIrYvjuMSCRA0Wbt2JsfoDYGoVCASmkiDnDCxrMUmhxzq0ElCWXf337aKOOuuSQA2axjO2EjQVDKhibmUBjawNNoxQkLyX+taT7t5jjc/Xo26nVv/TdOxjFYVJEtRqdUgwJ9ah9RcSgkCRqcHCcoZktIoKRaDyUhI0iNJISFXIMDfajRvTAXwSAP78zCv/pxBeT8pnVOJRZBm5x00h/6zz7FQVeZ77GtU+/l0kbRRLTLGodRx37nPPpUKwZmFl7j3nXnL6+epKjRxV5gXu2VjoXlJgkr/73csbKtlled4CsbNqLBTWWhgS0PISVm7fi0S9LZwAlBjXEX6NExMYVmw5BNlxsKzJM2t/qcpoE2MhjjCfJDhgc8w3VwDjKkt0NRbzp3IACy7FIt0W/q16FF1b52xrjYqwzpddOxKqtXpHhK46qGyLh2NszxbCcuK7JgAtCyw1cqipOA1lVSzen9U/9Cxva2T0oyPJib/0Z6/4+JVsoi8M1LaeUUnGIULCrESsTKTobCXklLh0S/EVOMXH9x0WRTsmRVGF0FnLCnKlNDQzi8uzF597yenn39lk/MNB9yYGRpDC4yMjn7I2+0EuOVvvIxVSWLWISNHcNws7t4QKXH8hUzXgiIr4YyCHsnFOi7Za1/UwSEHyUrRvHu3arCIQqOawHju9lBgsVwzSiDwYgLExdvMM7HOPqS8Tua2rJnbYwpkIRb2ukH65HkqEiFGt1UJpgz579Cwcqw3K4p5CQQCXIG2w1BAsNVMIl58xun53ajcxMWXDIyf+NpP56sDg9pfE8VDV5mohDGOY2XAnbZNRSFci5xMpiuMp0ImDs4N3+trigY8Dc4sIrEIIuVlszl56znuffkHBvEcwVLQe3csY2Enh66+fWVZkl+W2AWbXxaDA6LKCbYaFW28Bpy1XMyOJoLT2K8iJkGHtyh13liwRcgKSgTqGx8cBX4Wy310p1IFIpH8qXlcdZ/RjnP4UwiIbmX2iiqRaQxxV74w/zZPzaruk/k61GwXDksH8chuZtSWbtHe8rltjUh1OKBl+SmyGR9tta/PMKdYKuJY76ClUwKXkeiYYNmDmos4W0HmGYQvP2sd4VSHCJjVL7dnLZgf/41ztLFLHhHmBex8DI0jhqsE/2rzxE6gQqxWGB1AIo8IGWFpGc+duxKpARKCKg/OxhDpLLsmfWJGJOIRuqZxH4dzw1MtA61FHmvhV3xIGaoMYHR13JQWkXAigY7uRujGwUpFJZKEeSO8Yw23cs3VGGnLlrQcflHOB1mV5L7br9QEU0r9LpV91l8V4ypqJgtHJ4+iYCCCFMtBWxtxy5u6C1FXv5FAg0JfxMTEoriLNSLKcVAVGhcipw3Bpk361DS1WOUBHyX3m1OiOZC1v5feoqshtrlZzZZPxUnPf+6+7+W/fOL1jhzMgjiHzAvdKBoYCU3TrrZ+dA+TDYluuZ7u6AuQK91JqFKG1dz9kYREVQ4hqCWxpNXaqsQPPWzl4v7c7lxkUVEmHSR6oD2N0dNxrsBsLWJWxub1DWK3ad1OoXV8aSmESrNpXLKI4QlypHASNtvY4u7dOBlInBq0AMZbbiuWWRb/MJoEBJXXAVKC+RWR3eR//3FRdIUDtvHMArvovAdaG6iV97rUsfR08UkVbvNTYd9Eb3v30N1w9c7WHdxxb5gXunQyMgM6KRD+e50s3MTu/PwCE/F9DQMUKlm69HWi3wInLzxaEvj8CZYfeLddD3xh124Frk0WoPun6HRHqA8MYGdkGReR7HXUWj27LttcGddIc6K8NrN7fLRwF14cwTb97IZcjNDA47HotF2bsRudv2e7t1HbuurHSmASMAysZWrlv3150zQCEDUxSBcisaaorfG0wdXWqvYO4+B0g54GGU6fDRv6egiPLitVcUrVo8Up79h1vuPhZF3hv8zGXvIHupQzspPCePZ/fJ6IfE8mISJwNBBeoFxYYQ5ClFSzu3IWYFFHF9ZJ1U8DCklOf++LoNzKEg0xwpxYDBBvsLMfE9TEMDU0AIC9RwgQOVaDKfejLFBilp+4VFL2N1dy5u8NA/UersCIwcQXV2pDDBWN1o7T1KRQbWL2wrdYQ3HetXDG70kLGUZdbIIpjgIxrIgddhU4LkYHip2dIqG98p8551qlDpoVzyzn0wihULXIR0+bl5oF3nXPJc992LL3Na9G9lYERStAq4yNptrzLmMgt5l0TRlCJgGzPXrTnZlGpRYDxL1UdWsnag1R2LFG/io0HPQbw3tCABXZx4EEviV1fmNXn6r1GR+oeyvVDiKnfedD5ThXVahXGN1bfqK2/6mp68GMdrxEoMljKMyy1fWtYuHtmU4Fq7BBU/pl1itz194oXNc66xrLaGegiTOzKV6sqU2YarbmLz3vfcw6p3cnRpHsxA7sStHO7vnibzfKPqOQUkcNWOgeQW6JZFRWxaNyyEyZPEVVjqEfgQAhWUCpNg6K+b1GZ8aCvs1salqlc0qa8qIAdfro+MIzRkW0AJwjaX7H1eEy7mbbXeUXFZ4UziNk7eKgjsfqQgmBMgnptwD0XlMdadpz1ObZUUbJ3HP2uBN+21DnHDAgVLC63IJo7f4SpAHEMsAWzq8zRxYTaCZMxVqcnKqEoqBcgOaRcYD1cSSABGMKR5VZr4ZLz3vucNx/rUNF6dG9m4EDEknyg3Z7fDRCpdmYb+6LvzAxdXsbKrl2oJBHUv6pMcmSka07uwzbAPp+F0qv1gSGMjGwFUaWI1d6V3CQJKnlw16JUv6Of7ayKSiVGUqlAjvSD6LowQYmRCmGhocg4AsVVKMXelu3vpDtYNMB9LwV4A4Briq4KVVIitaCmWWkduOTs9z3rTYo7X3T9aNC9nIGnBZjk2dnP7LKaXuFsYVbV0Jza/SQIEkNo3bEf+cIC4koCgUGm8KVY15kQ6KzuvdQ9uXTV5jomeOyzclHlMoBElAgWilq9jqHhMSiZ0vHr0fr7FLYfOqKpb2wZrtxNpV4vgTvWZ+KO1D34ONYkj5wK0ni5ZdFIFYgSJ+/VOaTKzLqKkfu9k1BwX4MKncIhw7ylzKKgzCw3Zt939iXPeNPdWfIGupczMACcogCoWqv9XZYtLhByr3cFLJHzssZQJCpYueMORJJDSZGLrE4070MbnabUw8AMda1givP07kHenaao1gYwODQGKfXxvbMj0uJoKmKia+2XVCoe9wzgoNc9tHGsexwTIiLETLBphpXlpqsxDSCo4drDxAc/bWf8rhGNhSspb1UJAmpzo7nvkjde8uxzA/vfnZkXuE8wsCsEv+vm//Mza5tXiaREZPp6pmIoqNFA68A+OOwVcKgBpH7UweD2xkI91G/dK3W+rddGMDy8BSGm3U0bn2eFGq5aqOohJtolxURRqw24BItSYvuRoMDqrlYXuyoduUW6uIKVhUVUK1VXrVJKTEsdMEnXva3hwOv+2Gkdok6WizbMUmP2ote/59lvgvfX313V5jLdBxi4Qxzjg+10eZFZmUBKBdDWqa8CIIFFujCLbPkAIjh0Y3lydxp8OSJg1Wf9yNWl7q9qF5N37ZG7xl8wGKiPYmhwtPAfd1MvEqs/EVCouC49TyDkNZKSRIuiGNVqFXm+kTiab3jWBdRYfxyrzkDsytymKWRpCdn8ImyzhWqSYGxk1KGrSoBuUaB/afjObk6XZrfBtYwJi5YVq4agwiu81Nr3jjde8uwLVD3z3s0lb6D7CAO7ErR37PzyjxT2U6pCRNwTV/ATgQSsGbKFebDNEKnvgHeE3mdxWjrYJRxjiCrqg8MYGhpFeH13DgXWuW5vNUkigoigXh9AbKobBYXdifBSR8U2EHC7iXxhHunCEtDMfERPUa/XEScJoKHsrVtUAyOWVeleu7jo1+y97mFTQEVEU7vI80t7ps+75PlvuyfYvL10H2FgwJWgBUzEH2i2FlpM0mlKX1rVVV29qjhtQZZmwayAD/z3p074Qwop2/ls1d6lyUYiiEQ853afn7Qj2d2mDptNBIVBfXAUw6NjAEXo7ux38FcqJeii44FwXEjxswADSa0W2qf1nHc1xjpIt85KUA4xeckHF1dWdoXxmQkxgChrQxaXkC0uw7baiMJ6KU4rGBodAkeu40FYq5yqreBwTY+6EiXvXeAihEUupcjDIwWiuRIbadsVXljZt+OCS1+yw7cOvUeozWW6DzHwjAWU9u787LeB7J9Ec3KBBI9vKgX7SRWGBFg5AF2Z85MEd1kKay8KCS6ZIMSCe9GF5ULpnWPgJYhBfWAYwyPjUETQQwzxaDALihMHznAMHiUx4tiHbHzu750FcHTuyVWfjIUQC0DtDPnSMuzCEkwzc59T6Dfsbp2MwcDwoGsPWzJnVlH4PGRXKQpPtQdFu1t0cSEFtcxya/873/zXL56empri6ekdek9jXuA+xcAAsMO9ecZl7WwpZSb2kaRu8m861hS0uB8ma2zIfdPto13tse39hMkXNPfXD/HN8LeuswEMEYN6fQSDQxPQnlfZO95+if/e1uu+qOMEDNYHnR2rfQZ1UCqdK2zqWoCRCKjdRr6wjNbcArLlJpBrMboAwCACcpujWq+hVh9ALoLVT7AbqNL9rZP8zlEV4g2qYBKKMm5lB9499eFXXjg1NcU7pnccORvpCNO9qKTORsjbwrd/9ptb7/f0z8Vin82IrKqafgLMgBBnKezSLCojMVoc+v/2p84UWL2PwzxT19fkxUSQbB2G6pDzNYXvO93vXD46Q1QwMDgEkMXywgHAV/QIWnk4Z285nsCX7Hs4QbVwbiVJBdXqQAF06NyDF2Fdo+stRdRh3pBxZMAwosjTNtrNJrSdwqi6yeedh0C3NCE4e39kdBRsIkie+vNp116qq9cUJ4mDU84tHgQosYpi2TRac+94+0df/TYPj9R7ks3bS/cxCQwAk0xEqqqXptlKplBfM7y/DRqBQCuL4JUlxDg0CP+6pI6BPZLx0A92o/SwSmBwcBgDw6NeddROJZh1qEtiUWg9KqjV6jDmzq3tXbKcfNPNVop0bhHtuUWglSJS6qMGd2OWRRUcGQyODCNX6R5oj7c8SNnyBrgwmFiBiKiIikjDLLf2vevtH33126ampjyK9J7LvMB9koFdwv/srs99VTT7VyZLBLKs3QEJJYKQK/cSaw5aOoCk3XKunp54YhGmKBxXa8+JENlwaqKbyOrjwV2d69HNDO5KUmxQC6j1vY0YogYDQ6MYHBmHR+MXRyu0KCfbS70hMcMR6rVBAFQqSUNFNYt+GwBvgztQCBO5Sidpinx+Ee35Bdh2CwZB0YX7jUyxBQ5VUQhy5JKjUq+iOlCBlbyAuDjGDceqDwspTOHQcmQtoBqKOouKLpvF1uzF7/j4H771nq42l+k+yMBQ55EmZc0/kNuGkBEvWnsmpk/+ViJQ1oIs7UekaTCRVzmYNjyAAkwfnGMHiwOvezMe1hwBEmNocAwDQ8OuSN864yN0T19VV4qmVqsjipNDQDc5M4AUMAJEAqDZRvPAAlqz89BG21moXKresYGwl4VieHQUHEeQkEQhvr5X6fByVZBi89+JqAIsghVuZLPvuuiqs948Bce893TJG+g+ZgMHclJ4eEA/N7/c/OZAPPCbQmTh2+StsqkARKzQ5jxMowIMjiNXFw5xXk8A6jzK0BBGcseqdHtNySuuLm3dBTzKYdiiwgZKnuhVVNKPSQs7Wf1ZBwdGAVGsLM8jNBRDyX7ujES7PLdEjPrAoAOdrPP0wtQPzjQiIBYgT9tIWy3krTZYfDmcDa5OQf/paDeCgcEBSBiIanDB+/1CM7iyV9+XbFYFIMoMETRNK5u/+N1X/eFbXTVY6PS9hHmB+ywDQ4FJc8MNM+3x40+/OE1XTo3jYfYdRDvMFzwkXlzFqpCFOZg4gUSDDlRfiuFSSAogfwmUTlai0O4lVKcoT/DV3uNVA+/5JkjxkBtLACIMD45DRdFozLskdaWe41DAFsn3aahVq4iSCsTKQRkOpDDeq6xphnSlhTzLAFVUfEtdUem4vHSN8E/XvXnprBaVJEatXoMN3mdV30GhvNytXuAouK4YAjRNo33He9511WsvqE3t8s0o7j3MC9w3VWhPTgofNzb02TRrfFOhoY0RAHSjesIrV0WctqBLCy6LCN4nq2t3Tuhbc8mrgQd7+ASsqR6uSUqAGqhGGB7ZgsHBcYiELCagPPnDRdx9kHNeUf/MpPKYGM4BJ+0WssVF5POLkDRFrC6OW8A8NlxYoHR+AqwKBkdHXP0tX6sZQAcEs97tQ0HMQtQyjda+i9995evOJwD3JrW5TPdhBna28PXXz6Rg8/40WwbIUsADAx4BVTqACYhZETeXETUWkMDClHTNgMRyyK2Av119WSWnPpvgQu6Z46FAXXDSACi8q1o6h/ZBesGjwIRCHasJDAxMuGqXan0rTwGVGEFVEUURagP14vph/J3CBS6IFQuAdhv5gSXk80uQVgrAtXNy6X9wuA8uF1T3mOseqCOArmR7/1IgBAxPjEHYjdVAXUubgP4qhd+6zgV1pcW4YRrZ/DvfcdVr33xPwzYfKt2XGRhBCvNY7TNptvxDQc4iVnpzTIMQEQIsAxEUvLwAbrXAMF7tO5T54c8v6us0rT62t0TOnaFQQ2twcBiD9VGIq0eCjhrqIaAqGBgYgDGuVA31LjzkSrwia6G5NI/W4hI0zRAJEKNcVcv7AjnUZC6Xg0UXiqqb8VA8B2stKtUKBgYHoerglkD3cf2KDqjjVBU0uJHuf9dfXvGqC73Ne69lXuA+z8BOCu+7fmZZJbskz1owbApodCEZikRw73JShckb0JUDiGxalG4BDm7nlQ1eIg/ORy9Aoax+Om910RokfI8ewd0rygBXLsa7ygYGRlGvDCEXx9ZBokIBZkKt7nodFZkC5IqeGzLg1MIuNJDNL0NaKYyIY+hVdnvwrDt8d2cBLBeO62gVRVG/wj/l6lwNDw8jjl3fYV8ZtiTJfeitJM2tunzeHCu83Jy9+O0ffc1bp6amfMTq3su8wH3XiVUiJ4W3jw98av+BxvmIB3+FQEJAka7kfFiOeVyFDgsDQFrLoOY8KoPjaB/KWqhudWAAZkPSVb131Y0mqNGrqcex1Rk9lBTDI6NQWDQbi0X1RRGLar2KKIkh1iOzfOldTTNkzTbQzgArMORS/spOt+JKq36hrhWGyC+KRdZXhwkp3JNzJ2BoaNj/roXXedVT8ouZup3EypJpprPvfseVr33LvQFhtVG6r0tgwEvhn/70M0vK8mFrm8QUSq4W8AIUIA3tSMJYcmBpFtRedI3T1Numa7pZOh5ZJxc7n62WYr3kpTGtF0btd2wQca4Y2PDIKOoDQ65Yn7hyMtXaIEg9+EItkLUhi4toHZiDNJowojAcwl+dulxd/4oY71rjcQMPRQyYGcbHhtV740UFURKhMlBD5nsFFzK9hGmGD5gB4mxerJhGOveOwLx+fPd65gU2GdiTk8LJ0Mgnc7v8/wAhJZWOeufUQlVxoIXCbrWIsjZ0cRGxzcBk4RxMfaIVIV3Rq4GBeRXiwklKXvtVrM3EXj3tF6UtpUR27x+OUVdnC8Dg8AgGBkZVVKRaSbQW14QyC9tcRmtxDs35ediVJhK4qpWWnC3duVZAnJW3fmPtcx+EjlpdbjrGgMCiNlgDVyNf8KiMPXNjCPWtncNKVHjFLLX3v/OdV54VsM1YfdF7L20ysCMFJnnPDTP7FPYyQUqm5OHtTRIvDgFArDDtBnh5uYD7racUB6leeHf72L5rHruRMNK6pCAYZYrt4PAIDQ6N8EC9Tpyn3Fick9bCgmqrDVMqpetacNqDILN6oZUbH2UnFu0k9PDYKIjYSVv1Tr5SUoXHPSsxq0WLl1v73nXRVa+7MNi89xXJG2iTgQtyUnhgbOSTabp8i2vn7kQLlSZzoKK6AxSGUmBlFpHvdrhmeR1VqHQA+0zkQRShUsT6I+wbAy3CVQc7GArEVpkp1ZZp2/kD9YHKxWLT198xe/NNkjfYsJIBLIkol2pZh4WjYE1/TeKAZWasVx+6fwEA+HM7SaykMDFjZGTEmdjBgeelfVhERUVBqm27wAvNvX/5zo+/7q0un3f6PmHz9tImA3dIgSm65fqZPWna/miWp0QgLSfVr5YyThWOoDA2BS/OIc6t62LYm5/owf7kpY1zjGmXQ+iI3JKzuK0ClNumabb2z4ksfaBazX77+z9835uv/c47LuNEf6uRzr1jublvv2pqiJUUsKq2GGC5XlbBTFbWDIMdCoUSPrVaDZVqxQNdOuG7IInFWlVRSfNFXmnfMXXRVW/4o8C8uA+pzWXaZODVRPWk8pE0W9qrmrNoCGYAZQW2KEkLx4gGAm7Ng1YWwN7Z0lGPe4M/HQYmdBaIg03B/rN0DccVSAhkAaXMNsxKY8++XA68p17Xx/70hx943Q++/aHrgSmenJw0//zd9+7+9P/3/reZWB+32J69eLExNy8ihoiIyaFbQi5w5861q8n3oXZL6h6uy5YaGh0BxT4wQgDYtQYlEESsqqrmsmSWW7N/dvFV5/xZqKRx8Cd376Ujtvbfc2mKgWmZ2Hr6eyuVkXPIxFYAE1qxhCR1KdnInakNpFSFHTsRUqsj56Dehjive9ysimGbYyxvI1brJTo7D7aWmb779cgGJB2BBaQqao1IinY6t0s4+3g9qX74x9+99MbOPQK+wAEApSnsoGn/9/Mf9rpfti1zdszRi4fr24Zc7BtWVIwLpZWv13GLE5xPoPgurEt92oR2yD25XC0efMpDURsZRmozlJP3rYiCVPJs0Sw3Z3e85+o3Tt/XJW+gzThwfyJD9Ld5vnJmJZoYVPGB2/IOZYPVZ/KoKCJJka8cQFSN1KLmlUE/x8jZgawK0rxg+sJ1eudFGIhYHMLQspU20mz+50y4Yni49nff/+Zlt7j9ehm3uBudBnTKfz/9/03/GMAfTj70tR+ebe59c0K1yWoyZMCqLhCuoQAcAhbcPxRnth6CWCAiWGuR1Cqo1usQsQVqy2FmrEYG2s6WTCPd/yfvufqcv9hk3g5tSuD+RAB0YuvT/7Za33omgS2QG8CnEHrSUARAFQT2dZugwkYxup3zwe3IKKiECii7aowCDOcZRqWNSHKUwRbrzcl+EpjAqqwQVUrTJnJZvJEMfXhsOP7Yd//9vbvdXpPGdajoZdz+VDCy3/9pJ73xyXGk51eTylOr8SgADlmMhVXBCMAL74zbYCIDg9BOWxg9bhwn/cKDkErujmVvXJBFbpdpuXnH9MVXnbdjcnLSzMxcLbgPOqz60SYD9yWnRo9te9rDI06+Vq+PD+e5VfIQrTIu19mygIuzOj9slqXI4uptNH6ipcroA6xJfL9DpxYaAUZsjkFpwWhedEo8GAMHKpRsIlibopmuwGr6ozjRD58wvOUT1103vd/tcWiMu+opYIqnsUMBUlXQcx581tOIk/MjrjyhlgwTU1TkYgRYZng+gbOJ15liPlmima7g5Ic9EENbJpCL7XSDZNU0X6Rm+8CfX/z35/yvTcm7mjYZeG1iADK25SkfrQ9sfbmhyIpao0Gy+AZeBfiIoVnWRCttz1HE/zB0/OhFDbP1IWnKn+T6lqGcEhCIQILYAsM2x6C0YWB9sTjyjda8U6gX7K8KV2ZPHOhBc221l2Bt+2dC9gNDY/yxH33tA3MAgMlJg8MopSYxaWYwYwHg6smrzRXf/vxkhNrb4mTgV6rJEEeuDoLXoLUTBlJfiif4SgNQRYPNTC73OFY88Fd+AZQkzjmmChERqyto5XOXXvz3bzx3k3n70/8PLoxR9vUpNxIAAAAASUVORK5CYII=" alt="ZenryxAI">
+      <div class="brand-text">
+        <div class="brand-name">ZenryxAI</div>
+        <div class="brand-tag">Reason. Decide. Act.</div>
+      </div>
+    </div>
+    <div class="topbar-title">
+      Agentic Process Control<span id="tbStream" class="stream"></span>
+    </div>
+    <div class="topbar-personas" id="personaGroup" style="display:none">
+      <span class="tp-label">Active subagents</span>
+      <div class="personas" id="personaList"></div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn">+ New thread</button>
+      <div class="pill" id="enginePill"><span class="dot"></span><span id="engineTxt">connecting</span></div>
+      <div class="sim-count" id="simCount" style="display:none">0 tools</div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ================= LEFT RAIL ================= -->
+    <aside class="rail">
+      <div class="rail-scroll">
+        <div class="rail-group">
+          <div class="rail-label">Domain</div>
+          <div class="dom-row"><span class="dk">Query Class</span><span class="dv" id="dClass">—</span></div>
+          <div class="dom-row"><span class="dk">Plant</span><span class="dv" id="dPlant">—</span></div>
+          <div class="dom-row"><span class="dk">Controller</span><span class="dv" id="dMode">—</span></div>
+          <div class="dom-row"><span class="dk">Severity</span><span class="dv" id="dSev">—</span></div>
+        </div>
+
+        <div class="rail-group">
+          <div class="rail-label">Thread</div>
+          <div class="session">thr-9c41e2a7</div>
+        </div>
+
+      </div>
+
+      <div class="rail-foot">
+        <div class="rail-label">Try an example</div>
+        <div class="examples">
+          <div class="ex">What's the severity across both tanks right now? <span class="tag">— monitoring</span></div>
+          <div class="ex">Why is tank 1 heating? Rank the hypotheses. <span class="tag">— diagnosis</span></div>
+          <div class="ex">What if we stay on nl_empc_cbf for another 6 min? <span class="tag">— simulation</span></div>
+          <div class="ex">Compare pid against all three CLBF-MPC modes <span class="tag">— simulation</span></div>
+          <div class="ex">Recommend a controller and switch if it's safer <span class="tag">— recommendation</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= CENTER ================= -->
+    <main class="center">
+      <div class="thread" id="thread"></div>
+      <div id="workingSlot"></div>
+      <div class="composer">
+        <div class="input-wrap">
+          <textarea id="composerInput" rows="1" placeholder="Ask about reactor state, fault hypotheses, what-if rollouts, controller switches…"></textarea>
+          <button class="send" aria-label="Send">→</button>
+        </div>
+        <div class="hint">
+          <span>↵ send · Shift+↵ newline</span>
+          <span>plant: <b>CSTR-2 Tank series</b> · mode: <b>nl_empc_cbf (CBF off)</b></span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= RIGHT PANEL ================= -->
+    <aside class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="kpis" aria-selected="false">🛡 Safety <span class="n" id="nKpi" style="display:none">1</span></button>
+        <button class="tab" role="tab" data-tab="plots" aria-selected="false">📈 Signals <span class="n" id="nPlot" style="display:none">1</span></button>
+        <button class="tab" role="tab" data-tab="personas" aria-selected="true">🧠 Trace <span class="n" id="nPers" style="display:none">7</span></button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </aside>
+
+  </div>
+</div>
+
+<p class="caption">
+  UX mockup for the CSTR operator copilot in <b>Safe_Stable_Control_CSTR_2/agent_service</b>.
+  Subagent names, MCP tool signatures, the <code>interrupt_on={"request_switch": …}</code> HITL contract,
+  the hypothesis catalog and the CLBF safety math — F(x) = (ΔCA + 0.92)² + (ΔT − 42)²/500, ε_db = 0.06 —
+  are lifted from the repo. Numeric values are one representative run, not a live capture.
+</p>
+
+<script>
+/* ============ content grounded in the repo ============ */
+/* Same three asks as before — observation, cause, act — just tighter, so it
+   types at a readable pace instead of a blur. */
+const QUESTION = "Tank 1 keeps heating and cost is climbing. Why? And if a controller can keep us out of the unsafe set, switch us over.";
+
+const ANSWER_HTML = 'Cooling-jacket effectiveness has degraded. <code>heat_removal_drift</code> ranked first at plausibility <b>0.80</b> — ΔQ1 already pinned at <code>-4.55e+05</code> against its ±5e5 bound while ΔT1 kept climbing, cost rising 2195.7/min. The severity bucket still read <b>very_safe</b> at that moment (margin <code>+1.8703</code>) — the snapshot looked fine; the <em>trajectory</em> did not. Rolling all four candidates forward 0.10 hr from that state: <code>pid</code> crossed into Db at t = 2.40 min (worst margin <code>-0.0371</code>), while <code>nl_mpc_cbf</code> held the margin positive throughout (min <code>+0.0296</code>) at the lowest cost of the three feasible modes. You approved the switch as tank 1 reached its closest approach, margin <code>+0.0313</code> — still outside Db. It has since recovered to <code>+0.9270</code> (<b>safe</b>) with cost falling at −2208.2/min.';
+
+/* ---- "Agent working" log, phase A (up to the HITL interrupt) ---- */
+const LOG_PLAN = [
+  ["🧭","write_todos → 4 items: snapshot · hypotheses · rank modes · propose switch"],
+  ["🛰","handoff → monitoring"],
+  ["🛰","monitor(history_window_min=5.0)…"],
+  ["🛰","severity=very_safe but falling · tank1 margin=+1.8703 · cost rising 2195.7/min"],
+  ["🔍","handoff → diagnosis"],
+  ["🔍","diagnose(top_k=3) → heat_removal_drift  p=0.80"],
+  ["🔍","lookup_past_resolutions → 4/4 prior cases resolved by nl_mpc_cbf"],
+  ["🎛","handoff → recommendation"],
+  ["🎛","recommend(horizon_hr=0.10, ctrl_step_hr=0.01) → 4 modes rolled forward"],
+  ["🎛","request_switch(mode='nl_mpc_cbf', with_cbf=true)"],
+  ["⏸","HITL interrupt — awaiting approve / edit / reject…"]
+];
+
+/* ---- phase B (after the operator approves) ---- */
+const LOG_RUN = [
+  ["✅","Operator approved — resuming graph from interrupt"],
+  ["🎛","request_switch executed → pending_switch registered"],
+  ["🔒","plant-side gate: admin token accepted (defence in depth)"],
+  ["🛰","controller_switched → nl_mpc_cbf (CBF on)"],
+  ["🛰","monitor() → tank1 margin +0.0313 → +0.9270  (safe)"],
+  ["📊","Composing the final answer…"]
+];
+
+/* ============ subagent trace feed ============ */
+const PERSONA_META = {
+  supervisor:     {ico:"🧭", color:"#7b5ea7", soft:"#f1ecf7", line:"#d9cbe9"},
+  monitoring:     {ico:"🛰", color:"#3d7ec4", soft:"#e9f1fa", line:"#c5daf0"},
+  diagnosis:      {ico:"🔍", color:"#c8791f", soft:"#fbf1e3", line:"#eed9b8"},
+  recommendation: {ico:"🎛", color:"#2f9e79", soft:"#e6f2ee", line:"#bcdfd2"},
+  simulation:     {ico:"⚗", color:"#c94f4f", soft:"#fbeded", line:"#f0cfcf"}
+};
+
+/* Events the real /chat endpoint emits today
+   (agent_service/app.py:_agent_event_stream):
+     token | handoff | tool_start | tool_end | final | done | error
+   Presentation-only kinds below — NOT on the wire today:
+     plan · think · interrupt · gate_resolved
+   The HITL pause is a LangGraph `interrupt_on` on the recommendation
+   subagent spec (agent_service/agent/graph.py:163). It ends the
+   astream_events stream rather than emitting a frame, and the service
+   has no resume route yet — so approve / edit / reject is dramatised
+   here, not transported.                                             */
+const FEED = [
+  ["supervisor","plan","write_todos: [1] fresh monitor snapshot · [2] rank fault hypotheses · [3] forward-roll all modes · [4] propose switch behind HITL"],
+  ["supervisor","handoff","task(subagent_type='monitoring') — Take a fresh monitor snapshot: overall_severity, per-tank margins, cost trend over 5 min, pending switch. Operator reports T1 climbing under nl_empc_cbf with CBF off."],
+  ["monitoring","tool_start","monitor(history_window_min=5.0)"],
+  ["monitoring","tool_end","{\"sim_time_hr\": 1.378, \"mode\": \"nl_empc_cbf\", \"with_cbf\": false, \"overall_severity\": \"very_safe\", \"safety\": [{\"tank\": 1, \"eCA\": 0.26, \"eT\": 25.6, \"F\": 1.9303, \"margin\": 1.8703, \"safe\": true, \"severity\": \"very_safe\"}, {\"tank\": 2, \"eCA\": 0.25, \"eT\": 21.8, \"F\": 2.1850, \"margin\": 2.1250, \"safe\": true, \"severity\": \"very_safe\"}], \"last_control\": {\"deltaCA10\": -2.44, \"deltaQ1\": -455000.0, \"deltaCA20\": -2.31, \"deltaQ2\": -431000.0}, \"last_cost\": 11436.1, \"cost_trend\": \"rising\", \"cost_trend_window_min\": 5.0, \"cost_change_per_min\": 2195.7, \"pending_switch\": null}"],
+  ["supervisor","think","Buckets still say very_safe, but that is a snapshot — margin is falling ~0.7 per control step and the cooling duty is already pinned. Diagnose, then project forward before the buckets catch up."],
+  ["supervisor","handoff","task(subagent_type='diagnosis') — Rank fault hypotheses for a tank-1 thermal climb: T1=+25.6 K and rising, margin +1.8703 but falling steadily, ΔQ1=−4.55e+05 already against a ±5e5 bound. Return evidence verbatim plus past resolutions for the leading class."],
+  ["diagnosis","tool_start","diagnose(top_k=3, history_window_min=10.0)"],
+  ["diagnosis","tool_end","{\"snapshot_summary\": \"mode=nl_empc_cbf cbf=False sev=very_safe cost_trend=rising; e[T1]=+25.60K e[CA1]=+0.260; e[T2]=+21.80K e[CA2]=+0.250\", \"ranked\": [{\"hypothesis_id\": \"heat_removal_drift\", \"plausibility\": 0.8, \"evidence\": [\"T deviation positive: T1=+25.6K, T2=+21.8K\", \"deltaQ near bound: Q1=-4.55e+05, Q2=-4.31e+05\", \"cost rising at 2195.7/min\"], \"affects_signals\": [\"T1_meas\", \"T2_meas\", \"deltaQ1\", \"deltaQ2\"]}, {\"hypothesis_id\": \"feed_comp_drift\", \"plausibility\": 0.1, \"evidence\": []}, {\"hypothesis_id\": \"feed_flow_drift\", \"plausibility\": 0.1, \"evidence\": [\"needs LLM-side reasoning to disambiguate from feed_comp_drift\"]}], \"unscorable\": [\"feed_temp_swing\", \"catalyst_aging\", \"sensor_bias\", \"sensor_drift\", \"sensor_noise_increase\"]}"],
+  ["diagnosis","tool_start","lookup_past_resolutions(hypothesis_id='heat_removal_drift')"],
+  ["diagnosis","tool_end","{\"available\": true, \"results\": [{\"fault_id\": \"flt-7714\", \"observed_at\": \"2026-04-28T09:12:04Z\", \"severity\": \"near_violation\", \"mode\": \"nl_mpc_cbf\", \"with_cbf\": true, \"predicted_cost\": 171200.0, \"success\": true, \"recovery_hr\": 0.031}, {\"fault_id\": \"flt-7502\", \"observed_at\": \"2026-04-21T17:44:51Z\", \"severity\": \"watch\", \"mode\": \"nl_mpc_cbf\", \"with_cbf\": true, \"predicted_cost\": 158900.0, \"success\": true, \"recovery_hr\": 0.028}, {\"fault_id\": \"flt-7318\", \"observed_at\": \"2026-04-14T02:03:18Z\", \"severity\": \"near_violation\", \"mode\": \"pcrnn_mpc_cbf\", \"with_cbf\": true, \"predicted_cost\": 183400.0, \"success\": true, \"recovery_hr\": 0.042}]}"],
+  ["supervisor","handoff","task(subagent_type='recommendation') — Leading hypothesis heat_removal_drift (p=0.80), 4/4 historically resolved by nl_mpc_cbf. Rank all four candidate modes from the current state over a 0.10 hr horizon, then request_switch on the winner. Operator's intent to switch is explicit."],
+  ["recommendation","tool_start","recommend(initial_state={'CA1-CA1s': 0.26, 'T1-T1s': 25.6, 'CA2-CA2s': 0.25, 'T2-T2s': 21.8}, with_cbf=true, horizon_hr=0.10, ctrl_step_hr=0.01)"],
+  ["recommendation","tool_end","{\"initial_state\": {\"CA1-CA1s\": 0.26, \"T1-T1s\": 25.6, \"CA2-CA2s\": 0.25, \"T2-T2s\": 21.8}, \"horizon_hr\": 0.1, \"ctrl_step_hr\": 0.01, \"modes_evaluated\": [\"pid\", \"nl_mpc_cbf\", \"rnn_mpc_cbf\", \"pcrnn_mpc_cbf\"], \"candidates\": [{\"mode\": \"nl_mpc_cbf\", \"with_cbf\": true, \"feasible\": true, \"predicted_cost\": 168100.0, \"min_safety_margin\": 0.0296, \"violations\": [], \"time_to_violation_min\": null}, {\"mode\": \"pcrnn_mpc_cbf\", \"with_cbf\": true, \"feasible\": true, \"predicted_cost\": 179400.0, \"min_safety_margin\": 0.0241, \"violations\": []}, {\"mode\": \"rnn_mpc_cbf\", \"with_cbf\": true, \"feasible\": true, \"predicted_cost\": 194300.0, \"min_safety_margin\": 0.0067, \"violations\": []}, {\"mode\": \"pid\", \"with_cbf\": false, \"feasible\": false, \"predicted_cost\": 312800.0, \"min_safety_margin\": -0.0371, \"violations\": [\"tank1: 3 violation step(s); first at t=2.40 min, worst margin=-0.0371\"], \"time_to_violation_min\": 2.4}], \"best\": {\"mode\": \"nl_mpc_cbf\", \"with_cbf\": true}}"],
+  ["recommendation","think","All three CLBF modes hold margin > 0 from a start of +0.0313 — the CBF constraint is doing exactly its job, arresting the decline rather than reversing it in one step. pid has no such constraint and crosses into Db in 2.40 min. nl_mpc_cbf wins the feasible tier on cost."],
+  ["recommendation","tool_start","request_switch(mode='nl_mpc_cbf', with_cbf=true, rationale='heat_removal_drift p=0.80; cheapest feasible candidate; holds min margin +0.0296 > 0 where pid violates at 2.40 min')"],
+  ["recommendation","interrupt","⏸ HITL interrupt — interrupt_on={'request_switch': {'allowed_decisions': ['approve','edit','reject']}}. Graph paused mid-tool-call. Nothing has reached the plant."],
+  ["recommendation","gate_resolved","{\"decision\": \"approve\", \"mode\": \"nl_mpc_cbf\", \"with_cbf\": true, \"edited\": false, \"decided_by\": \"operator\"}"],
+  ["recommendation","tool_end","{\"available\": true, \"pending_switch\": {\"mode\": \"nl_mpc_cbf\", \"with_cbf\": true, \"requested_by\": \"recommendation\", \"rationale\": \"heat_removal_drift p=0.80; cheapest feasible candidate; holds min margin +0.0296 > 0 where pid violates at 2.40 min\", \"requested_at\": 1.42}, \"next_step\": \"operator must approve via the UI's approval card or `/approve <password>` in chat\"}"],
+  ["monitoring","tool_start","monitor(history_window_min=5.0)   ← post-switch verification"],
+  ["monitoring","tool_end","{\"sim_time_hr\": 1.515, \"mode\": \"nl_mpc_cbf\", \"with_cbf\": true, \"overall_severity\": \"safe\", \"safety\": [{\"tank\": 1, \"eCA\": -0.27, \"eT\": 25.2, \"F\": 0.9870, \"margin\": 0.9270, \"safe\": true, \"severity\": \"safe\"}, {\"tank\": 2, \"eCA\": -0.26, \"eT\": 22.8, \"F\": 1.1729, \"margin\": 1.1129, \"safe\": true, \"severity\": \"very_safe\"}], \"last_cost\": 11689.3, \"cost_trend\": \"falling\", \"cost_change_per_min\": -2208.2, \"pending_switch\": null}"],
+  ["supervisor","final","Composing the operator answer — hypothesis, ranked candidates, approved switch, recovered margin."]
+];
+
+/* ============ the run's trajectory — single source of truth ============
+   One authored table of (x, ΔCA1, ΔT1, ΔCA2, ΔT2). Every other number on
+   this page — margins, severities, cost, the phase plot, the KPI tiles —
+   is DERIVED from it with the repo's own formulas, so the phase plot and
+   the sparklines can never disagree.
+
+   CLBF params from controller_model/params.py:
+     F(x)   = (ΔCA − ε_a)²/ε_ra + (ΔT − ε_b)²/ε_rb
+     margin = F(x) − ε_db
+     V(x)   = xᵀPx ,  stable region U_ρ = { x : V < c₂/2 }
+   Tracking cost from real_plant/app/plant_runner.py:_cost_state_only
+     cost = QL₁₁(ΔCA1² + ΔCA2²) + QL₂₂(ΔT1² + ΔT2²)                      */
+const CLBF = {eps_a:-0.92, eps_b:42.0, eps_ra:1.0, eps_rb:500.0, eps_db:0.06,
+              P11:1060.0, P12:22.0, P22:0.52, c2:1061.0};
+const LYAP_LEVEL = CLBF.c2/2;                 /* 530.5 */
+const QL_11 = 1000.0, QL_22 = 10.0;
+
+const F      = (ca,t) => ((ca-CLBF.eps_a)**2)/CLBF.eps_ra + ((t-CLBF.eps_b)**2)/CLBF.eps_rb;
+const margin = (ca,t) => F(ca,t) - CLBF.eps_db;
+const Vfun   = (ca,t) => CLBF.P11*ca*ca + 2*CLBF.P12*ca*t + CLBF.P22*t*t;
+const sevOf  = m => m>1.0?"very_safe": m>0.3?"safe": m>0.05?"watch": m>0.0?"near_violation":"violation";
+const trkCost= (c1,t1,c2,t2) => QL_11*(c1*c1+c2*c2) + QL_22*(t1*t1+t2*t2);
+
+/* x = 0.62 is the control step at which the approved switch took effect.
+   Sim window 1.265 → 1.515 hr; the switch lands at sim_time 1.420 hr.   */
+const SWITCH_X = 0.62;
+const T_START = 1.265, T_END = 1.515;
+
+/*        x     ΔCA1    ΔT1     ΔCA2    ΔT2      ΔQ1        ΔQ2  (kJ/hr) */
+const TRAJ = [
+  [0.00, -0.004, -0.33,  0.009, -0.50,   -6102,  -10772],
+  [0.09,  0.110,   3.10,  0.090,   2.40,  -41000,  -44000],
+  [0.18,  0.220,   7.90,  0.190,   6.50,  -98000,  -96000],
+  [0.27,  0.310,  13.40,  0.270,  11.20, -168000, -159000],
+  [0.36,  0.340,  19.80,  0.310,  16.70, -246000, -231000],
+  /* cooling duty pins near its ±5e5 bound from here on — the jacket is
+     already giving everything it has while the temperature keeps climbing,
+     which is what makes heat_removal_drift the leading hypothesis */
+  [0.45,  0.260,  25.60,  0.250,  21.80, -455000, -431000],
+  [0.53,  0.050,  30.40,  0.090,  26.10, -458000, -435000],
+  [0.58, -0.280,  33.80, -0.160,  29.30, -460000, -438000],
+  [0.62, -0.751,  36.40, -0.612,  31.80, -462000, -441000],  /* ← switch approved */
+  [0.68, -0.660,  34.90, -0.550,  30.60, -404000, -392000],
+  [0.76, -0.500,  31.60, -0.430,  28.10, -318000, -312000],
+  [0.85, -0.380,  28.70, -0.340,  25.70, -246000, -244000],
+  [0.93, -0.310,  26.60, -0.290,  24.00, -201000, -202000],
+  [1.00, -0.270,  25.20, -0.260,  22.80, -176000, -178000]
+];
+const ROWS = TRAJ.map(([x,c1,t1,c2,t2,q1,q2])=>({
+  x, simT:T_START + x*(T_END-T_START), c1,t1,c2,t2,q1,q2,
+  m1:margin(c1,t1),  m2:margin(c2,t2),
+  /* per-tank share of the same quadratic the plant historian logs */
+  k1:QL_11*c1*c1 + QL_22*t1*t1,
+  k2:QL_11*c2*c2 + QL_22*t2*t2,
+  cost:trkCost(c1,t1,c2,t2)
+}));
+const AT_SWITCH = ROWS.find(r=>r.x===SWITCH_X);
+const AT_END    = ROWS[ROWS.length-1];
+
+/* ============ signal plots — every card carries BOTH tanks ============ */
+const TANK1 = "#c0392b", TANK2 = "#3d7ec4";   /* tank 1 warm, tank 2 cool */
+
+const SIGNALS = [
+  {name:"Safety margin",   sub:"distance to the unsafe set Db", unit:"F(x) − ε_db", dec:2,
+   lines:[{label:"Tank 1",key:"m1",c:TANK1},{label:"Tank 2",key:"m2",c:TANK2}], zero:0},
+  {name:"ΔT",              sub:"reactor temperature deviation", unit:"K", dec:1,
+   lines:[{label:"Tank 1",key:"t1",c:TANK1},{label:"Tank 2",key:"t2",c:TANK2}]},
+  {name:"ΔCA",             sub:"reactant concentration deviation", unit:"kmol/m³", dec:2,
+   lines:[{label:"Tank 1",key:"c1",c:TANK1},{label:"Tank 2",key:"c2",c:TANK2}]},
+  {name:"ΔQ",              sub:"cooling duty", unit:"×10³ kJ/hr", dec:0, scale:1e-3,
+   lines:[{label:"Tank 1",key:"q1",c:TANK1},{label:"Tank 2",key:"q2",c:TANK2}]},
+  {name:"Tracking cost",   sub:"per-tank quadratic penalty", unit:"×10³", dec:1, scale:1e-3,
+   lines:[{label:"Tank 1",key:"k1",c:TANK1},{label:"Tank 2",key:"k2",c:TANK2}]}
+].map(s=>{
+  const sc = s.scale||1;
+  const all = s.lines.flatMap(l=>ROWS.map(r=>r[l.key]*sc));
+  return {...s, lo:Math.min(...all), hi:Math.max(...all), mark:SWITCH_X,
+          lines:s.lines.map(l=>({...l, pts:ROWS.map(r=>[r.x, r[l.key]*sc])}))};
+});
+
+/* ============ KPI + range panel (derived from ROWS) ============ */
+/* Recovery time: sim minutes from the switch until tank-1 margin climbs
+   back above the "safe" bucket boundary (0.30), interpolated on ROWS.   */
+function minutesToSafe(){
+  for(let i=1;i<ROWS.length;i++){
+    const a=ROWS[i-1], b=ROWS[i];
+    if(b.x>SWITCH_X && a.m1<0.30 && b.m1>=0.30){
+      const f=(0.30-a.m1)/(b.m1-a.m1);
+      return ((a.x+f*(b.x-a.x)) - SWITCH_X)*(T_END-T_START)*60;
+    }
+  }
+  return null;
+}
+const KPIS = [
+  ["Tank 1<br>Safety Margin<em>closest approach +0.0313</em>",
+     AT_END.m1.toFixed(4), "F−ε<sub>db</sub>"],
+  ["Tank 2<br>Safety Margin<em>closest approach +0.2429</em>",
+     AT_END.m2.toFixed(4), "F−ε<sub>db</sub>"],
+  ["Tracking Cost<em>peak 24.30 · rising</em>",
+     (AT_END.cost/1e3).toFixed(2), "×10³"],
+  ["Margin Recovery<em>switch → margin &gt; 0.30</em>",
+     minutesToSafe().toFixed(2), "min"]
+];
+const RANGES = [
+  ["Overall severity",   "very_safe → falling → "+sevOf(Math.min(AT_END.m1,AT_END.m2)), true],
+  ["Controller mode",    "nl_empc_cbf → nl_mpc_cbf", true],
+  ["CBF constraint",     "off → on", true],
+  ["Tank 1 margin",      "+"+AT_SWITCH.m1.toFixed(4)+" → +"+AT_END.m1.toFixed(4), true],
+  ["Tank 2 margin",      "+"+AT_SWITCH.m2.toFixed(4)+" → +"+AT_END.m2.toFixed(4), true],
+  ["Cost trend",         "+2195.7 → −2208.2 /min", true],
+  ["Unsafe set Db",      "F(x) < 0.06 @ (−0.92, +42 K)", false],
+  ["Stable region U_ρ",  "V(x) < 530.5  (c₂/2)", false],
+  ["Leading hypothesis", "heat_removal_drift  p=0.80", false]
+];
+
+/* ============ renderers ============ */
+const $ = s => document.querySelector(s);
+
+/* Only touch the DOM when the markup actually changed. Without this, every
+   state tick replaces identical HTML — which restarts CSS animations, resets
+   scroll position and makes static regions (the hero ring, the plots) flicker. */
+function setHTML(sel, html){
+  const el = $(sel);
+  if(!el || el.__last === html) return;
+  el.__last = html;
+  el.innerHTML = html;
+}
+const M = p => PERSONA_META[p] || PERSONA_META.supervisor;
+
+/* MCP call count is DERIVED from the trace, never hand-maintained, so the
+   header badge and the evidence chip can't drift apart from the feed.
+   Real tool calls in FEED: monitor · diagnose · lookup_past_resolutions ·
+   recommend · request_switch · monitor  = 6. `task` handoffs aren't tools. */
+const toolsUpTo = n => FEED.slice(0, n).filter(e => e[1] === "tool_start").length;
+const TOOL_TOTAL = toolsUpTo(FEED.length);
+
+/* Front screen = the agent's capabilities as a closed cycle. The loop is
+   the point: actuation changes the plant, which the next monitoring pass
+   picks up, so the four steps never stop feeding each other. */
+const CAPABILITIES = [
+  ["🛰","Live State Monitoring",
+       "Reads both reactors continuously and scores how close each one is to the unsafe set."],
+  ["🔍","Root Cause Diagnosis",
+       "Ranks fault hypotheses against the catalog and shows the evidence behind each score."],
+  ["⚗","Comparison of Controllers in Closed-loop",
+       "Comparison of controllers built on physics, RNN and PCRNN surrogates — each rolled forward in closed loop from the current plant state, then ranked."],
+  ["🎛","Live-Control Actuation",
+       "Applies the winning controller to the running plant — gated on your approval."]
+];
+
+/* Corner positions, clockwise: 1 top-left → 2 top-right → 3 bottom-right
+   → 4 bottom-left → back to 1. */
+function capCard(i){
+  const [ico,name,desc] = CAPABILITIES[i];
+  return `
+    <div class="cap cap-${i+1}">
+      <div class="cap-top"><span class="cap-ico">${ico}</span><span class="cap-n">${i+1}</span></div>
+      <div class="cap-name">${name}</div>
+      <div class="cap-desc">${desc}</div>
+    </div>`;
+}
+
+function heroHTML(){return `
+<div class="hero">
+  <div class="hero-bolt">⚗</div>
+  <h1>Agentic Process Control</h1>
+  <div class="loop" role="list" aria-label="Continuous operating loop: live state monitoring, root cause diagnosis, comparison of controllers in closed-loop, live-control actuation, repeating">
+    <svg class="ring" viewBox="0 0 400 264" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="200" cy="132" rx="150" ry="96"
+               fill="none" stroke="#2f9e79" stroke-opacity=".55"
+               stroke-width="1.6" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <g fill="#2f9e79">
+        <polygon points="-7,-5.5 6,0 -7,5.5" transform="translate(200,36)"/>
+        <polygon points="-7,-5.5 6,0 -7,5.5" transform="translate(350,132) rotate(90)"/>
+        <polygon points="-7,-5.5 6,0 -7,5.5" transform="translate(200,228) rotate(180)"/>
+        <polygon points="-7,-5.5 6,0 -7,5.5" transform="translate(50,132) rotate(270)"/>
+      </g>
+    </svg>
+    ${capCard(0)}
+    ${capCard(1)}
+    <div class="hub" aria-hidden="true"><span class="hub-ring">↻</span><span class="hub-t">continuous</span></div>
+    ${capCard(3)}
+    ${capCard(2)}
+  </div>
+  <div class="loop-note">↻ each actuation feeds the next monitoring pass</div>
+</div>`;}
+
+function userMsg(){return `
+<div class="msg user">
+  <div class="avatar">👤</div>
+  <div class="bubble"><div class="who">Operator</div><p>${QUESTION}</p></div>
+</div>`;}
+
+function botThinking(){return `
+<div class="msg bot">
+  <div class="avatar bot">⚗</div>
+  <div class="bubble"><div class="who">cstr-operator-copilot</div><div class="thinking">Thinking…</div></div>
+</div>`;}
+
+function botAnswer(){return `
+<div class="msg bot">
+  <div class="avatar bot">⚗</div>
+  <div class="bubble">
+    <div class="who">cstr-operator-copilot</div>
+    <p>${ANSWER_HTML}</p>
+    <span class="evidence">📄 thr-9c41e2a7 · 31 steps · ${TOOL_TOTAL} MCP calls</span>
+  </div>
+</div>`;}
+
+function planCard(){return `
+<div class="plan urgent-card">
+  <div class="plan-banner urgent">⏸ HITL interrupt · <b>request_switch</b> — snapshot reads very_safe, but the projection enters Db in 2.40 min on pid. Decide now, not later.</div>
+  <div class="plan-head">
+    <div class="plan-kicker">Proposed controller switch</div>
+    <div class="plan-meta">recommendation subagent · horizon 0.10 hr · 10 control steps @ 36 s</div>
+  </div>
+  <div class="step">nl_empc_cbf <b>(CBF off)</b> &nbsp;→&nbsp; nl_mpc_cbf <b>(CBF on)</b></div>
+  <div class="ptable">
+    <div class="prow"><span class="k">Leading hypothesis</span><span class="v">heat_removal_drift · p=0.80</span></div>
+    <div class="prow"><span class="k">Tank 1 margin now</span><span class="v bad">+1.8703 · falling ≈0.7 / step</span></div>
+    <div class="prow"><span class="k">Predicted min margin</span><span class="v good">+0.0296 · stays &gt; 0</span></div>
+    <div class="prow"><span class="k">Predicted cost</span><span class="v">1.681e5 · lowest feasible</span></div>
+    <div class="prow"><span class="k">Rejected</span><span class="v bad">pid — enters Db at t=2.40 min</span></div>
+  </div>
+  <div class="sub-label">Editable before approval</div>
+  <div class="crow">
+    <span class="cname">mode</span>
+    <div class="sel-wrap">
+      <div class="mini-sel wide fake${S.selOpen?" open":""}" id="modeSel">
+        <span>${S.selValue}</span><i class="caret">▾</i>
+      </div>
+      ${S.selOpen ? `<div class="opt-list">${MODE_OPTIONS.map((o,i)=>`
+        <div class="opt${i===S.selHover?" hot":""}${o.mode===S.selValue?" cur":""}">
+          <span class="opt-m">${o.mode}</span>
+          <span class="opt-n ${o.feasible?"ok":"bad"}">${o.note}</span>
+        </div>`).join("")}</div>` : ``}
+    </div>
+  </div>
+  <div class="crow">
+    <span class="cname">with_cbf</span>
+    <div class="mini-sel fake"><span>true</span><i class="caret">▾</i></div>
+  </div>
+  <div class="plan-actions">
+    <button class="btn primary">✓ Approve &amp; switch</button>
+    <button class="btn">✎ Edit</button>
+    <button class="btn reject">✕ Reject</button>
+  </div>
+</div>`;}
+
+function workingHTML(lines,nowText,steps,spin){
+  const rows = lines.map(([ico,txt,live])=>`
+    <div class="log-line"><span class="bul">•</span><span class="ico">${ico}</span>
+      <span class="txt">${txt}</span>${live?'<span class="live">live…</span>':''}</div>`).join("");
+  return `
+  <div class="working">
+    <div class="working-head">
+      <div class="t">${spin?'<span class="spinner"></span>':'<span class="spinner done">✓</span>'}Agent working</div>
+      <div class="steps-n">${steps}</div>
+    </div>
+    <div class="log" id="logBox">${rows}</div>
+    <div class="log-now"><span class="bul">▸</span><b>now:</b><span class="txt">${nowText}</span></div>
+  </div>`;
+}
+
+function kpiPanel(){
+  const cards = KPIS.map(([k,v,u])=>`
+    <div class="kpi"><div class="k">${k}</div><div class="v">${v}<span>${u}</span></div></div>`).join("");
+  const rows = RANGES.map(([k,v,good])=>`<div class="rrow"><span>${k}</span><span class="rv${good?' good':''}">${v}</span></div>`).join("");
+  return `
+  <div class="run-head">
+    <div class="run-id">thr-9c41e2a7 · nl_mpc_cbf</div>
+    <div class="run-tags"><span class="tag-ok">✓ switch applied</span><span class="tag-live">live</span></div>
+  </div>
+  ${cards}
+  <div class="ranges">${rows}</div>`;
+}
+
+function smooth(pts,n){
+  const out=[];
+  for(let i=0;i<=n;i++){
+    const x=i/n;
+    let j=0; while(j<pts.length-2 && pts[j+1][0]<x) j++;
+    const [x0,y0]=pts[j],[x1,y1]=pts[j+1];
+    const t=Math.min(1,Math.max(0,(x-x0)/(x1-x0)));
+    out.push([x,y0+(y1-y0)*(t*t*(3-2*t))]);
+  }
+  return out;
+}
+
+/* How much of the run is revealed. Axis ranges stay pinned to the FULL run
+   so the scale doesn't jump while the trace is still being drawn. */
+const liveRows = () => ROWS.slice(0, Math.max(0, S.liveN));
+
+/* `sig`, not `S` — `S` is the scene state and must stay reachable in here
+   so the card knows how much of the run has been revealed so far. */
+function signalCard(sig){
+  const W=232,H=62,P=3;
+  const flat = sig.hi===sig.lo;
+  const lo = flat ? sig.lo-1 : sig.lo, hi = flat ? sig.hi+1 : sig.hi;
+  const dec = sig.dec==null ? 1 : sig.dec;
+  const sx=x=>x*W, sy=y=>H-P-((y-lo)/(hi-lo))*(H-2*P);
+
+  /* Axis range stays pinned to the FULL run; only the drawn span grows. */
+  const n = Math.max(0, S.liveN);
+
+  /* reference rule: the unsafe boundary when the card has one, else midpoint */
+  const refVal = sig.zero!=null ? sig.zero : (sig.lo+sig.hi)/2;
+  const refIn  = refVal>=lo && refVal<=hi;
+  const ry     = sy(refVal).toFixed(1);
+
+  const paths = sig.lines.map(l=>{
+    const pts = l.pts.slice(0, n);
+    if(pts.length < 2) return "";
+    /* resample proportionally so a short trace isn't over-smoothed */
+    const d = smooth(pts, Math.max(8, Math.round(80*pts.length/l.pts.length)))
+      .map(([x,y],i)=>(i?"L":"M")+sx(x).toFixed(1)+" "+sy(y).toFixed(1)).join(" ");
+    const tip = pts[pts.length-1];
+    return `<path d="${d}" fill="none" stroke="${l.c}" stroke-width="1.6"
+                  stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="${sx(tip[0]).toFixed(1)}" cy="${sy(tip[1]).toFixed(1)}" r="2" fill="${l.c}"/>`;
+  }).join("");
+
+  /* the switch rule only exists once the operator has actually approved */
+  const mk = (sig.mark==null || !S.approved) ? "" :
+    `<line x1="${sx(sig.mark).toFixed(1)}" y1="0" x2="${sx(sig.mark).toFixed(1)}" y2="${H}"
+           stroke="#2f9e79" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75"/>`;
+
+  const legend = sig.lines.map(l=>
+    `<span><i style="background:${l.c}"></i>${l.label}</span>`).join("");
+
+  return `
+  <div class="sig">
+    <div class="sig-head">
+      <span class="sig-name">${sig.name}<span class="sig-sub">${sig.sub}</span></span>
+      <span class="sig-unit">${sig.unit}</span>
+    </div>
+    <div class="sig-body">
+      <div class="sig-axis">
+        <span>${sig.hi.toFixed(dec)}</span>
+        ${refIn ? `<span class="mid"${sig.zero!=null?' style="color:#c0392b"':''}>${sig.zero!=null?'— 0 · Db':'▾ '+refVal.toFixed(dec)}</span>` : `<span></span>`}
+        <span>${sig.lo.toFixed(dec)}</span>
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"
+           aria-label="${sig.name} — ${sig.sub} — for tank 1 and tank 2 over time, ${sig.lo.toFixed(dec)} to ${sig.hi.toFixed(dec)} ${sig.unit}">
+        ${refIn ? `<line x1="0" y1="${ry}" x2="${W}" y2="${ry}"
+              stroke="${sig.zero!=null?'#c0392b':'#d5dad8'}" stroke-width="${sig.zero!=null?1.2:1}"
+              stroke-dasharray="${sig.zero!=null?'4 3':'2 3'}" opacity="${sig.zero!=null?.8:1}"/>` : ``}
+        ${mk}
+        ${paths}
+      </svg>
+    </div>
+    <div class="sig-x">
+      <span class="sig-legend">${legend}</span>
+      <span class="mk">${S.approved?"┆ switch approved":"live"}</span>
+    </div>
+  </div>`;
+}
+
+/* ---- phase-plane contour, tank 1 ----------------------------------
+   One-to-one with console_ui/src/components/ContourPlot.tsx, which is
+   itself a match for digital_twin/plots.py:plot_closedloop_CLBF_MPC.
+
+     GREEN  U_ρ = { x : V(x) < c₂/2 }   — rotated ellipse from eig(P).
+                  Long axis nearly vertical, slope ≈ −48.
+     RED    D_b = { x : F(x) < ε_db }   — axis-aligned, centre (ε_a, ε_b),
+                  semi-axes (√(ε_ra·ε_db), √(ε_rb·ε_db)) = (0.245, 5.477).
+     PATH   amber before the switch, green after.
+
+   Viewport is zoomed relative to the console's (−2..2, −100..100) so the
+   approach to D_b is legible in a 400 px side panel.                    */
+const PHASE_VIEW = {xMin:-1.60, xMax:0.90, yMin:-12, yMax:58};
+
+function lyapunovPath(toPx){
+  const {P11,P12,P22} = CLBF;
+  const tr = P11 + P22, det = P11*P22 - P12*P12;
+  const disc = Math.sqrt(Math.max(0,(tr*tr)/4 - det));
+  const lam1 = tr/2 + disc, lam2 = tr/2 - disc;
+  if(lam2 <= 0) return "";
+  let ex = lam1 - P22, ey = P12;
+  const n = Math.hypot(ex,ey); ex/=n; ey/=n;
+  const semi1 = Math.sqrt(LYAP_LEVEL/lam1);   /* ≈ 0.707 along the short axis */
+  const semi2 = Math.sqrt(LYAP_LEVEL/lam2);   /* ≈ 91.5  along the long axis  */
+  const N = 220, out = [];
+  for(let i=0;i<=N;i++){
+    const th = (2*Math.PI*i)/N;
+    const u = semi1*Math.cos(th), v = semi2*Math.sin(th);
+    out.push(toPx(u*ex - v*ey, u*ey + v*ex));   /* rotate into world coords */
+  }
+  return out.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")+" Z";
+}
+
+function phasePlot(tank){
+  const cKey = tank===1 ? "c1" : "c2", tKey = tank===1 ? "t1" : "t2";
+  const mKey = tank===1 ? "m1" : "m2";
+  const uid  = "t"+tank;
+  const W=372, H=252, PAD={l:38,r:12,t:12,b:30};
+  const iw=W-PAD.l-PAD.r, ih=H-PAD.t-PAD.b;
+  const {xMin,xMax,yMin,yMax}=PHASE_VIEW;
+  const px=x=>PAD.l+((x-xMin)/(xMax-xMin))*iw;
+  const py=y=>PAD.t+(1-(y-yMin)/(yMax-yMin))*ih;
+  const toPx=(x,y)=>[px(x),py(y)];
+
+  /* unsafe set D_b — axis-aligned ellipse */
+  const uc=[px(CLBF.eps_a),py(CLBF.eps_b)];
+  const urx=(Math.sqrt(CLBF.eps_ra*CLBF.eps_db)/(xMax-xMin))*iw;
+  const ury=(Math.sqrt(CLBF.eps_rb*CLBF.eps_db)/(yMax-yMin))*ih;
+
+  /* Only the revealed part of the run is drawn, split at the approved switch.
+     During the opening scene the operator watches `pre` grow toward Db. */
+  const vis  = liveRows();
+  const pre  = vis.filter(r=>r.x<=SWITCH_X);
+  const post = vis.filter(r=>r.x>=SWITCH_X);
+  const now  = vis[vis.length-1] || null;
+  const path = rs => rs.map((r,i)=>(i?"L":"M")+px(r[cKey]).toFixed(1)+" "+py(r[tKey]).toFixed(1)).join(" ");
+
+  const xTicks=[-1.5,-1.0,-0.5,0,0.5], yTicks=[0,20,40];
+  const grid = xTicks.map(t=>`<line x1="${px(t).toFixed(1)}" y1="${PAD.t}" x2="${px(t).toFixed(1)}" y2="${PAD.t+ih}" stroke="#eceeed"/>`).join("")
+             + yTicks.map(t=>`<line x1="${PAD.l}" y1="${py(t).toFixed(1)}" x2="${PAD.l+iw}" y2="${py(t).toFixed(1)}" stroke="#eceeed"/>`).join("");
+  const ticks = xTicks.map(t=>`<text x="${px(t).toFixed(1)}" y="${PAD.t+ih+13}" font-size="8.5" fill="#a9b0ac" text-anchor="middle" font-family="var(--mono)">${t}</text>`).join("")
+              + yTicks.map(t=>`<text x="${PAD.l-5}" y="${(py(t)+3).toFixed(1)}" font-size="8.5" fill="#a9b0ac" text-anchor="end" font-family="var(--mono)">${t}</text>`).join("");
+
+  return `
+  <div class="sig phase">
+    <div class="sig-head">
+      <span class="sig-name">Phase plane — tank ${tank}<span class="sig-sub">${
+        now ? `now: margin ${now[mKey].toFixed(4)} · ${sevOf(now[mKey])}` : "awaiting first sample"
+      }</span></span>
+      <span class="sig-unit">ΔCA × ΔT</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" role="img"
+         aria-label="Phase-plane trajectory for tank ${tank}: the operating point drifts toward the unsafe set with the CBF off, then retreats after the approved controller switch">
+      <defs><clipPath id="ppClip_${uid}"><rect x="${PAD.l}" y="${PAD.t}" width="${iw}" height="${ih}"/></clipPath></defs>
+      <rect x="${PAD.l}" y="${PAD.t}" width="${iw}" height="${ih}" fill="#fdfdfc" stroke="#e4e6e4"/>
+      ${grid}
+      <g clip-path="url(#ppClip_${uid})">
+        <path d="${lyapunovPath(toPx)}" fill="rgba(47,158,121,.13)" stroke="rgba(47,158,121,.55)" stroke-width="1.2"/>
+        <line x1="${px(0).toFixed(1)}" y1="${PAD.t}" x2="${px(0).toFixed(1)}" y2="${PAD.t+ih}" stroke="#d5dad8" stroke-dasharray="2 3"/>
+        <line x1="${PAD.l}" y1="${py(0).toFixed(1)}" x2="${PAD.l+iw}" y2="${py(0).toFixed(1)}" stroke="#d5dad8" stroke-dasharray="2 3"/>
+        <ellipse cx="${uc[0].toFixed(1)}" cy="${uc[1].toFixed(1)}" rx="${urx.toFixed(1)}" ry="${ury.toFixed(1)}"
+                 fill="rgba(192,57,43,.26)" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="${(uc[0]+urx+7).toFixed(1)}" y="${(uc[1]-ury-4).toFixed(1)}" font-size="8.5" fill="#c0392b" font-family="var(--mono)">Db · F(x) &lt; 0.06</text>
+        <path d="${path(pre)}"  fill="none" stroke="#c8791f" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="${path(post)}" fill="none" stroke="#2f9e79" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#c8791f">${pre.map(r=>`<circle cx="${px(r[cKey]).toFixed(1)}" cy="${py(r[tKey]).toFixed(1)}" r="1.9"/>`).join("")}</g>
+        <g fill="#2f9e79">${post.slice(1).map(r=>`<circle cx="${px(r[cKey]).toFixed(1)}" cy="${py(r[tKey]).toFixed(1)}" r="1.9"/>`).join("")}</g>
+        ${S.approved ? `
+        <circle cx="${px(AT_SWITCH[cKey]).toFixed(1)}" cy="${py(AT_SWITCH[tKey]).toFixed(1)}" r="4.6" fill="none" stroke="#1b201e" stroke-width="1.3"/>
+        <text x="${(px(AT_SWITCH[cKey])-8).toFixed(1)}" y="${(py(AT_SWITCH[tKey])-8).toFixed(1)}" font-size="8.5" fill="#1b201e" text-anchor="end" font-family="var(--mono)">switch · ${AT_SWITCH[mKey].toFixed(4)}</text>` : ``}
+        ${now ? `<circle cx="${px(now[cKey]).toFixed(1)}" cy="${py(now[tKey]).toFixed(1)}" r="4.2"
+                   fill="${S.approved?"#2f9e79":"#c8791f"}" stroke="#fff" stroke-width="1.4"/>` : ``}
+        <path d="M${px(0).toFixed(1)} ${(py(0)-5).toFixed(1)} l1.4 3.3 3.6.3-2.7 2.4.8 3.5-3.1-1.9-3.1 1.9.8-3.5-2.7-2.4 3.6-.3Z" fill="#c8791f" stroke="#7a4a12" stroke-width=".6"/>
+        <text x="${(px(0)+8).toFixed(1)}" y="${(py(0)+11).toFixed(1)}" font-size="8.5" fill="#8b938f" font-family="var(--mono)">setpoint</text>
+      </g>
+      ${ticks}
+      <text x="${(PAD.l+iw/2).toFixed(1)}" y="${H-4}" font-size="8.5" fill="#8b938f" text-anchor="middle" font-family="var(--mono)">ΔCA  (kmol/m³)</text>
+      <text x="10" y="${(PAD.t+ih/2).toFixed(1)}" font-size="8.5" fill="#8b938f" text-anchor="middle"
+            font-family="var(--mono)" transform="rotate(-90 10 ${(PAD.t+ih/2).toFixed(1)})">ΔT  (K)</text>
+    </svg>
+    <div class="phase-legend">
+      <span><i style="background:rgba(47,158,121,.35);border:1px solid rgba(47,158,121,.7)"></i>stable region U_ρ · V &lt; c₂/2</span>
+      <span><i style="background:rgba(192,57,43,.45);border:1px solid #c0392b"></i>unsafe set Db</span>
+      <span><i style="background:#c8791f"></i>nl_empc_cbf · CBF off</span>
+      <span><i style="background:#2f9e79"></i>nl_mpc_cbf · CBF on</span>
+    </div>
+  </div>`;
+}
+
+function plotsPanel(){
+  const now = liveRows().slice(-1)[0];
+  const sev = now ? sevOf(Math.min(now.m1, now.m2)) : "—";
+  const bad = sev==="near_violation" || sev==="violation";
+  const tag = S.approved
+    ? `<span class="tag-ok">✓ recovered</span>`
+    : `<span class="tag-${bad?"bad":"ok"}">${bad?"⚠ "+sev:sev}</span>`;
+  return `
+  <div class="run-head">
+    <div class="run-id">${now ? "sim "+now.simT.toFixed(3)+" hr" : "thr-9c41e2a7"}</div>
+    <div class="run-tags">${tag}<span class="tag-live">live</span></div>
+  </div>
+  ${phasePlot(1)}
+  ${phasePlot(2)}
+  ${SIGNALS.map(signalCard).join("")}`;
+}
+
+function personaPanel(n){
+  if(!n) return `<div class="empty">No trace events yet</div>`;
+  return `<div class="feed">` + FEED.slice(0,n).map(([p,k,t])=>`
+    <div class="feed-item${(k==="interrupt"||k==="gate_resolved")?" gate":""}">
+      <div class="feed-top"><span class="feed-persona" style="color:${M(p).color};background:${M(p).soft};border-color:${M(p).line}">${M(p).ico} ${p}</span><span class="feed-kind">${k}</span></div>
+      <div class="feed-text">${t}</div>
+    </div>`).join("") + `</div>`;
+}
+
+/* ============ scene state ============ */
+/* The four candidates exactly as `recommend` ranked them — the operator
+   sees the same feasibility + cost verdict the agent used to pick. */
+const MODE_OPTIONS = [
+  {mode:"nl_mpc_cbf",    feasible:true,  note:"feasible · cost 1.681e5"},
+  {mode:"pcrnn_mpc_cbf", feasible:true,  note:"feasible · cost 1.794e5"},
+  {mode:"rnn_mpc_cbf",   feasible:true,  note:"feasible · cost 1.943e5"},
+  {mode:"pid",           feasible:false, note:"violates at 2.40 min"}
+];
+const DEFAULT_MODE = MODE_OPTIONS[0].mode;
+
+const S = {
+  typed:"", user:false, bubble:null, gate:false, approved:false,
+  feedN:0, log:[], nowText:"", steps:"", spin:true,
+  personas:[], tab:"personas", engine:"connecting", tools:0,
+  badges:{kpi:null,plot:null,pers:null}, topStream:false, kpiAnim:false,
+  mode:"—", liveN:0,
+  selOpen:false, selHover:-1, selValue:DEFAULT_MODE
+};
+
+function reset(){
+  Object.assign(S,{typed:"",user:false,bubble:null,gate:false,approved:false,
+    feedN:0,log:[],nowText:"",steps:"",spin:true,personas:[],tab:"plots",
+    engine:"connecting",badges:{kpi:null,plot:null,pers:null},
+    topStream:false,kpiAnim:false,mode:"—",liveN:0,
+    selOpen:false,selHover:-1,selValue:DEFAULT_MODE});
+}
+
+function render(){
+  /* thread */
+  let t="";
+  if(!S.user && !S.gate) t = heroHTML();
+  else {
+    t = userMsg();
+    if(S.gate && !S.approved) t += planCard();
+    else if(S.bubble==="thinking") t += botThinking();
+    else if(S.bubble==="answer")  t += botAnswer();
+  }
+  setHTML("#thread", t);
+
+  /* working panel */
+  setHTML("#workingSlot", S.log.length
+    ? workingHTML(S.log, S.nowText, S.steps, S.spin) : "");
+
+  /* composer */
+  const inp=$("#composerInput");
+  inp.value = S.typed;
+  inp.classList.toggle("typing", !!typer);
+  autosize(inp);
+
+  /* top bar */
+  const live = S.engine==="plant live";
+  $("#enginePill").className = "pill" + (live?" live":"");
+  $("#engineTxt").textContent = S.engine;
+  const nTools = toolsUpTo(S.feedN);
+  $("#simCount").style.display = nTools?"block":"none";
+  $("#simCount").textContent = nTools===1 ? "1 MCP call" : nTools+" MCP calls";
+  setHTML("#tbStream", S.topStream
+    ? " — Cooling-jacket effectiveness degraded (heat_removal_drift, p=0.80). Switched to nl_mpc_cbf; margin recovered t…" : "");
+
+  /* Domain rail = the agent's classification of the QUERY, so it stays empty
+     until there is a query to classify. Before that the plant is simply being
+     watched — the phase plane carries that, not this block.
+     Severity is DERIVED from the newest revealed sample, so the rail, the
+     phase-plane header and the panel tag can never disagree. */
+  const curRow = liveRows().slice(-1)[0];
+  const sev  = curRow ? sevOf(Math.min(curRow.m1, curRow.m2)) : "—";
+  const warn = sev==="watch" || sev==="near_violation" || sev==="violation";
+  const classified = S.user || S.gate;
+  setDom("#dClass", classified ? "Safety Intervention"  : "—", classified, false);
+  setDom("#dPlant", classified ? "CSTR-2 Tank series"   : "—", classified, false);
+  setDom("#dMode",  classified ? S.mode                 : "—", classified, false);
+  setDom("#dSev",   classified ? sev                    : "—", classified, classified && warn);
+
+  /* subagent chips */
+  const pg=$("#personaGroup");
+  pg.style.display = S.personas.length?"flex":"none";
+  setHTML("#personaList", S.personas.map(p=>
+    `<span class="p-chip" style="color:${M(p).color};background:${M(p).soft};border-color:${M(p).line}">${M(p).ico} ${p}</span>`).join(""));
+
+  toggleCount("#nKpi",S.badges.kpi); toggleCount("#nPlot",S.badges.plot); toggleCount("#nPers",S.badges.pers);
+  paintTabs();
+
+  const th=$("#thread"); if(th) th.scrollTop=th.scrollHeight;
+  const lb=$("#logBox"); if(lb) lb.scrollTop=lb.scrollHeight;
+}
+
+function setDom(sel,txt,filled,warn){
+  const el=$(sel); if(!el) return;
+  if(el.textContent!==txt) el.textContent=txt;
+  el.classList.toggle("set",!!filled);
+  el.classList.toggle("warn",!!warn);
+}
+
+function toggleCount(sel,v){
+  const el=$(sel);
+  if(v==null){el.style.display="none";} else {el.style.display="inline";el.textContent=v;}
+}
+
+function panelScroll(where){
+  const pb=$("#panelBody"); if(!pb) return;
+  pb.scrollTo({top: where==="top" ? 0 : pb.scrollHeight, behavior:"smooth"});
+}
+
+function paintTabs(){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===S.tab));
+  let html="";
+  if(S.tab==="kpis")       html = S.badges.kpi ? kpiPanel()   : `<div class="empty">No safety summary yet</div>`;
+  else if(S.tab==="plots") html = S.badges.plot? plotsPanel() : `<div class="empty">No signals yet</div>`;
+  else                     html = personaPanel(S.feedN);
+  setHTML("#panelBody", html);
+  const pb=$("#panelBody");
+  if(S.tab==="personas") pb.scrollTop = pb.scrollHeight; else pb.scrollTop = 0;
+  if(S.tab==="kpis" && S.kpiAnim){ S.kpiAnim=false; countUp(); }
+}
+
+/* ============ cursor ============ */
+const cur = document.createElement("div");
+cur.className="fake-cursor";
+cur.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 2l14 9-6 1.4L16 20l-2.6 1.2L10 14l-5 3z" fill="#12181a" stroke="#fff" stroke-width="1.2"/></svg>';
+document.body.appendChild(cur);
+let cx=window.innerWidth*0.5, cy=window.innerHeight*0.72;
+function placeCursor(){ cur.style.transform=`translate(${cx}px,${cy}px)`; }
+placeCursor();
+
+function moveTo(sel,ms){
+  const el=document.querySelector(sel); if(!el) return;
+  const r=el.getBoundingClientRect();
+  cx=r.left+r.width/2; cy=r.top+r.height/2;
+  cur.style.transition=`transform ${ms}ms cubic-bezier(.4,.05,.2,1)`;
+  placeCursor();
+}
+function clickFx(){
+  cur.classList.add("click");
+  const ring=document.createElement("div");
+  ring.className="click-ring";
+  ring.style.left=cx+"px"; ring.style.top=cy+"px";
+  document.body.appendChild(ring);
+  setTimeout(()=>{cur.classList.remove("click");ring.remove();},520);
+}
+
+/* ============ timeline ============ */
+let timers=[], typer=null, looping=true;
+function clearAll(){
+  timers.forEach(clearTimeout);timers=[];clearInterval(typer);typer=null;
+  /* the caret class lives on the DOM node, not in S — clear it here or an
+     interrupt mid-type leaves the composer blinking forever */
+  $("#composerInput")?.classList.remove("typing");
+}
+function stopPlay(){clearAll();looping=false;$("#playBtn").textContent="▶ play";}
+function at(ms,fn){timers.push(setTimeout(fn,ms));}
+
+function autosize(el){
+  if(!el) return;
+  el.style.height="19px";
+  if(el.value) el.style.height=Math.min(el.scrollHeight,76)+"px";
+}
+
+/* Types text[from..to]. Leaving `to` short of the end lets the operator
+   break off mid-message — the caret keeps blinking through the pause, so
+   the composer reads as "half-written", not "idle". */
+function typeInto(text,ms,done,from=0,to=text.length){
+  let i=from; S.typed=text.slice(0,i);
+  const n=Math.max(1,to-from), step=Math.max(10,ms/n);
+  clearInterval(typer);
+  typer=setInterval(()=>{
+    i++; S.typed=text.slice(0,i);
+    $("#composerInput").value=S.typed;
+    autosize($("#composerInput"));
+    if(i>=to){
+      clearInterval(typer);typer=null;
+      if(to>=text.length) $("#composerInput").classList.remove("typing");
+      if(done)done();
+    }
+  },step);
+  $("#composerInput").classList.add("typing");
+}
+
+function countUp(){
+  document.querySelectorAll("#panelBody .kpi .v").forEach(el=>{
+    const raw=el.firstChild; if(!raw) return;
+    const src=raw.textContent.trim();
+    const target=parseFloat(src); if(isNaN(target)) return;
+    const dp=(src.split(".")[1]||"").length;   // keep the authored precision
+    const t0=performance.now(), dur=1000;
+    (function tick(now){
+      const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+      raw.textContent=(target*e).toFixed(dp);
+      if(k<1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}
+
+function play(){
+  clearAll(); looping=true; cur.style.display=""; $("#playBtn").textContent="↻ replay";
+  reset(); render();
+  cur.style.transition="none"; cx=innerWidth*.55; cy=innerHeight*.85; placeCursor();
+
+  /* ── ACT 1 · the excursion, and the question asked DURING it ──────────
+     The plant ticks the whole time. The operator starts typing while the
+     temperature is still climbing, so the question is visibly prompted by
+     what's happening on the phase plane — not asked after the fact.      */
+  const SWITCH_IDX = ROWS.findIndex(r=>r.x===SWITCH_X);   /* 8 */
+  const TICK = 3900;                     /* The climb runs the whole show: the
+                                            edge sample lands at ≈31.6 s, while
+                                            the operator is still scanning the
+                                            mode options — so the plant is rising
+                                            through the question, the reasoning
+                                            AND the decision. */
+
+  at(400, ()=>{ S.engine="plant live"; S.mode="nl_empc_cbf (CBF off)";
+    S.tab="plots"; S.badges.plot=1; S.liveN=1; render(); });
+
+  /* Samples 2..9 keep arriving straight through the typing. The last one
+     lands at RISE_END with margin +0.0313 — which is exactly the reading
+     the monitoring subagent reports a beat later, so the number on the
+     chart and the number in the tool output are the same sample.
+     From here the plant HOLDS at the edge of Db: still outside it, but
+     with no margin left. Everything after this is a race. */
+  for(let i=2;i<=SWITCH_IDX+1;i++)
+    at(400 + (i-1)*TICK, ()=>{ S.liveN=i; render(); });
+  const RISE_END = 400 + SWITCH_IDX*TICK;                  /* 10400 */
+
+  /* The operator asks the moment the rise is unmistakable — two samples in,
+     already +7.9 K and accelerating. Whole question, one pass, straight to
+     send at 12.4 s. */
+  at(5200, ()=>moveTo("#composerInput",800));
+  at(6000, ()=>typeInto(QUESTION,4400));    /* ≈37 ms/char — brisker, still legible */
+
+  /* ── ACT 2 · send, then STAY on the phase plane ───────────────────── */
+  const ASK = 11000;                        /* typing ends ≈10400, then send */
+  at(ASK-600, ()=>moveTo(".send",450));
+  at(ASK, ()=>{ clickFx();
+    S.user=true; S.bubble="thinking"; S.typed="";
+    /* deliberately NOT switching tabs — the plant is the story for the next
+       14 s, and the agent working in the background is the point */
+    S.log=[[...LOG_PLAN[0],"live"]]; S.nowText=LOG_PLAN[0][1]; S.steps="3 steps";
+    S.feedN=1; S.personas=["supervisor"]; S.badges.pers=1; render(); });
+
+  /* ── a beat on the phase plane, then over to the agent's reasoning ── */
+  const TO_TRACE = ASK + 8000;                             /* 20400 */
+  at(TO_TRACE,     ()=>moveTo('.tab[data-tab="personas"]',650));
+  at(TO_TRACE+800, ()=>{ clickFx(); S.tab="personas"; render(); });
+
+  /* ── ACT 3 · monitoring → diagnosis → recommendation ──────────────── */
+  const beats=[
+    /* offset, feedN, logN, steps,      subagents */
+    [1400,   4, 3,  "7 steps",  ["supervisor","monitoring"]],
+    [2800,   6, 5,  "11 steps", ["supervisor","monitoring","diagnosis"]],
+    [4200,  10, 7,  "16 steps", ["supervisor","monitoring","diagnosis"]],
+    [5600,  13, 9,  "22 steps", ["supervisor","monitoring","diagnosis","recommendation"]],
+    [7000,  15, 11, "25 steps", ["supervisor","monitoring","diagnosis","recommendation"]]
+  ];
+  /* base placed so the monitor beat fires while sample 5 is still the newest
+     one on the chart — that's the sample its payload describes */
+  beats.forEach(([off,n,logN,steps,subs])=>at(TO_TRACE+1200+off,()=>{
+    S.feedN=n; S.badges.pers=n; S.personas=subs;
+    S.log=LOG_PLAN.slice(0,logN);
+    S.nowText=LOG_PLAN[logN-1][1];
+    S.steps=steps; render(); }));
+
+  /* ── ACT 4 · the gate — and straight back to the phase plane ──────── */
+  const GATE = TO_TRACE + 9500;                            /* ≈ 35900 */
+  at(GATE, ()=>{ S.gate=true; S.bubble=null;
+    /* surface the `interrupt` trace entry while the operator is deciding —
+       the pause itself is the thing worth showing */
+    S.feedN=16; S.badges.pers=16;
+    S.log=LOG_PLAN; S.nowText="Awaiting operator decision — approve / edit / reject…";
+    S.steps="25 steps"; render(); });
+
+  /* the moment the mode options appear, the right panel goes back to the
+     phase plane — the operator wants to see the plant while they decide */
+  at(GATE+300, ()=>moveTo('.tab[data-tab="plots"]',500));
+  at(GATE+900, ()=>{ clickFx(); S.tab="plots"; render(); });
+
+  /* then a quick scan down the ranked candidates — the point is that the
+     alternatives were SEEN, not deliberated over */
+  at(GATE+1700, ()=>moveTo("#modeSel",550));
+  at(GATE+2300, ()=>{ clickFx(); S.selOpen=true; S.selHover=0; render(); });
+  const hoverBeats=[[GATE+2750,1],[GATE+3100,2],[GATE+3450,3],[GATE+3850,0]];
+  hoverBeats.forEach(([ms,i])=>at(ms,()=>{
+    S.selHover=i; render();
+    /* keep the cursor tracking the highlighted row */
+    const rows=document.querySelectorAll(".opt");
+    if(rows && rows[i]){
+      const r=rows[i].getBoundingClientRect();
+      cx=r.left+r.width*0.35; cy=r.top+r.height/2;
+      cur.style.transition="transform 200ms cubic-bezier(.4,.05,.2,1)"; placeCursor();
+    }
+  }));
+  /* keep the recommended mode and close */
+  at(GATE+4250, ()=>{ clickFx(); S.selValue=MODE_OPTIONS[0].mode;
+    S.selOpen=false; S.selHover=-1; render(); });
+
+  /* ── ACT 5 · the edge sample lands, THEN approve ──────────────────── */
+  /* RISE_END ≈ 31600 — margin +0.0313, the closest approach. The plant then
+     sits at near_violation for ~3.5 s, visibly pinned against Db, before the
+     operator commits. That pause IS the stake: it's the window in which the
+     decision has to happen, and the switch is what closes it. */
+  const APPROVE = RISE_END + 2500;
+  at(APPROVE,      ()=>moveTo(".btn.primary",550));
+  at(APPROVE+800,  ()=>{ clickFx();
+    document.querySelector(".btn.primary")?.classList.add("pressed"); });
+  at(APPROVE+1150, ()=>{ S.approved=true; S.bubble="thinking";
+    /* gate_resolved lands the moment the operator decides */
+    S.feedN=17; S.badges.pers=17;
+    S.log=LOG_RUN.slice(0,1); S.nowText=LOG_RUN[0][1]; S.steps="26 steps"; render(); });
+
+  /* already on the phase plane, so the turn-back is watched as it happens */
+  const runBeats=[
+    /* offset, feedN, logN, steps,      liveN */
+    [2000, 18, 2, "27 steps", SWITCH_IDX+2],
+    [2900, 19, 3, "28 steps", SWITCH_IDX+3],
+    [3800, 20, 4, "29 steps", SWITCH_IDX+4],
+    [4700, 21, 5, "31 steps", SWITCH_IDX+5],
+    [5600, 21, 5, "31 steps", ROWS.length]
+  ];
+  runBeats.forEach(([off,n,logN,steps,liveN])=>at(APPROVE+off,()=>{
+    S.feedN=n; S.badges.pers=n; S.liveN=liveN;
+    if(n>=19) S.mode="nl_mpc_cbf (CBF on)";
+    S.log=LOG_RUN.slice(0,logN);
+    S.nowText=LOG_RUN[logN-1][1];
+    S.steps=steps; render(); }));
+
+  /* run complete */
+  const DONE = APPROVE + 6400;
+  at(DONE, ()=>{ S.spin=false; S.feedN=21; S.badges.pers=21; S.badges.kpi=1;
+    S.log=LOG_RUN; S.nowText="Composing the final answer…"; S.steps="31 steps"; render(); });
+
+  /* let the recovered phase plane hold, then scroll the signal stack */
+  at(DONE+1400, ()=>panelScroll("bottom"));
+  at(DONE+5400, ()=>panelScroll("top"));
+
+  /* ── ACT 6 · the summary and the answer ───────────────────────────── */
+  at(DONE+6500, ()=>moveTo('.tab[data-tab="kpis"]',650));
+  at(DONE+7350, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
+  at(DONE+10800,()=>{ S.bubble="answer"; S.topStream=true; render(); });
+
+  at(DONE+17500, ()=>{ if(looping) play(); });
+}
+
+document.querySelectorAll(".tab").forEach(b=>{
+  b.addEventListener("click",()=>{stopPlay();S.tab=b.dataset.tab;paintTabs();});
+});
+$("#playBtn").addEventListener("click",play);
+
+/* The CSS @media block only silences transitions — the JS loop would keep
+   re-rendering regardless. Honour the preference for real: show the finished
+   state, and let the user opt into motion via the play button. */
+const REDUCED = typeof matchMedia === "function" &&
+                matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function showFinalState(){
+  reset();
+  Object.assign(S,{
+    user:true, bubble:"answer", gate:true, approved:true, spin:false,
+    engine:"plant live", mode:"nl_mpc_cbf (CBF on)", liveN:ROWS.length,
+    feedN:FEED.length, personas:["supervisor","monitoring","diagnosis","recommendation"],
+    log:LOG_RUN, nowText:"Composing the final answer…", steps:"31 steps",
+    badges:{kpi:1,plot:1,pers:FEED.length}, topStream:true, tab:"personas"
+  });
+  cur.style.display="none";
+  $("#playBtn").textContent="▶ play";
+  render();
+}
+
+if(REDUCED){ looping=false; showFinalState(); }
+else { render(); play(); }
+</script>
+</body>
+</html>
