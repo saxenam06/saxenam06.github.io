@@ -155,7 +155,7 @@ body{
   font-family:var(--mono);font-size:11px;color:var(--ink-4);
   text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.dom-row .dv.set{color:var(--ink);animation:chipIn .35s ease both}
+.dom-row .dv.set{color:var(--ink)}
 .session{
   margin:0 12px;padding:7px 10px;background:var(--bg);
   border:1px solid var(--line);border-radius:var(--r);
@@ -168,9 +168,7 @@ body{
   font-family:var(--mono);font-size:10.5px;
   padding:3px 8px;border-radius:20px;
   border:1px solid var(--accent-line);background:var(--accent-soft);color:#25735a;
-  animation:chipIn .35s ease both;
 }
-@keyframes chipIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 .examples{padding:0 12px 14px;display:flex;flex-direction:column;gap:7px}
 .ex{
   background:var(--bg);border:1px solid var(--line);border-radius:var(--r);
@@ -300,15 +298,6 @@ body{
 @keyframes spin{to{transform:rotate(360deg)}}
 .steps-n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .log{max-height:150px;overflow-y:auto;padding:7px 0}
-.log-line:nth-child(1){animation-delay:.02s}.log-line:nth-child(2){animation-delay:.10s}
-.log-line:nth-child(3){animation-delay:.18s}.log-line:nth-child(4){animation-delay:.26s}
-.log-line:nth-child(5){animation-delay:.34s}.log-line:nth-child(6){animation-delay:.42s}
-.log-line:nth-child(7){animation-delay:.50s}
-.kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.14s}
-.kpi:nth-child(4){animation-delay:.22s}.kpi:nth-child(5){animation-delay:.30s}
-.sig:nth-child(2){animation-delay:.06s}.sig:nth-child(3){animation-delay:.14s}
-.sig:nth-child(4){animation-delay:.22s}.sig:nth-child(5){animation-delay:.30s}
-.sig:nth-child(6){animation-delay:.38s}
 .log-line{
   display:flex;align-items:baseline;gap:8px;
   padding:2.5px 13px;font-family:var(--mono);font-size:11px;
@@ -339,16 +328,10 @@ body{
   line-height:1.5;height:19px;max-height:76px;padding:0;margin:0;display:block;
 }
 .input-wrap textarea::placeholder{color:var(--ink-4)}
-.input-wrap textarea.typing{border-right:1.5px solid var(--accent);animation:caret .7s step-end infinite}
-@keyframes caret{50%{border-right-color:transparent}}
-.log-line{animation:lineIn .3s ease both}
-@keyframes lineIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
-.kpi{animation:kpiIn .45s ease both}
-@keyframes kpiIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.sig{animation:kpiIn .45s ease both}
-.feed-item{animation:kpiIn .4s ease both}
-.msg{animation:kpiIn .4s ease both}
-.plan{animation:kpiIn .45s ease both}
+/* No entry animations. render() rewrites innerHTML wholesale, so any entry
+   animation restarts on every already-visible element each time the state
+   ticks — which reads as the whole panel blinking. Solid caret, no blink. */
+.input-wrap textarea.typing{border-right:1.5px solid var(--accent)}
 .send{
   width:26px;height:26px;border-radius:5px;border:0;background:var(--accent);
   color:#fff;cursor:pointer;display:grid;place-items:center;font-size:12px;flex:0 0 26px;
@@ -653,6 +636,15 @@ const PERSONAS = {2:["planner"],3:["planner"],4:["requirement","planner","simula
 
 /* ============ renderers ============ */
 const $ = s => document.querySelector(s);
+
+/* Only touch the DOM when the markup actually changed — otherwise identical
+   HTML is reassigned every tick, restarting animations and resetting scroll. */
+function setHTML(sel, html){
+  const el = $(sel);
+  if(!el || el.__last === html) return;
+  el.__last = html;
+  el.innerHTML = html;
+}
 const M = p => PERSONA_META[p] || PERSONA_META.planner;
 
 function heroHTML(){return `
@@ -860,11 +852,11 @@ function render(){
     else if(S.bubble==="thinking") t += botThinking();
     else if(S.bubble==="answer")  t += botAnswer();
   }
-  $("#thread").innerHTML = t;
+  setHTML("#thread", t);
 
   /* working panel */
-  $("#workingSlot").innerHTML = S.log.length
-    ? workingHTML(S.log, S.nowText, S.steps, S.spin) : "";
+  setHTML("#workingSlot", S.log.length
+    ? workingHTML(S.log, S.nowText, S.steps, S.spin) : "");
 
   /* composer */
   const inp=$("#composerInput");
@@ -878,8 +870,8 @@ function render(){
   $("#engineTxt").textContent = S.engine;
   $("#simCount").style.display = S.sims?"block":"none";
   $("#simCount").textContent = S.sims===1?"1 sim":"2 sims";
-  $("#tbStream").innerHTML = S.topStream
-    ? " — Yes. FreightAlpha meets the requirement on AlpineThermal: the battery stays at o…" : "";
+  setHTML("#tbStream", S.topStream
+    ? " — Yes. FreightAlpha meets the requirement on AlpineThermal: the battery stays at o…" : "");
 
   /* domain rail */
   const filled = S.user || S.gate;
@@ -890,8 +882,8 @@ function render(){
   /* personas rail */
   const pg=$("#personaGroup");
   pg.style.display = S.personas.length?"flex":"none";
-  $("#personaList").innerHTML = S.personas.map(p=>
-    `<span class="p-chip" style="color:${M(p).color};background:${M(p).soft};border-color:${M(p).line}">${M(p).ico} ${p}</span>`).join("");
+  setHTML("#personaList", S.personas.map(p=>
+    `<span class="p-chip" style="color:${M(p).color};background:${M(p).soft};border-color:${M(p).line}">${M(p).ico} ${p}</span>`).join(""));
 
   toggleCount("#nKpi",S.badges.kpi); toggleCount("#nPlot",S.badges.plot); toggleCount("#nPers",S.badges.pers);
   paintTabs();
@@ -922,7 +914,7 @@ function paintTabs(){
   if(S.tab==="kpis")       html = S.badges.kpi ? kpiPanel()   : `<div class="empty">No KPIs yet</div>`;
   else if(S.tab==="plots") html = S.badges.plot? plotsPanel() : `<div class="empty">No plots yet</div>`;
   else                     html = personaPanel(S.feedN);
-  $("#panelBody").innerHTML = html;
+  setHTML("#panelBody", html);
   if(S.tab==="personas"){ const pb=$("#panelBody"); pb.scrollTop = pb.scrollHeight; }
   if(S.tab!=="personas"){ const pb=$("#panelBody"); pb.scrollTop = 0; }
   if(S.tab==="kpis" && S.kpiAnim){ S.kpiAnim=false; countUp(); }
@@ -998,17 +990,17 @@ function play(){
   /* 1. connect, move to composer, type the whole query */
   at(500,  ()=>{ S.engine="engine live"; render(); });
   at(700,  ()=>moveTo("#composerInput",900));
-  at(1700, ()=>typeInto(QUESTION,4600));
+  at(1700, ()=>typeInto(QUESTION,6800));   /* ~38 ms/char — readable pace */
 
   /* 2. send */
-  at(6600, ()=>moveTo(".send",500));
-  at(7200, ()=>{ clickFx();
+  at(8800, ()=>moveTo(".send",500));
+  at(9400, ()=>{ clickFx();
     S.user=true; S.bubble="thinking"; S.typed="";
     S.log=LOG_PLAN.slice(0,1); S.nowText=NOW[2]; S.steps="1 step";
     S.feedN=1; S.personas=["planner"]; S.badges.pers=1; render(); });
 
   /* 3. planner personas stream in */
-  const plannerBeats=[[8200,2,7],[9100,3,9],[10000,4,12],[10900,5,13],[11800,6,16]];
+  const plannerBeats=[[10400,2,7],[11300,3,9],[12200,4,12],[13100,5,13],[14000,6,16]];
   plannerBeats.forEach(([ms,n,badge])=>at(ms,()=>{
     S.feedN=n; S.badges.pers=badge;
     S.log=LOG_PLAN.slice(0,Math.min(LOG_PLAN.length,n+1));
@@ -1016,19 +1008,19 @@ function play(){
     S.steps=(n+1)+" steps"; render(); }));
 
   /* 4. approval gate */
-  at(12800, ()=>{ S.gate=true; S.bubble=null;
+  at(15000, ()=>{ S.gate=true; S.bubble=null;
     S.log=LOG_PLAN; S.nowText="Awaiting your approval…"; S.steps="7 steps"; render(); });
 
   /* 5. user approves */
-  at(13600, ()=>moveTo(".btn.primary",900));
-  at(15000, ()=>{ clickFx();
+  at(15800, ()=>moveTo(".btn.primary",900));
+  at(17200, ()=>{ clickFx();
     document.querySelector(".btn.primary")?.classList.add("pressed"); });
-  at(15400, ()=>{ S.approved=true; S.bubble="thinking"; S.sims=1;
+  at(17600, ()=>{ S.approved=true; S.bubble="thinking"; S.sims=1;
     S.personas=["planner","simulation"];
     S.log=LOG_SIM.slice(0,1); S.nowText=LOG_SIM[0][1]; S.steps="9 steps"; render(); });
 
   /* 6. simulation persona takes over the feed */
-  const simBeats=[[16400,7,19],[17400,8,22],[18400,9,26],[19400,10,29],[20400,11,33]];
+  const simBeats=[[18600,7,19],[19600,8,22],[20600,9,26],[21600,10,29],[22600,11,33]];
   simBeats.forEach(([ms,n,badge],i)=>at(ms,()=>{
     S.feedN=n; S.badges.pers=badge;
     S.log=LOG_SIM.slice(0,Math.min(LOG_SIM.length,i+2));
@@ -1036,26 +1028,26 @@ function play(){
     S.steps=[12,14,15,20,27][i]+" steps"; render(); }));
 
   /* 7. run complete */
-  at(21400, ()=>{ S.sims=2; S.spin=false;
+  at(23600, ()=>{ S.sims=2; S.spin=false;
     S.personas=["requirement","planner","simulation","reporter"];
     S.badges.kpi=1; S.badges.plot=1; S.badges.pers=33;
     S.nowText="Composing the final answer…"; S.steps="27 steps"; render(); });
 
   /* 8. plots */
-  at(22400, ()=>moveTo('.tab[data-tab="plots"]',700));
-  at(23300, ()=>{ clickFx(); S.tab="plots"; render(); });
-  at(24400, ()=>panelScroll("bottom"));
-  at(26900, ()=>panelScroll("top"));
+  at(24600, ()=>moveTo('.tab[data-tab="plots"]',700));
+  at(25500, ()=>{ clickFx(); S.tab="plots"; render(); });
+  at(26600, ()=>panelScroll("bottom"));
+  at(29100, ()=>panelScroll("top"));
 
   /* 9. KPIs */
-  at(27800, ()=>moveTo('.tab[data-tab="kpis"]',700));
-  at(28700, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
+  at(30000, ()=>moveTo('.tab[data-tab="kpis"]',700));
+  at(30900, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
 
   /* 10. final answer */
-  at(32500, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
+  at(34700, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
 
   /* 11. loop */
-  at(46500, ()=>{ if(looping) play(); });
+  at(48700, ()=>{ if(looping) play(); });
 }
 
 document.querySelectorAll(".tab").forEach(b=>{
