@@ -1,0 +1,24 @@
+# ---- never publish: internal working files ----
+# _BRIEF.md documents attribution, employer constraints and what is deliberately
+# withheld. Publishing it would disclose exactly what it exists to protect.
+_BRIEF.md
+_publish/
+_scratch/
+
+# ---- raw camera originals ----
+# Only the processed photos/profile.jpg and photos/portrait.jpg are published.
+photos/PHOTO-*.jpg
+photos/PHOTO-*.jpeg
+
+# ---- superseded resumes ----
+# Resume_CC_V1.pdf contains two referees' work email addresses. Never publish.
+resume/Manasvi_Saxena_Resume_2025_V1*.pdf
+resume/Manasvi_Saxena_Resume_CC_V1.pdf
+
+# ---- OS / editor noise ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/

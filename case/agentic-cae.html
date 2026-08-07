@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic CAE over a live MATLAB/Simscape estate &mdash; Manasvi Saxena</title>
+<meta name="description" content="An LLM agent that investigates a live MATLAB/Simscape model estate through an answer-free MCP fact surface, a run-grounded knowledge base and a LangGraph orchestrator &mdash; with an honest account of what has and has not been measured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a href="../index.html"><strong>
+      <svg viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="MS monogram">
+        <rect x="0" y="0" width="28" height="28" rx="7" fill="#1b201e"></rect>
+        <text x="14" y="18.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#ffffff">MS</text>
+      </svg>
+      Manasvi Saxena
+    </strong></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="agentic-cae.html" aria-current="page">Agentic CAE</a>
+      <a href="agentic-process-control.html">Process control</a>
+      <a href="gpu-thermal.html">GPU thermal</a>
+      <a href="agentic-energy.html">Energy</a>
+      <a href="../resume/Manasvi_Saxena_Resume_2026.pdf">R&eacute;sum&eacute;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <div>
+        <p class="muted">Case study &middot; independent R&amp;D</p>
+        <h1 class="hero-title">Agentic CAE over a live MATLAB/Simscape estate</h1>
+        <p class="lede">
+          An agent that answers engineering questions by <strong>running the model</strong>.<br>
+          The simulator stays ground truth &mdash; nothing cached, nothing guessed.<br>
+          Three public repos and a cockpit on live MATLAB; accuracy not yet benchmarked.
+        </p>
+        <div class="meta-row">
+          <span>cae-matlab &middot; cae-engineer &middot; cae-engineer-ui</span>
+          <a href="https://github.com/saxenam06" rel="noopener">github.com/saxenam06</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Problem</h2>
+
+      <p>The knowledge that makes a simulation estate useful is not in the model file. A Simulink/Simscape project carries thousands of blocks, a large parameter surface, and a handful of configurations that actually run. Which parameter moves which result, what a channel physically means, what counts as a successful transfer &mdash; an engineer learns that by running the thing and remembering. Hand the model to an LLM as text and it will describe the file, not the physics.</p>
+
+      <p>The concrete trap, taken from the estate this was built against: the inbound belt-speed lever is a <code>Gain</code> block. A workspace parameter with the matching name and the <em>identical</em> value also exists &mdash; and drives nothing; no block in the model reads it. Anything that matches on names, or scrapes values out of the base workspace, will pick the dead one, set it, run the model, and report a change that never happened. Only structural connectivity separates the live lever from its namesake. That single finding is why the layer underneath the agent is a structural graph of the model rather than a scrape of its values.</p>
+
+      <p>The second problem is discipline. An agent allowed to answer from a cached number, from a threshold someone typed into a config file, or from a plausible-sounding derivation is not doing engineering &mdash; it is producing prose that happens to contain digits. So the requirement was harder than "make it answer": every number the agent states has to come from a simulation that ran during that investigation, and the tools it is handed have to be structurally incapable of giving it the answer.</p>
+    </section>
+
+    <section class="section">
+      <h2>Approach</h2>
+
+      <h3>A structural world model, not a value scrape</h3>
+      <p><code>youbot_world</code> builds a typed overlay over the live model by introspection: levers with their MATLAB handles and physical networks, containment (what is inside what), configuration axes and actuation modes, physical couplings, observable channels, bounds and baselines. Four invariants hold it in place:</p>
+      <ul>
+        <li><strong>Values live, never cached.</strong> The overlay stores meaning; the numbers are read from the running model.</li>
+        <li><strong>Leak-0.</strong> No magnitude, threshold, fix or verdict is ever baked into a tool output or a knowledge-base field. A leak audit greps the whole tool surface for method-and-answer phrasing, and asserts that no run result carries a success field.</li>
+        <li><strong>Propose &rarr; dispose.</strong> Structure is proposed statically from the model files, then confirmed against the live model before it is allowed to count as knowledge. Anything that fails to confirm is dropped.</li>
+        <li><strong>Decide and declare.</strong> Resolve whatever the model itself can resolve; ask the human only on a genuine gap.</li>
+      </ul>
+      <p>A separate completeness audit checks that every live handle in the model is mapped, so the agent cannot silently be blind to a lever that exists.</p>
+
+      <h3>One door</h3>
+      <p>The estate is exposed to the agent as a single MCP server, and nothing else. The surface splits in two. A <em>fact</em> side: <code>find_lever</code>, <code>levers_in</code>, <code>levers_by_domain</code>, <code>parent_of</code>/<code>children_of</code>/<code>components_in</code>, <code>config_axes</code>, <code>actuation_modes</code>, <code>couplings_of</code>, <code>physics_signature</code>, <code>observables</code>, <code>bounds_of</code>, <code>baseline_of</code>, <code>describe</code> and a composite <code>explain(subsystem)</code>. And a <em>run</em> side: <code>run_test</code>, <code>read_back</code>, <code>get_run</code>, <code>list_runs</code>.</p>
+      <p><code>run_test</code> takes a typed spec &mdash; a case and axis&rarr;choice selections, plus role&rarr;value levers &mdash; and resolves it to MATLAB itself. The agent never writes MATLAB. It is find-or-simulate: an exact config key returns the cached measurement flagged <code>reused</code>, otherwise it simulates and caches. What comes back is deliberately raw &mdash; run id, per-channel finals and ranges, what was actually applied, and a plausibility status of <code>completed</code>/<code>diverged</code>/<code>errored</code>. There is no success field, no threshold, no recommendation. The verdict is the agent's to derive and to defend.</p>
+      <p>Because the agent holds no model in context and knows nothing beyond what the door hands it, pointing the same agent at a different estate is an MCP change, not an agent change.</p>
+
+      <h3>Two agents: build the knowledge, then use it</h3>
+      <p><code>kb_agent</code> reverse-mines what an engineer would keep in their head. It discovers the repository's own configurations, parameters, docs and observables; runs every one of those configurations live in MATLAB; distils a behavioural knowledge base from that evidence (what is runnable, what it measures, what the result means physically); evaluates the result by firing natural-language engineering queries through the investigation agent; and hands the failures to a budgeted analyst that may probe simulations, make typed knowledge-base edits, and re-run the failing queries until they pass or the budget ends. Nothing enters the knowledge base that a simulation did not produce, and success criteria are validated against a recorded reference run before they are trusted.</p>
+      <p><code>sim_agent</code> answers one open question end to end. Every reasoning step is a bounded episode &mdash; retrieve evidence on demand, reason, emit &mdash; wrapped by a deterministic spine: derive the success criterion, plan, run, adjudicate, diagnose, fix, re-diagnose, answer. Diagnosis is geometry-grounded: it reads where the box actually is rather than the lagging control signals that first look wrong. Capability is data, not code &mdash; failure onset, reference diff, spatial trajectory, cycle time, torque analysis, belt symmetry, bisection and motor sizing are registered skills. The LLM proposes; a deterministic validator and executor decide what may run (known experiment and lever ids, physical bounds, behaviour-to-experiment scope, simulation budget). Everything is written to a structured trace: every episode hop, every gate, every run, every verdict.</p>
+      <p>Repository specifics live only in configuration files &mdash; never in agent code &mdash; so aiming the pipeline at a comparable Simulink repository is a new config plus a new query set.</p>
+
+      <h3>The conversational product</h3>
+      <p><code>cae-engineer</code> turns that into something a person can actually use. Each turn opens with a forced, schema-validated <em>formulate</em> step that declares intent, the goal it belongs to, its premise and a checkable finish line; the orchestrator updates the goal log and focus deterministically from that declaration rather than from free text. The orchestrator is a LangGraph with a checkpointer and <strong>one thread per goal</strong>, so a conversation can pivot to a side question and converge back, hold several goals paused at once, and survive a restart.</p>
+      <p>At the turn boundary the previous turn's raw tool transcript is discarded and the next turn is reseeded from compact durable state: a per-goal working theory plus a shared, immutable run blackboard keyed by run id. Deterministic facts are re-called from the door rather than carried in context; episodic simulation outcomes are promoted to the blackboard so any goal can inspect any earlier run turns later. There is deliberately no fuzzy search over past transcripts. Cost is governed by round trips, under a per-turn and a per-conversation budget. <code>ask_user</code> and <code>present_plan</code> are tools that call <code>interrupt()</code>, so the agent can stop <em>mid-turn</em> to ask a clarifying question or get a multi-step simulation plan approved, and then resume on the same thread with the answer as the tool's return value.</p>
+      <div class="note">
+        <p><strong>What was deliberately not built.</strong> The designed gate ruleset &mdash; premise integrity, grounded claims, no-expensive-move-on-an-unresolved-premise &mdash; is specified but held back, on the rule that a gate ships only when a real trace shows it is needed. Two of the invariants already live in the MCP; the reset node is still a stub for the rest.</p>
+        <p>One of them was also re-classified during the design review: "every claim is grounded" cannot be a deterministic gate, because the provenance of free text is not machine-checkable. The buildable version is structural &mdash; the verdict must cite a real delivering run whose configuration matches the stated fix &mdash; plus prompt discipline and an optional LLM judge. Calling it a hard invariant would have been a false guarantee.</p>
+      </div>
+
+      <h3>The cockpit</h3>
+      <p><code>cae-engineer-ui</code> is a React/Vite/TypeScript front end over a thin FastAPI transport that exposes exactly two calls, <code>run_turn</code> and <code>resume_turn</code>, and reads the run blackboard. It adds no agent capability. The cockpit carries a chat with a live thought stream pinned above the composer, a runs panel with run ids, status and scalars, a simulation pane with the per-run video and the measured charts, a show-your-work panel rendered from the sizing calculators, and the expert-in-the-loop simulation gate. State is durable in two places: the cockpit snapshot (goals, runs, curves, transcript, cost) and a file-backed SQLite checkpointer for the agent itself &mdash; so goals, per-goal theories and the run blackboard survive a page reload, a transport restart and a crash, and the next turn resumes instead of starting blank.</p>
+    </section>
+
+    <section class="section">
+      <h2>Architecture</h2>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 900 566" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:680px" role="img" aria-labelledby="arch-t arch-d" font-family="var(--sans)">
+          <title id="arch-t">Architecture of the agentic CAE system</title>
+          <desc id="arch-d">A React cockpit feeds a LangGraph orchestrator, which reaches a live MATLAB estate only through the youbot_world MCP door. Two earlier agents, kb_agent and sim_agent, build and use a run-grounded knowledge base against the same deterministic MATLAB substrate.</desc>
+
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0.5,1 L9,5 L0.5,9 Z" fill="var(--ink-3)"></path>
+            </marker>
+            <marker id="aha" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M0.5,1 L9,5 L0.5,9 Z" fill="var(--accent)"></path>
+            </marker>
+          </defs>
+
+          <!-- ============ lane 1: cockpit + orchestrator ============ -->
+
+          <rect x="24" y="28" width="276" height="52" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="38" y="50" font-size="13" font-weight="600" fill="var(--ink)">React cockpit</text>
+          <text x="38" y="68" font-size="10.5" fill="var(--ink-3)">chat &middot; live feed &middot; runs &middot; charts &middot; sim-gate</text>
+
+          <line x1="60" y1="84" x2="60" y2="118" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="264" y1="118" x2="264" y2="84" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="72" y="106" font-size="10" fill="var(--ink-3)">user turn</text>
+          <text x="256" y="106" font-size="10" fill="var(--ink-3)" text-anchor="end">answer &middot; mid-turn pause</text>
+
+          <rect x="24" y="122" width="276" height="238" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"></rect>
+          <text x="38" y="142" font-size="12.5" font-weight="600" fill="var(--ink)">LangGraph orchestrator</text>
+          <text x="38" y="156" font-size="10" fill="var(--ink-3)">cae-engineer</text>
+
+          <rect x="42" y="166" width="240" height="38" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="54" y="184" font-size="12" fill="var(--ink)">formulate (forced, schema-checked)</text>
+          <text x="54" y="197" font-size="9.5" fill="var(--ink-3)">goal &middot; premise &middot; finish line</text>
+
+          <line x1="100" y1="204" x2="100" y2="220" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="112" y="216" font-size="9.5" fill="var(--ink-3)">declared goal</text>
+
+          <rect x="42" y="222" width="240" height="48" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="54" y="240" font-size="12" fill="var(--ink)">per-turn ReAct agent</text>
+          <text x="54" y="254" font-size="9.5" fill="var(--ink-3)">MCP tools + ask_user / present_plan</text>
+          <text x="54" y="265" font-size="9.5" fill="var(--ink-3)">middleware: memory &middot; carry &middot; stop &middot; budget</text>
+
+          <line x1="100" y1="270" x2="100" y2="286" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="112" y="282" font-size="9.5" fill="var(--ink-3)">proposed move</text>
+
+          <rect x="42" y="288" width="240" height="38" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="54" y="306" font-size="12" fill="var(--ink)">gate &middot; turn-boundary reset</text>
+          <text x="54" y="319" font-size="9.5" fill="var(--ink-3)">raw transcript dropped, state kept</text>
+
+          <path d="M282,307 H291 V185 H286" fill="none" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></path>
+          <text x="310" y="246" font-size="9.5" fill="var(--ink-3)" text-anchor="middle" transform="rotate(-90 310 246)">next turn</text>
+
+          <text x="38" y="341" font-size="10" fill="var(--ink-2)">thread per goal &middot; sqlite checkpointer</text>
+          <text x="38" y="353" font-size="10" fill="var(--ink-2)">per-turn + per-conversation budget</text>
+
+          <!-- ============ lane 2a: kb_agent ============ -->
+
+          <rect x="324" y="28" width="552" height="168" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"></rect>
+          <text x="338" y="47" font-size="12.5" font-weight="600" fill="var(--ink)">kb_agent &mdash; build the knowledge from runs</text>
+          <text x="338" y="61" font-size="10" fill="var(--ink-3)">cae-matlab</text>
+
+          <text x="429" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">runnable set</text>
+          <text x="543" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">results</text>
+          <text x="657" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">claims</text>
+          <text x="771" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">failures</text>
+
+          <rect x="328" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="372" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">discover</text>
+          <text x="372" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">configs &middot; levers</text>
+
+          <rect x="442" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="486" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">run live</text>
+          <text x="486" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">in MATLAB</text>
+
+          <rect x="556" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="600" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">distill</text>
+          <text x="600" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">evidence &rarr; KB</text>
+
+          <rect x="670" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="714" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">evaluate</text>
+          <text x="714" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">LLM judge</text>
+
+          <rect x="784" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="828" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">analyst</text>
+          <text x="828" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">budgeted repair</text>
+
+          <line x1="416" y1="102" x2="442" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="530" y1="102" x2="556" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="644" y1="102" x2="670" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="758" y1="102" x2="784" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+
+          <path d="M828,122 V140 H600 V127" fill="none" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></path>
+          <text x="714" y="154" font-size="9.5" fill="var(--ink-3)" text-anchor="middle">typed KB edits &middot; probes &middot; reruns</text>
+
+          <text x="338" y="176" font-size="10" fill="var(--ink-2)">Nothing enters the KB that a simulation did not produce.</text>
+          <text x="338" y="189" font-size="10" fill="var(--ink-2)">Repo specifics live in config files, never in agent code.</text>
+
+          <line x1="600" y1="198" x2="600" y2="210" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="612" y="207" font-size="9.5" fill="var(--ink-3)">NL eval query</text>
+          <line x1="500" y1="210" x2="500" y2="198" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="492" y="207" font-size="9.5" fill="var(--ink-3)" text-anchor="end">verdict + failure class</text>
+
+          <!-- ============ lane 2b: sim_agent ============ -->
+
+          <rect x="324" y="212" width="552" height="148" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"></rect>
+          <text x="338" y="231" font-size="12.5" font-weight="600" fill="var(--ink)">sim_agent &mdash; one investigation, end to end</text>
+          <text x="338" y="245" font-size="10" fill="var(--ink-3)">cae-matlab &middot; every step is a bounded episode: retrieve &rarr; reason &rarr; emit</text>
+
+          <rect x="330" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="368" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">criterion</text>
+          <rect x="423" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="461" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">plan</text>
+          <rect x="516" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="554" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">run</text>
+          <rect x="609" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="647" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">adjudicate</text>
+          <rect x="702" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="740" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">diagnose</text>
+          <rect x="795" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+          <text x="833" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">fix</text>
+
+          <line x1="406" y1="278" x2="423" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="499" y1="278" x2="516" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="592" y1="278" x2="609" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="685" y1="278" x2="702" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <line x1="778" y1="278" x2="795" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+
+          <text x="414" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">success test</text>
+          <text x="507" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">validated config</text>
+          <text x="600" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">raw measurements</text>
+          <text x="693" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">fail verdict</text>
+          <text x="786" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">root cause</text>
+
+          <path d="M833,298 V330 H554 V304" fill="none" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></path>
+          <text x="694" y="346" font-size="9.5" fill="var(--ink-3)" text-anchor="middle">re-run after the fix &middot; success is latched</text>
+
+          <!-- ============ orchestrator -> MCP ============ -->
+
+          <line x1="110" y1="362" x2="110" y2="394" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="120" y="374" font-size="9.5" fill="var(--ink-3)">MCP tool calls</text>
+          <line x1="214" y1="394" x2="214" y2="362" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+          <text x="224" y="390" font-size="9.5" fill="var(--ink-3)">facts + measurements</text>
+
+          <!-- ============ lane 3: MCP door + MATLAB ============ -->
+
+          <rect x="24" y="396" width="852" height="66" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+          <text x="40" y="418" font-size="13" font-weight="600" fill="var(--ink)">youbot_world MCP &mdash; the one door</text>
+          <text x="40" y="436" font-size="10" fill="var(--ink-2)">facts &middot; find_lever &middot; levers_in &middot; couplings_of &middot; bounds_of &middot; baseline_of &middot; explain &middot; config_axes</text>
+          <text x="40" y="452" font-size="10" fill="var(--ink-2)">runs &middot; run_test (find-or-simulate, cached) &middot; read_back &middot; get_run &middot; list_runs</text>
+          <text x="860" y="418" font-size="10" fill="var(--accent)" text-anchor="end">answer-free: no verdict, threshold or fix in any output</text>
+          <text x="860" y="436" font-size="10" fill="var(--ink-3)" text-anchor="end">status = completed / diverged / errored &mdash; plausibility, not success</text>
+          <text x="860" y="452" font-size="10" fill="var(--ink-3)" text-anchor="end">the agent never writes MATLAB</text>
+
+          <line x1="300" y1="464" x2="300" y2="484" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#aha)"></line>
+          <text x="312" y="472" font-size="9.5" fill="var(--ink-3)">typed config + levers</text>
+          <line x1="470" y1="484" x2="470" y2="464" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#aha)"></line>
+          <text x="482" y="480" font-size="9.5" fill="var(--ink-3)">raw channels + ranges</text>
+          <text x="868" y="476" font-size="9" fill="var(--ink-3)" text-anchor="end">kb_agent and sim_agent drive the same substrate directly</text>
+
+          <rect x="24" y="486" width="852" height="60" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <text x="40" y="508" font-size="13" font-weight="600" fill="var(--ink)">MATLAB &middot; Simulink &middot; Simscape &mdash; one persistent engine session</text>
+          <text x="40" y="526" font-size="10" fill="var(--ink-2)">reset &rarr; compose config &rarr; set levers &rarr; simulate &rarr; harvest logs</text>
+          <text x="860" y="508" font-size="10" fill="var(--ink-3)" text-anchor="end">youBot arm + conveyor model</text>
+          <text x="860" y="526" font-size="10" fill="var(--ink-3)" text-anchor="end">values read live, never cached</text>
+
+          <!-- ============ right rail: agents -> substrate ============ -->
+
+          <path d="M876,102 H891 V516 H879" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ah)"></path>
+          <path d="M876,278 H891" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3"></path>
+        </svg>
+        <figcaption>Control flows down, evidence flows back up. The cockpit and the orchestrator reach the estate only through the MCP door, which is answer-free by construction. The two cae-matlab agents were built first and drive the same deterministic MATLAB substrate directly &mdash; the MCP wraps that substrate as a tool surface.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <h2>Results</h2>
+
+      <p>What exists is running code across three public repositories and a live model repository, not a prototype notebook. The cockpit runs end to end against real MATLAB: the MCP server, the transport and the UI in three processes, driving a live Simscape simulation and streaming the agent's tool calls, runs, charts and per-run video back into the browser. The investigation agent solves multi-step open-ended problems on its own &mdash; on a much heavier box it diagnoses the inbound belt from the box geometry, stiffens it, re-diagnoses the outbound belt, fixes both, delivers the transfer, and then sizes the actuator for the torque that lift now demands.</p>
+
+      <h3>What is public</h3>
+      <div class="tbl-scroll">
+        <table class="tbl">
+          <thead>
+            <tr><th>Repository</th><th>Commits</th><th>What it holds</th><th>State</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>cae-matlab</th>
+              <td>147</td>
+              <td>world model, MCP door, kb_agent, sim_agent</td>
+              <td>drives a live MATLAB session</td>
+            </tr>
+            <tr>
+              <th>cae-engineer</th>
+              <td>84</td>
+              <td>multi-turn orchestrator + agent core</td>
+              <td>built through mid-turn HITL</td>
+            </tr>
+            <tr>
+              <th>cae-engineer-ui</th>
+              <td>40</td>
+              <td>React cockpit, runs / charts / sim-gate</td>
+              <td>runs end to end, durable state</td>
+            </tr>
+            <tr>
+              <th>Simscape-Robot-Conveyor-Belts</th>
+              <td>&mdash;</td>
+              <td>the Simulink/Simscape model under test</td>
+              <td>public</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How it is meant to be scored</h3>
+      <p>The evaluation design is a suite that fires natural-language engineering queries at the investigation agent, has an LLM judge score each investigation against a written expectation, and &mdash; this is the part that matters &mdash; forces the judge to classify every failure as either a <strong>knowledge-base gap</strong> or a <strong>planning error</strong>. That distinction decides which agent gets repaired, so it is required rather than optional. A human-written query set ships with the repository, each query paired with what a correct investigation would have to do: compare the stored trajectories by electrical cost, contrast a run against the same run with joint friction zeroed, push the inbound belt faster and check the transfer criterion, search for the box mass at which the transfer starts failing, and bound the mass that satisfies a per-motor torque limit.</p>
+
+      <p>The automated one-shot version of that suite was removed rather than kept as a scoreboard. The reason is honest and specific: the agent is conversational, so a canned single-shot query either comes back with a clarifying question &mdash; which is not an answer to score &mdash; or forces the agent to guess, which tests neither the agent nor the knowledge base. The rebuild separates evaluation into a third role that imports both agents and neither of them imports it, with a judge that is independent of the answerer (different prompt, ideally a different model), and an explicit autonomous mode in which clarifying is forbidden and the agent must instead state its assumption &mdash; making the assumption itself a checkable artifact. That harness is designed and not yet built.</p>
+
+      <h3>What has not been measured</h3>
+      <p>The planning document for the next target &mdash; a driveline NVH case where the agent must decide whether a mystery whine order is a wrong torsional-stiffness parameter, a missing structural mode, or a measurement artifact &mdash; sets an acceptance target of roughly 80&nbsp;% correct on a three-class labelled diagnosis, with a confusion matrix and an explicit abstention rate on the non-identifiable cases.</p>
+
+      <div class="note">
+        <p><strong>That 80&nbsp;% is a target written down before the work, not a result.</strong> No accuracy benchmark has been run, and no confusion matrix exists. Nothing on this page should be read as a measured diagnosis accuracy.</p>
+        <p>What has been demonstrated is capability and discipline: the agent locates the live lever rather than its dead namesake, runs the model, reads the result back, diagnoses from geometry, applies a fix, re-runs, and writes a trace in which every claim points at a run that happened. What is missing is the number. The gradeable harness &mdash; a truth twin carrying a planted defect against an as-designed baseline, three labelled defect classes, and a scored classification &mdash; is the work in progress, and it is deliberately the first artifact of the next build rather than the last.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Stack</h2>
+      <div class="chips">
+        <span class="chip">Python 3.11</span>
+        <span class="chip">LangGraph</span>
+        <span class="chip">LangChain 1.x</span>
+        <span class="chip">MCP</span>
+        <span class="chip">langchain-mcp-adapters</span>
+        <span class="chip">stdio / streamable HTTP</span>
+        <span class="chip">MATLAB R2026a</span>
+        <span class="chip">Simulink</span>
+        <span class="chip">Simscape</span>
+        <span class="chip">Simscape Multibody</span>
+        <span class="chip">MATLAB Engine for Python</span>
+        <span class="chip">RDF / SPARQL</span>
+        <span class="chip">GraphDB</span>
+        <span class="chip">SQLite checkpointer</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">uvicorn</span>
+        <span class="chip">React</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Vite</span>
+        <span class="chip">uv</span>
+        <span class="chip">OpenRouter / OpenAI</span>
+      </div>
+      <div class="note">The agent code is model-agnostic: the model id is a configuration knob, and the estate binding is an MCP server rather than an import. Aiming the same agent at a different Simulink estate is a new MCP server and a new query set, not a rewrite.</div>
+    </section>
+
+    <section class="section">
+      <h2>Links</h2>
+      <div class="links">
+        <a class="btn" href="../engineering_simulations/UX_mockup.html">Open the live demo</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/cae-matlab" rel="noopener">cae-matlab</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/cae-engineer" rel="noopener">cae-engineer</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/cae-engineer-ui" rel="noopener">cae-engineer-ui</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/Simscape-Robot-Conveyor-Belts" rel="noopener">Simscape model</a>
+        <a class="btn-ghost" href="../index.html">All case studies</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      Manasvi Saxena &middot; Bangalore, India<br>
+      <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a> &middot;
+      <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a> &middot;
+      <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
+    </div>
+    <div>&copy; 2026 Manasvi Saxena &middot; hand-written HTML and CSS</div>
+  </div>
+</footer>
+
+</body>
+</html>

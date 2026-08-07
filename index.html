@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manasvi Saxena &mdash; AI Engineer, Agentic Systems for Physics &amp; Engineering Simulation</title>
+<meta name="description" content="Manasvi Saxena builds LLM agent systems that drive real solvers, controllers and plant models end to end, backed by 15 years in vehicle dynamics, NVH, thermal and optimal control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a href="index.html"><strong>
+      <svg viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="MS monogram">
+        <rect x="0" y="0" width="28" height="28" rx="7" fill="#1b201e"></rect>
+        <text x="14" y="18.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#ffffff">MS</text>
+      </svg>
+      Manasvi Saxena
+    </strong></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="case/agentic-cae.html">Agentic CAE</a>
+      <a href="case/agentic-process-control.html">Process control</a>
+      <a href="case/gpu-thermal.html">GPU thermal</a>
+      <a href="case/agentic-energy.html">Energy</a>
+      <a href="resume/Manasvi_Saxena_Resume_2026.pdf">R&eacute;sum&eacute;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <img src="photos/profile.jpg" alt="Manasvi Saxena" width="132" height="132">
+      <div>
+        <p class="muted">Manasvi Saxena</p>
+        <h1 class="hero-title">AI Engineer &mdash; Agentic Systems for Physics &amp; Engineering Simulation</h1>
+        <p class="hero-sub">15 years in vehicle dynamics, NVH, thermal and optimal control &mdash; now building LLM agents that drive real solvers end to end.</p>
+
+        <div class="meta-row">
+          <span>Bangalore, India &middot; Open to relocation (Singapore / UK / EU)</span>
+          <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a>
+          <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a>
+          <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
+        </div>
+
+        <div class="links">
+          <a class="btn" href="resume/Manasvi_Saxena_Resume_2026.pdf">Download r&eacute;sum&eacute; (PDF)</a>
+          <a class="btn-ghost" href="#case-studies">Case studies</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What I do</h2>
+      <p>I build LLM agent systems that operate real engineering software rather than describe it &mdash; solvers, controllers and plant models, driven end to end. An agent plans the study, writes and runs the model code, reads the numerical result back, and decides what to do next; the loop closes against the simulation, not against a chat transcript.</p>
+      <p>What makes that work is fifteen years of vehicle dynamics, NVH, thermal management and optimal control. I know what an unconverged solve, an unstable controller or a physically impossible result looks like, so the agent can be held to a standard it cannot set for itself &mdash; and so the evaluation is about numbers, not about whether the answer reads well.</p>
+      <p>Most of what follows is independent R&amp;D: public repositories, running interactive mockups, and measurements reported with their gaps left visible.</p>
+    </section>
+
+    <section class="section" id="case-studies">
+      <h2>Case studies</h2>
+      <div class="card-grid">
+
+        <a class="card" href="case/agentic-cae.html">
+          <h3>Agentic CAE over a live MATLAB/Simscape estate</h3>
+          <p>An agent that works inside an existing model estate: it locates the model, writes and runs the study in MATLAB/Simscape, reads the solver output back, and returns the numbers with the code it executed.</p>
+          <div class="card-meta">3 public repos &middot; UX mockup &middot; youBot model</div>
+        </a>
+
+        <a class="card" href="case/agentic-process-control.html">
+          <h3>Agentic operator console for a CLBF-MPC plant</h3>
+          <p>A console over a CSTR plant model running under a CLBF-MPC-RNN controller. Ask a question about a run and the agent answers from the signal traces behind it, showing which signals it pulled.</p>
+          <div class="card-meta">cstr repo &middot; UX mockup &middot; project reports</div>
+        </a>
+
+        <a class="card" href="case/gpu-thermal.html">
+          <h3>Benchmarking six thermal control strategies for AI racks</h3>
+          <p>Classical, model-predictive and RL-based controllers on the same GPU rack thermal model, scored on actuator energy, inference latency, steady-state error, stability margin and settling behaviour.</p>
+          <div class="card-meta">Benchmark report &middot; Scenario 1 &middot; superAgentic architecture</div>
+        </a>
+
+        <a class="card" href="case/agentic-energy.html">
+          <h3>Agentic energy intelligence for electric fleets</h3>
+          <p>An interactive copilot for energy and thermal decisions across an electric fleet: the agent proposes a course of action, states what it is trading off, and waits for the operator before acting.</p>
+          <div class="card-meta">Interactive mockup &middot; synthetic data</div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Also built</h2>
+      <div class="card-grid">
+
+        <div class="card">
+          <h3>EEOTC &mdash; train trajectory optimisation</h3>
+          <p>Energy-efficient train driving strategies: speed trajectories optimised against gradient, speed limits and timetable constraints.</p>
+        </div>
+
+        <a class="card" href="https://github.com/saxenam06/Traffic_Predictive_Model_Pipeline" rel="noopener">
+          <h3>Traffic volume forecasting pipeline</h3>
+          <p>A repeatable pipeline from raw traffic counts through feature engineering and model training to a forecast that can be re-run on new data.</p>
+          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>Traffic_<wbr>Predictive_<wbr>Model_<wbr>Pipeline</div>
+        </a>
+
+        <a class="card" href="https://github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI" rel="noopener">
+          <h3>Integrated planning and control, NMPC with CasADi</h3>
+          <p>Path planning and tracking posed as one nonlinear MPC problem and solved with CasADi, instead of a planner and a tracker tuned separately.</p>
+          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>Integrated_<wbr>Planning_<wbr>Control_<wbr>NMPC_CASADI</div>
+        </a>
+
+        <a class="card" href="https://github.com/saxenam06/Multi-Agent-Intelligent-Warehouse" rel="noopener">
+          <h3>Multi-agent intelligent warehouse</h3>
+          <p>Several agents sharing one warehouse floor, coordinating task assignment and routing without colliding over the same aisles.</p>
+          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>Multi-<wbr>Agent-<wbr>Intelligent-<wbr>Warehouse</div>
+        </a>
+
+        <a class="card" href="https://github.com/saxenam06/asammdf_agent" rel="noopener">
+          <h3>asammdf agent <span class="muted">&mdash; hobby project</span></h3>
+          <p>A small agent that answers questions about MDF measurement files by driving asammdf directly, so the channel lookup and extraction happen in code rather than by hand.</p>
+          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>asammdf_agent</div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Background</h2>
+      <div class="bio">
+        <div class="bio-text">
+          <p>Fifteen years of engineering simulation and control &mdash; currently at ZF, previously at Mercedes-Benz R&amp;D. Vehicle dynamics and NVH, multibody simulation and model order reduction, then predictive control for energy and thermal systems. Three published patents cover energy-optimal trajectory planning and model-predictive thermal management of refrigerated trailers; the r&eacute;sum&eacute; lists them in full.</p>
+          <p>I studied machine design at IIT Bombay and did a DAAD-funded master&rsquo;s at TU Berlin on model order reduction for car-axle dynamics. That grounding in how physical models are built &mdash; and where they stop being trustworthy &mdash; is what the agent work rests on.</p>
+          <div class="links">
+            <a class="btn" href="resume/Manasvi_Saxena_Resume_2026.pdf">Full r&eacute;sum&eacute; (PDF)</a>
+            <a class="btn-ghost" href="mailto:manasvisaxena.ai@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        <figure class="bio-photo">
+          <img src="photos/portrait.jpg" width="660" height="1220" loading="lazy"
+               alt="Manasvi Saxena standing in front of framed photographs of Hoysala temple architecture">
+        </figure>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      Manasvi Saxena &middot; Bangalore, India<br>
+      <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a> &middot;
+      <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a> &middot;
+      <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
+    </div>
+    <div>&copy; 2026 Manasvi Saxena &middot; hand-written HTML and CSS</div>
+  </div>
+</footer>
+
+</body>
+</html>
