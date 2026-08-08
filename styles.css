@@ -175,6 +175,7 @@ strong,b{font-weight:600;color:var(--ink)}
   color:var(--ink-2);
 }
 .hero-sub strong{color:var(--ink);font-weight:600}
+.hero-sub + .hero-sub{margin-top:9px}
 
 .hero .links{margin-top:28px}
 
