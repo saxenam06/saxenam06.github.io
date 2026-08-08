@@ -165,13 +165,16 @@ strong,b{font-weight:600;color:var(--ink)}
   text-wrap:balance;
 }
 
+/* set a size down: the first ~110px of this column are free (the portrait is
+   taller), so a denser line costs the demo reel almost nothing */
 .hero-sub{
-  margin-top:18px;
-  max-width:60ch;
-  font-size:clamp(16px,1.6vw,18px);
-  line-height:1.58;
+  margin-top:14px;
+  max-width:none;
+  font-size:clamp(14.5px,1.35vw,15.5px);
+  line-height:1.5;
   color:var(--ink-2);
 }
+.hero-sub strong{color:var(--ink);font-weight:600}
 
 .hero .links{margin-top:28px}
 
