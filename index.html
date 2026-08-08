@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manasvi Saxena &mdash; AI Engineer, Agentic Systems for Physics &amp; Engineering Simulation</title>
-<meta name="description" content="Manasvi Saxena builds LLM agent systems that drive real solvers, controllers and plant models end to end, backed by 15 years in vehicle dynamics, NVH, thermal and optimal control.">
+<meta name="description" content="Agentic AI over real solvers: an agent that runs MATLAB/Simscape models, an operator console over a CLBF-MPC plant, and a six-way thermal control benchmark for AI racks. 15 years in vehicle dynamics, NVH, thermal and optimal control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 
 <header class="site-head">
   <div class="wrap">
-    <a href="index.html"><strong>
+    <a href="#top"><strong>
       <svg viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="MS monogram">
         <rect x="0" y="0" width="28" height="28" rx="7" fill="#1b201e"></rect>
         <text x="14" y="18.4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#ffffff">MS</text>
@@ -22,35 +22,85 @@
       Manasvi Saxena
     </strong></a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="case/agentic-cae.html">Agentic CAE</a>
-      <a href="case/agentic-process-control.html">Process control</a>
-      <a href="case/gpu-thermal.html">GPU thermal</a>
-      <a href="case/agentic-energy.html">Energy</a>
+      <a href="#agentic-cae">Agentic CAE</a>
+      <a href="#agentic-process-control">Process control</a>
+      <a href="#gpu-thermal">GPU thermal</a>
+      <a href="#agentic-energy">Energy</a>
       <a href="resume/Manasvi_Saxena_Resume_2026.pdf">R&eacute;sum&eacute;</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
   <div class="wrap">
 
     <section class="hero">
-      <img src="photos/profile.jpg" alt="Manasvi Saxena" width="132" height="132">
-      <div>
-        <p class="muted">Manasvi Saxena</p>
-        <h1 class="hero-title">AI Engineer &mdash; Agentic Systems for Physics &amp; Engineering Simulation</h1>
-        <p class="hero-sub">15 years in vehicle dynamics, NVH, thermal and optimal control &mdash; now building LLM agents that drive real solvers end to end.</p>
+      <div class="bio">
+        <div class="bio-text">
+          <p class="eyebrow">MANASVI SAXENA</p>
+          <h1 class="hero-title">AI Engineer &mdash; Agentic Systems for Physics &amp; Engineering Simulation</h1>
+          <p class="hero-sub">15 years in vehicle dynamics, NVH, thermal and optimal control &mdash; now building LLM agents that drive real solvers end to end.</p>
+          <p class="meta-row">
+            Bangalore, India &middot; Open to relocation (Singapore / UK / EU)<br>
+            <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a> &middot;
+            <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a> &middot;
+            <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
+          </p>
+          <div class="links">
+            <a class="btn" href="resume/Manasvi_Saxena_Resume_2026.pdf">Download r&eacute;sum&eacute; (PDF)</a>
+            <a class="btn-ghost" href="#agentic-cae">Jump to the work</a>
+          </div>
+        </div>
+        <figure class="bio-photo">
+          <img src="photos/profile.jpg" width="720" height="720" alt="Manasvi Saxena">
+        </figure>
+      </div>
+    </section>
 
-        <div class="meta-row">
-          <span>Bangalore, India &middot; Open to relocation (Singapore / UK / EU)</span>
-          <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a>
-          <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a>
-          <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
+    <!-- ============================ rolling demo reel ============================ -->
+    <section class="reel-wrap" aria-label="Interactive demonstrations">
+      <div class="reel-head">
+        <span class="reel-title">Live interface demos</span>
+        <span class="reel-openlink" id="reelHint">four demos, end to end &mdash; click any frame for the full-length version</span>
+      </div>
+
+      <div class="reel-stage" id="reel">
+        <div class="reel-viewport" id="reelViewport">
+
+          <div class="reel-slide is-active" data-src="engineering_simulations/UX_mockup.html"
+               data-label="cae&middot;engineer"
+               data-sub="An agent configures and runs a MATLAB/Simscape model from a plain-language question, then shows the numbers and the code it executed.">
+            <iframe title="cae-engineer demo" loading="lazy" scrolling="no"></iframe>
+            <a class="reel-cover" href="engineering_simulations/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the cae-engineer demo"></a>
+          </div>
+
+          <div class="reel-slide" data-src="process_control/UX_mockup.html"
+               data-label="Process Control Copilot"
+               data-sub="A two-tank CSTR running under CLBF-MPC. The agent sees only noisy sensors, ranks hypotheses, and must ask before it switches a controller.">
+            <iframe title="Process control demo" loading="lazy" scrolling="no"></iframe>
+            <a class="reel-cover" href="process_control/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the process control demo"></a>
+          </div>
+
+          <div class="reel-slide" data-src="energy_management/UX_mockup.html"
+               data-label="Energy Copilot"
+               data-sub="Ask about a route in plain language: the agent drafts a run plan, waits for sign-off, simulates, checks the result against your limits, and reports with evidence.">
+            <iframe title="Energy copilot demo" loading="lazy" scrolling="no"></iframe>
+            <a class="reel-cover" href="energy_management/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the energy copilot demo"></a>
+          </div>
+
+
+          <div class="reel-slide" data-src="asammdf_agent/UX_mockup.html"
+               data-label="Agentic GUI &mdash; engineering tool automation"
+               data-sub="After the question is asked, the agent takes the mouse: it opens menus, fills dialogs and clicks buttons in a real desktop application, and attributes any failure to the knowledge entry that caused it.">
+            <iframe title="Agentic GUI demo" loading="lazy" scrolling="no"></iframe>
+            <a class="reel-cover" href="asammdf_agent/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the Agentic GUI demo"></a>
+          </div>
         </div>
 
-        <div class="links">
-          <a class="btn" href="resume/Manasvi_Saxena_Resume_2026.pdf">Download r&eacute;sum&eacute; (PDF)</a>
-          <a class="btn-ghost" href="#case-studies">Case studies</a>
+        <div class="reel-bar">
+          <div class="reel-label" id="reelLabel"></div>
+          <div class="reel-dots" id="reelDots" role="tablist" aria-label="Choose a demo"></div>
+          <a class="reel-open" id="reelOpen" href="#" target="_blank" rel="noopener">Open full size &rarr;</a>
         </div>
       </div>
     </section>
@@ -58,92 +108,916 @@
     <section class="section">
       <h2>What I do</h2>
       <p>I build LLM agent systems that operate real engineering software rather than describe it &mdash; solvers, controllers and plant models, driven end to end. An agent plans the study, writes and runs the model code, reads the numerical result back, and decides what to do next; the loop closes against the simulation, not against a chat transcript.</p>
-      <p>What makes that work is fifteen years of vehicle dynamics, NVH, thermal management and optimal control. I know what an unconverged solve, an unstable controller or a physically impossible result looks like, so the agent can be held to a standard it cannot set for itself &mdash; and so the evaluation is about numbers, not about whether the answer reads well.</p>
-      <p>Most of what follows is independent R&amp;D: public repositories, running interactive mockups, and measurements reported with their gaps left visible.</p>
+      <p>What makes that work is fifteen years of vehicle dynamics, NVH, thermal management and optimal control. I know what an unconverged solve, an unstable controller or a physically impossible result looks like, so the agent can be held to a standard it cannot set for itself &mdash; and the evaluation is about numbers, not about whether the answer reads well.</p>
     </section>
 
-    <section class="section" id="case-studies">
-      <h2>Case studies</h2>
-      <div class="card-grid">
+    <section class="proj" id="agentic-cae">
+  <div class="proj-head">
+    <h2>Agentic CAE over a live MATLAB/Simscape estate</h2>
+    <span class="proj-tag">independent R&amp;D &middot; 3 public repos</span>
+  </div>
 
-        <a class="card" href="case/agentic-cae.html">
-          <h3>Agentic CAE over a live MATLAB/Simscape estate</h3>
-          <p>An agent that works inside an existing model estate: it locates the model, writes and runs the study in MATLAB/Simscape, reads the solver output back, and returns the numbers with the code it executed.</p>
-          <div class="card-meta">3 public repos &middot; UX mockup &middot; youBot model</div>
-        </a>
+  <p class="proj-lede">An LLM agent that answers engineering questions about a live MATLAB/Simscape estate by running the model, reached only through an MCP surface that is structurally incapable of handing it an answer. Every number it states comes from a simulation that ran during that investigation; the simulator stays ground truth, and accuracy is not yet benchmarked.</p>
 
-        <a class="card" href="case/agentic-process-control.html">
-          <h3>Agentic operator console for a CLBF-MPC plant</h3>
-          <p>A console over a CSTR plant model running under a CLBF-MPC-RNN controller. Ask a question about a run and the agent answers from the signal traces behind it, showing which signals it pulled.</p>
-          <div class="card-meta">cstr repo &middot; UX mockup &middot; project reports</div>
-        </a>
+  <h3>The problem</h3>
+  <p>The knowledge that makes a simulation estate useful is not in the model file. In the estate this was built against, the inbound belt-speed lever is a <code>Gain</code> block; a workspace parameter with the matching name and identical value drives nothing. Anything matching on names, or scraping the base workspace, sets the dead one, runs the model, and reports a change that never happened. Only structural connectivity separates them.</p>
 
-        <a class="card" href="case/gpu-thermal.html">
-          <h3>Benchmarking six thermal control strategies for AI racks</h3>
-          <p>Classical, model-predictive and RL-based controllers on the same GPU rack thermal model, scored on actuator energy, inference latency, steady-state error, stability margin and settling behaviour.</p>
-          <div class="card-meta">Benchmark report &middot; Scenario 1 &middot; superAgentic architecture</div>
-        </a>
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Structural overlay, not a value scrape.</b> <code>youbot_world</code> introspects the live model into levers, couplings and observables; proposed structure is confirmed against the running model before it counts as knowledge, and values are read live, never cached.</li>
+    <li><b>One answer-free door.</b> The estate is reached only through a single MCP server; <code>run_test</code> takes a typed spec, so the agent never writes MATLAB, and returns raw channels and completed/diverged/errored &mdash; no success field, no threshold.</li>
+    <li><b>Knowledge and investigation, both run-grounded.</b> <code>kb_agent</code> runs every discovered configuration live and distils the knowledge base from the results; <code>sim_agent</code> then derives a criterion, plans, runs, diagnoses from box geometry, fixes and re-runs.</li>
+    <li><b>Turn-boundary reset, one thread per goal.</b> The LangGraph orchestrator drops the previous turn's raw transcript and reseeds from a per-goal theory plus an immutable run blackboard keyed by run id; <code>ask_user</code> calls <code>interrupt()</code> to pause mid-turn.</li>
+  </ul>
 
-        <a class="card" href="case/agentic-energy.html">
-          <h3>Agentic energy intelligence for electric fleets</h3>
-          <p>An interactive copilot for energy and thermal decisions across an electric fleet: the agent proposes a course of action, states what it is trading off, and waits for the operator before acting.</p>
-          <div class="card-meta">Interactive mockup &middot; synthetic data</div>
-        </a>
+  <div class="diagram">
+    <svg viewBox="0 0 900 566" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:680px" role="img" aria-labelledby="arch-t arch-d" font-family="var(--sans)">
+      <title id="arch-t">Architecture of the agentic CAE system</title>
+      <desc id="arch-d">A React cockpit feeds a LangGraph orchestrator, which reaches a live MATLAB estate only through the youbot_world MCP door. Two earlier agents, kb_agent and sim_agent, build and use a run-grounded knowledge base against the same deterministic MATLAB substrate.</desc>
 
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0.5,1 L9,5 L0.5,9 Z" fill="var(--ink-3)"></path>
+        </marker>
+        <marker id="aha" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0.5,1 L9,5 L0.5,9 Z" fill="var(--accent)"></path>
+        </marker>
+      </defs>
+
+      <!-- ============ lane 1: cockpit + orchestrator ============ -->
+
+      <rect x="24" y="28" width="276" height="52" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="38" y="50" font-size="13" font-weight="600" fill="var(--ink)">React cockpit</text>
+      <text x="38" y="68" font-size="10.5" fill="var(--ink-3)">chat &middot; live feed &middot; runs &middot; charts &middot; sim-gate</text>
+
+      <line x1="60" y1="84" x2="60" y2="118" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="264" y1="118" x2="264" y2="84" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="72" y="106" font-size="10" fill="var(--ink-3)">user turn</text>
+      <text x="256" y="106" font-size="10" fill="var(--ink-3)" text-anchor="end">answer &middot; mid-turn pause</text>
+
+      <rect x="24" y="122" width="276" height="238" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"></rect>
+      <text x="38" y="142" font-size="12.5" font-weight="600" fill="var(--ink)">LangGraph orchestrator</text>
+      <text x="38" y="156" font-size="10" fill="var(--ink-3)">cae-engineer</text>
+
+      <rect x="42" y="166" width="240" height="38" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="54" y="184" font-size="12" fill="var(--ink)">formulate (forced, schema-checked)</text>
+      <text x="54" y="197" font-size="9.5" fill="var(--ink-3)">goal &middot; premise &middot; finish line</text>
+
+      <line x1="100" y1="204" x2="100" y2="220" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="112" y="216" font-size="9.5" fill="var(--ink-3)">declared goal</text>
+
+      <rect x="42" y="222" width="240" height="48" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="54" y="240" font-size="12" fill="var(--ink)">per-turn ReAct agent</text>
+      <text x="54" y="254" font-size="9.5" fill="var(--ink-3)">MCP tools + ask_user / present_plan</text>
+      <text x="54" y="265" font-size="9.5" fill="var(--ink-3)">middleware: memory &middot; carry &middot; stop &middot; budget</text>
+
+      <line x1="100" y1="270" x2="100" y2="286" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="112" y="282" font-size="9.5" fill="var(--ink-3)">proposed move</text>
+
+      <rect x="42" y="288" width="240" height="38" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="54" y="306" font-size="12" fill="var(--ink)">gate &middot; turn-boundary reset</text>
+      <text x="54" y="319" font-size="9.5" fill="var(--ink-3)">raw transcript dropped, state kept</text>
+
+      <path d="M282,307 H291 V185 H286" fill="none" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></path>
+      <text x="310" y="246" font-size="9.5" fill="var(--ink-3)" text-anchor="middle" transform="rotate(-90 310 246)">next turn</text>
+
+      <text x="38" y="341" font-size="10" fill="var(--ink-2)">thread per goal &middot; sqlite checkpointer</text>
+      <text x="38" y="353" font-size="10" fill="var(--ink-2)">per-turn + per-conversation budget</text>
+
+      <!-- ============ lane 2a: kb_agent ============ -->
+
+      <rect x="324" y="28" width="552" height="168" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"></rect>
+      <text x="338" y="47" font-size="12.5" font-weight="600" fill="var(--ink)">kb_agent &mdash; build the knowledge from runs</text>
+      <text x="338" y="61" font-size="10" fill="var(--ink-3)">cae-matlab</text>
+
+      <text x="429" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">runnable set</text>
+      <text x="543" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">results</text>
+      <text x="657" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">claims</text>
+      <text x="771" y="76" font-size="9" fill="var(--ink-3)" text-anchor="middle">failures</text>
+
+      <rect x="328" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="372" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">discover</text>
+      <text x="372" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">configs &middot; levers</text>
+
+      <rect x="442" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="486" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">run live</text>
+      <text x="486" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">in MATLAB</text>
+
+      <rect x="556" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="600" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">distill</text>
+      <text x="600" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">evidence &rarr; KB</text>
+
+      <rect x="670" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="714" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">evaluate</text>
+      <text x="714" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">LLM judge</text>
+
+      <rect x="784" y="82" width="88" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="828" y="101" font-size="12" fill="var(--ink)" text-anchor="middle">analyst</text>
+      <text x="828" y="114" font-size="9" fill="var(--ink-3)" text-anchor="middle">budgeted repair</text>
+
+      <line x1="416" y1="102" x2="442" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="530" y1="102" x2="556" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="644" y1="102" x2="670" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="758" y1="102" x2="784" y2="102" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+
+      <path d="M828,122 V140 H600 V127" fill="none" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></path>
+      <text x="714" y="154" font-size="9.5" fill="var(--ink-3)" text-anchor="middle">typed KB edits &middot; probes &middot; reruns</text>
+
+      <text x="338" y="176" font-size="10" fill="var(--ink-2)">Nothing enters the KB that a simulation did not produce.</text>
+      <text x="338" y="189" font-size="10" fill="var(--ink-2)">Repo specifics live in config files, never in agent code.</text>
+
+      <line x1="600" y1="198" x2="600" y2="210" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="612" y="207" font-size="9.5" fill="var(--ink-3)">NL eval query</text>
+      <line x1="500" y1="210" x2="500" y2="198" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="492" y="207" font-size="9.5" fill="var(--ink-3)" text-anchor="end">verdict + failure class</text>
+
+      <!-- ============ lane 2b: sim_agent ============ -->
+
+      <rect x="324" y="212" width="552" height="148" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"></rect>
+      <text x="338" y="231" font-size="12.5" font-weight="600" fill="var(--ink)">sim_agent &mdash; one investigation, end to end</text>
+      <text x="338" y="245" font-size="10" fill="var(--ink-3)">cae-matlab &middot; every step is a bounded episode: retrieve &rarr; reason &rarr; emit</text>
+
+      <rect x="330" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="368" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">criterion</text>
+      <rect x="423" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="461" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">plan</text>
+      <rect x="516" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="554" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">run</text>
+      <rect x="609" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="647" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">adjudicate</text>
+      <rect x="702" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="740" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">diagnose</text>
+      <rect x="795" y="258" width="76" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="833" y="282" font-size="12" fill="var(--ink)" text-anchor="middle">fix</text>
+
+      <line x1="406" y1="278" x2="423" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="499" y1="278" x2="516" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="592" y1="278" x2="609" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="685" y1="278" x2="702" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <line x1="778" y1="278" x2="795" y2="278" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+
+      <text x="414" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">success test</text>
+      <text x="507" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">validated config</text>
+      <text x="600" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">raw measurements</text>
+      <text x="693" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">fail verdict</text>
+      <text x="786" y="312" font-size="9" fill="var(--ink-3)" text-anchor="middle">root cause</text>
+
+      <path d="M833,298 V330 H554 V304" fill="none" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></path>
+      <text x="694" y="346" font-size="9.5" fill="var(--ink-3)" text-anchor="middle">re-run after the fix &middot; success is latched</text>
+
+      <!-- ============ orchestrator -> MCP ============ -->
+
+      <line x1="110" y1="362" x2="110" y2="394" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="120" y="374" font-size="9.5" fill="var(--ink-3)">MCP tool calls</text>
+      <line x1="214" y1="394" x2="214" y2="362" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#ah)"></line>
+      <text x="224" y="390" font-size="9.5" fill="var(--ink-3)">facts + measurements</text>
+
+      <!-- ============ lane 3: MCP door + MATLAB ============ -->
+
+      <rect x="24" y="396" width="852" height="66" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"></rect>
+      <text x="40" y="418" font-size="13" font-weight="600" fill="var(--ink)">youbot_world MCP &mdash; the one door</text>
+      <text x="40" y="436" font-size="10" fill="var(--ink-2)">facts &middot; find_lever &middot; levers_in &middot; couplings_of &middot; bounds_of &middot; baseline_of &middot; explain &middot; config_axes</text>
+      <text x="40" y="452" font-size="10" fill="var(--ink-2)">runs &middot; run_test (find-or-simulate, cached) &middot; read_back &middot; get_run &middot; list_runs</text>
+      <text x="860" y="418" font-size="10" fill="var(--accent)" text-anchor="end">answer-free: no verdict, threshold or fix in any output</text>
+      <text x="860" y="436" font-size="10" fill="var(--ink-3)" text-anchor="end">status = completed / diverged / errored &mdash; plausibility, not success</text>
+      <text x="860" y="452" font-size="10" fill="var(--ink-3)" text-anchor="end">the agent never writes MATLAB</text>
+
+      <line x1="300" y1="464" x2="300" y2="484" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#aha)"></line>
+      <text x="312" y="472" font-size="9.5" fill="var(--ink-3)">typed config + levers</text>
+      <line x1="470" y1="484" x2="470" y2="464" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#aha)"></line>
+      <text x="482" y="480" font-size="9.5" fill="var(--ink-3)">raw channels + ranges</text>
+      <text x="868" y="476" font-size="9" fill="var(--ink-3)" text-anchor="end">kb_agent and sim_agent drive the same substrate directly</text>
+
+      <rect x="24" y="486" width="852" height="60" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <text x="40" y="508" font-size="13" font-weight="600" fill="var(--ink)">MATLAB &middot; Simulink &middot; Simscape &mdash; one persistent engine session</text>
+      <text x="40" y="526" font-size="10" fill="var(--ink-2)">reset &rarr; compose config &rarr; set levers &rarr; simulate &rarr; harvest logs</text>
+      <text x="860" y="508" font-size="10" fill="var(--ink-3)" text-anchor="end">youBot arm + conveyor model</text>
+      <text x="860" y="526" font-size="10" fill="var(--ink-3)" text-anchor="end">values read live, never cached</text>
+
+      <!-- ============ right rail: agents -> substrate ============ -->
+
+      <path d="M876,102 H891 V516 H879" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ah)"></path>
+      <path d="M876,278 H891" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3"></path>
+    </svg>
+    <p>Control flows down, evidence flows back up. The cockpit and the orchestrator reach the estate only through the MCP door, which is answer-free by construction. The two cae-matlab agents were built first and drive the same deterministic MATLAB substrate directly &mdash; the MCP wraps that substrate as a tool surface.</p>
+  </div>
+
+  <h3>Result</h3>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead>
+        <tr><th>Repository</th><th>Commits</th><th>What it holds</th><th>State</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>cae-matlab</th>
+          <td>147</td>
+          <td>world model, MCP door, kb_agent, sim_agent</td>
+          <td>drives a live MATLAB session</td>
+        </tr>
+        <tr>
+          <th>cae-engineer</th>
+          <td>84</td>
+          <td>multi-turn orchestrator + agent core</td>
+          <td>built through mid-turn HITL</td>
+        </tr>
+        <tr>
+          <th>cae-engineer-ui</th>
+          <td>40</td>
+          <td>React cockpit, runs / charts / sim-gate</td>
+          <td>runs end to end, durable state</td>
+        </tr>
+        <tr>
+          <th>Simscape-Robot-Conveyor-Belts</th>
+          <td>&mdash;</td>
+          <td>the Simulink/Simscape model under test</td>
+          <td>public</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The cockpit runs end to end against live MATLAB; no accuracy benchmark has been run and no confusion matrix exists, so nothing here is a measured diagnosis accuracy.</p>
+
+  <p class="chips"><span class="chip">Python 3.11</span><span class="chip">LangGraph</span><span class="chip">LangChain 1.x</span><span class="chip">MCP</span><span class="chip">MATLAB R2026a</span><span class="chip">Simulink</span><span class="chip">Simscape Multibody</span><span class="chip">MATLAB Engine for Python</span><span class="chip">FastAPI</span><span class="chip">React / TypeScript / Vite</span></p>
+
+      <div class="links">
+        <a class="btn" href="https://github.com/saxenam06/cae-matlab" rel="noopener">cae-matlab</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/cae-engineer" rel="noopener">cae-engineer</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/cae-engineer-ui" rel="noopener">cae-engineer-ui</a>
+        <a class="btn-ghost" href="engineering_simulations/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a>
+      </div>
+    </section>
+
+    <section class="proj" id="agentic-process-control">
+  <div class="proj-head">
+    <h2>Agentic operator console for a CLBF-MPC plant</h2>
+    <span class="proj-tag">independent R&amp;D · 98 commits</span>
+  </div>
+
+  <p class="proj-lede">A two-tank CSTR runs continuously in a cloud pod under a PID baseline or a CLBF-MPC, behind a console with an operator tab and an agent tab. The agent is given only noisy sensors &mdash; ground truth and the fault trigger sit behind a separate admin-gated port &mdash; so when it diagnoses a fault, ranks hypotheses and asks for a controller switch, it is judged the way an operator would be.</p>
+
+  <h3>The problem</h3>
+  <p>Safe control ships as a solver script and a set of plots; nobody operates it. Agent demos run the other way &mdash; a chat surface over a labelled log, where the fault the model is asked to identify is already written in the rows it is reading. That is an evaluation problem: shown the injected fault, or a clean noiseless state vector, a diagnosis is not evidence of anything.</p>
+
+  <h3>How it works</h3>
+  <ul>
+    <li><b>The plant is a service, not a script.</b> A daemon thread integrates the two-tank CSTR ODE, surfacing noisy sensors beside the true state at one simulated second per wall-clock second &mdash; a sample every 36 seconds.</li>
+    <li><b>Four controllers behind one factory</b> &mdash; pid, CLBF-MPC over the nonlinear physics, and two surrogate modes whose CasADi forward pass keeps the network differentiable inside the nonlinear program the MPC solves, not an opaque predictor.</li>
+    <li><b>Information asymmetry enforced three times</b> &mdash; the agent app never registers the <code>/scenarios/*</code> routes, its <code>/history</code> strips ground-truth columns, and the agent historian tables drop <code>scenario_*</code> events at write time rather than filtering on read.</li>
+    <li><b>Nothing reaches the plant without a human</b> &mdash; <code>request_switch</code> is a recommendation that sits as <code>pending_switch</code> until <code>POST /controller/approve</code> lands with an admin token or an operator password; the graph-side interrupt is not yet resumable.</li>
+  </ul>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 712" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Architecture: a cloud pod runs the CSTR plant daemon, a scenario engine and a controller bank; it writes to two historians with different schemas, which are read by two separate API surfaces on ports 8000 and 8001; the agent service reads only the port 8000 surface, while the human operator sees ground truth through the operator tab.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
+        </marker>
+      </defs>
+
+      <!-- cloud pod container -->
+      <rect x="14" y="26" width="872" height="430" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"></rect>
+      <text x="30" y="45" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">CLOUD POD &#183; ONE CONTAINER IMAGE &#183; DAEMON THREAD + TWO UVICORN APPS</text>
+
+      <!-- tier 1: scenario engine, runner, controllers -->
+      <rect x="28"  y="58" width="224" height="112" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <rect x="300" y="58" width="252" height="112" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <rect x="600" y="58" width="272" height="112" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+
+      <g font-family="var(--sans)" font-size="11.5" fill="var(--ink-2)">
+        <text x="42" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">scenario_engine</text>
+        <text x="42" y="100">23-scenario YAML catalogue</text>
+        <text x="42" y="116">process &#183; equipment &#183; sensor</text>
+        <text x="42" y="132">aging &#183; demand &#183; compound</text>
+        <text x="42" y="148" fill="var(--ink-3)">14 wired to the physics today</text>
+
+        <text x="314" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">plant_runner &#8212; daemon thread</text>
+        <text x="314" y="100">integrates the 2-tank CSTR ODE</text>
+        <text x="314" y="116">4 states, 4 control inputs</text>
+        <text x="314" y="132">36 s tick = 1&#215; real time</text>
+        <text x="314" y="148" fill="var(--ink-3)">surfaces noisy sensor readings</text>
+
+        <text x="614" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">controller_factory</text>
+        <text x="614" y="100">pid &#8212; 4 SISO loops</text>
+        <text x="614" y="116">nl_mpc_cbf &#8212; physics model</text>
+        <text x="614" y="132">rnn / pcrnn_mpc_cbf &#8212; surrogates</text>
+        <text x="614" y="148" fill="var(--ink-3)">CLBF constraint F(x) &#8805; &#949;_db</text>
+      </g>
+
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#ah)">
+        <path d="M252,124 L296,124"></path>
+        <path d="M552,110 L596,110"></path>
+        <path d="M596,140 L552,140"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="10" fill="var(--ink-3)" text-anchor="middle">
+        <text x="274" y="105">fault</text>
+        <text x="274" y="116">params</text>
+        <text x="574" y="100">state x</text>
+        <text x="574" y="132">u, cost</text>
+      </g>
+
+      <!-- runner writes to both historians -->
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#ah)">
+        <path d="M380,170 L380,186 L214,186 L214,214"></path>
+        <path d="M480,170 L480,186 L662,186 L662,214"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="10" fill="var(--ink-3)" text-anchor="middle">
+        <text x="300" y="204">sensors &#183; control &#183; cost</text>
+        <text x="600" y="204">+ ground truth &#183; scenario events</text>
+      </g>
+
+      <!-- tier 2: the split historian -->
+      <rect x="28"  y="214" width="402" height="76" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <rect x="470" y="214" width="402" height="76" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-2)">
+        <text x="42" y="236" font-size="12.5" font-weight="600" fill="var(--ink)">historian &#8212; agent tables</text>
+        <text x="42" y="257" font-family="var(--mono)">agent_samples &#183; agent_events</text>
+        <text x="42" y="275" fill="var(--ink-3)">no ground-truth columns; scenario_* dropped on write</text>
+
+        <text x="484" y="236" font-size="12.5" font-weight="600" fill="var(--ink)">historian &#8212; operator tables</text>
+        <text x="484" y="257" font-family="var(--mono)">operator_samples &#183; operator_events</text>
+        <text x="484" y="275" fill="var(--ink-3)">full state, active_scenarios, every event kind</text>
+      </g>
+
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#ah)">
+        <path d="M214,290 L214,318"></path>
+        <path d="M662,290 L662,318"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="10" fill="var(--ink-3)">
+        <text x="222" y="307">read</text>
+        <text x="670" y="307">read</text>
+      </g>
+
+      <!-- tier 3: the two API surfaces -->
+      <rect x="28"  y="318" width="402" height="118" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <rect x="470" y="318" width="402" height="118" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-2)">
+        <text x="42" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">agent API &#183; port 8000 &#183; public</text>
+        <text x="42" y="362" font-family="var(--mono)">GET /sensor /history /events /controller</text>
+        <text x="42" y="380">POST /controller/switch &#8212; recommendation only</text>
+        <text x="42" y="398">POST /controller/approve &#8212; token or operator password</text>
+        <text x="42" y="416" fill="var(--ink-3)">/scenarios/* is not registered on this app</text>
+
+        <text x="484" y="340" font-size="12.5" font-weight="600" fill="var(--ink)">operator API &#183; port 8001 &#183; admin token</text>
+        <text x="484" y="362" font-family="var(--mono)">POST /scenarios/trigger &#183; /stop</text>
+        <text x="484" y="380">GET /admin/history &#8212; truth against sensor</text>
+        <text x="484" y="398">GET /admin/events &#8212; every event kind</text>
+        <text x="484" y="416" fill="var(--ink-3)">the only surface that can inject a fault</text>
+      </g>
+
+      <!-- the asymmetry divider -->
+      <g stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 5" opacity=".55" fill="none">
+        <path d="M450,196 L450,316"></path>
+        <path d="M450,464 L450,704"></path>
+      </g>
+      <text x="450" y="390" transform="rotate(-90 450 390)" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">information asymmetry</text>
+
+      <!-- tier 4: agent service and human operator -->
+      <rect x="100" y="470" width="330" height="104" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <rect x="470" y="470" width="330" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-2)">
+        <text x="114" y="492" font-size="12.5" font-weight="600" fill="var(--ink)">agent_service &#8212; deep-agent graph</text>
+        <text x="114" y="513">subagents: monitoring, diagnosis,</text>
+        <text x="114" y="529">recommendation, simulation</text>
+        <text x="114" y="545">MCP tools: monitor, diagnose, whatif,</text>
+        <text x="114" y="561">recommend, request_switch (HITL gate)</text>
+
+        <text x="484" y="492" font-size="12.5" font-weight="600" fill="var(--ink)">operator &#8212; human</text>
+        <text x="484" y="513">holds the admin token</text>
+        <text x="484" y="529">injects faults, sees ground truth</text>
+        <text x="484" y="545">approves or rejects every switch</text>
+        <text x="484" y="561" fill="var(--ink-3)">the agent never sees this side</text>
+      </g>
+
+      <!-- tier 5: the console -->
+      <rect x="28"  y="612" width="402" height="88" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <rect x="470" y="612" width="402" height="88" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-2)">
+        <text x="42" y="634" font-size="12.5" font-weight="600" fill="var(--ink)">console_ui &#8212; Agent tab</text>
+        <text x="42" y="655">chat + slash commands</text>
+        <text x="42" y="671">sensor-only plots, CLBF phase plane</text>
+        <text x="42" y="687">one-click approval card</text>
+
+        <text x="484" y="634" font-size="12.5" font-weight="600" fill="var(--ink)">console_ui &#8212; Plant tab</text>
+        <text x="484" y="655">scenario picker and trigger</text>
+        <text x="484" y="671">truth against sensor, safety margin</text>
+        <text x="484" y="687">full event log, CLBF contour plots</text>
+      </g>
+
+      <!-- cross-tier links -->
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-start="url(#ah)" marker-end="url(#ah)">
+        <path d="M265,436 L265,470"></path>
+        <path d="M62,436 L62,612"></path>
+        <path d="M838,436 L838,612"></path>
+        <path d="M265,574 L265,612"></path>
+        <path d="M635,574 L635,612"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="10" fill="var(--ink-3)">
+        <text x="273" y="449">MCP tool calls over</text>
+        <text x="273" y="461">the agent surface</text>
+        <text x="70" y="449">polled sensor</text>
+        <text x="70" y="461">view + approvals</text>
+        <text x="830" y="449" text-anchor="end">ground truth,</text>
+        <text x="830" y="461" text-anchor="end">faults, approvals</text>
+        <text x="273" y="587">/chat SSE &#8212; tokens,</text>
+        <text x="273" y="599">tool spans, HITL pause</text>
+        <text x="643" y="587">clicks, admin token,</text>
+        <text x="643" y="599">approve / reject</text>
+      </g>
+    </svg>
+    <p>Green marks everything the agent is permitted to touch. The two API surfaces are separate applications on separate ports, which turns the trust boundary into a port boundary.</p>
+  </div>
+
+  <h3>Result</h3>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th scope="col">t (sim-min)</th>
+          <th scope="col">T1 &minus; T1s (K)</th>
+          <th scope="col">CA1 &minus; CA1s</th>
+          <th scope="col">margin F(x) &minus; &epsilon;_db</th>
+          <th scope="col">severity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>0.0</td><td>0.000</td><td>+4.314</td><td>very_safe</td></tr>
+        <tr><th scope="row">5</th><td>+11.7</td><td>&minus;0.017</td><td>+2.597</td><td>very_safe</td></tr>
+        <tr><th scope="row">8</th><td>+25.0</td><td>&minus;0.170</td><td>+1.082</td><td>very_safe</td></tr>
+        <tr><th scope="row">12</th><td>+38.2</td><td>&minus;0.359</td><td>+0.283</td><td>watch</td></tr>
+        <tr><th scope="row">16</th><td>+43.0</td><td>&minus;0.428</td><td>+0.184</td><td>watch</td></tr>
+        <tr><th scope="row">20</th><td>+44.3</td><td>&minus;0.446</td><td>+0.175</td><td>watch</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Under PID the cooling duty saturates and the trajectory orbits the watch boundary rather than returning; the agent's diagnosis has never been scored against the injected ground truth.</p>
+
+  <p class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">CasADi / IPOPT</span><span class="chip">TensorFlow</span><span class="chip">CLBF-MPC</span><span class="chip">LangGraph</span><span class="chip">deepagents</span><span class="chip">MCP / FastMCP</span><span class="chip">Neo4j</span><span class="chip">React / TypeScript</span></p>
+
+      <div class="links">
+        <a class="btn" href="https://github.com/saxenam06/cstr" rel="noopener">cstr repository</a>
+        <a class="btn-ghost" href="process_control/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a>
+      </div>
+    </section>
+
+    <section class="proj" id="gpu-thermal">
+  <div class="proj-head">
+    <h2>Benchmarking six thermal control strategies for AI racks</h2>
+    <span class="proj-tag">independent R&amp;D · benchmark</span>
+  </div>
+
+  <p class="proj-lede">Six control strategies for a liquid-cooled GPU rack &mdash; PID, a PPO agent, an MPC, an SNN-gated MPC, and two MPC-distilled policies refined with GRPO and DAPO &mdash; each run closed-loop against the same three-state thermal model and the same workload ramp. MPC lands 0.16&nbsp;W&middot;h against 2.45&ndash;6&nbsp;W&middot;h for everything else, while the distilled policies decide roughly 1,350&times; faster and track more tightly &mdash; with none of the MPC's constraints inside them.</p>
+
+  <h3>The problem</h3>
+  <p>Actuator power goes as the <em>cube</em> of commanded speed &mdash; <code>&Sigma; (fan&sup3;&middot;200&nbsp;W + pump&sup3;&middot;100&nbsp;W)&middot;dt</code> &mdash; so a controller that sees a load ramp coming and cools early gains far more than one reacting to the error it can already measure. The MPC buys that anticipation by solving a nonlinear program every second, per rack. The question is how much of its behaviour a single forward pass can recover, and what is lost.</p>
+
+  <h3>How it works</h3>
+  <ul>
+    <li><b>One closed loop per strategy</b> &mdash; each drives its own plant instance at a 1&nbsp;s control step; nothing is replayed, so every controller sees the trajectory its own actions produced, under 0.5&nbsp;&deg;C sensor noise.</li>
+    <li><b>The learned policies are distilled, not trained from scratch</b> &mdash; a 7&times;512 MLP clones the MPC's logged <code>(T_rack, T_out, T_in) &rarr; (fan, pump)</code> pairs, with actuator bounds squashed into the output layer as <code>0.2 + 0.8&middot;sigmoid(&middot;)</code>.</li>
+    <li><b>GRPO keeps a KL tether to the clone, DAPO does not</b> &mdash; GRPO clips the probability ratio at 0.2 with a KL penalty; DAPO clips asymmetrically 0.1/0.3 and discards groups where every episode returns the same reward.</li>
+    <li><b>SNN gating on the MPC</b> &mdash; a spiking network reads the last 50 rack temperatures and labels the thermal state steady, rising or oscillatory; on <em>rising</em>, the prediction horizon extends from 50 to 100 steps.</li>
+  </ul>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 820" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Architecture: a benchmark rig runs one closed loop per control strategy against a three-state rack thermal model; every step is logged to JSON Lines and InfluxDB and drawn in Grafana; the MPC log is distilled into an MLP policy which is refined by GRPO and DAPO and loaded back into the rig; the same JSON Lines files are loaded into an in-memory SQLite table for a single LangGraph orchestrator that reaches the plant through a nineteen-tool MCP server.">
+      <defs>
+        <marker id="gt-arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
+        </marker>
+      </defs>
+
+      <!-- ============ container: the benchmark rig ============ -->
+      <rect x="14" y="26" width="872" height="290" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"></rect>
+      <text x="30" y="45" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">BENCHMARK RIG &#183; ONE CLOSED LOOP PER STRATEGY &#183; 1 s CONTROL STEP &#183; SCENARIO 1 GRADUAL RAMP</text>
+
+      <rect x="30"  y="58"  width="290" height="126" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <rect x="460" y="58"  width="290" height="126" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <rect x="460" y="206" width="290" height="92"  rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+
+      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+        <text x="44" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">plant &#8212; thermal simulator</text>
+        <text x="44" y="100">3 states: rack, coolant in / out</text>
+        <text x="44" y="116">rack 200 kJ/K &#183; GPU up to 100 kW</text>
+        <text x="44" y="132">pump 100 W, fan 200 W at full speed</text>
+        <text x="44" y="148">sensor noise &#963; = 0.5 &#176;C</text>
+        <text x="44" y="164" fill="var(--ink-3)">scenario drives GPU utilisation</text>
+
+        <text x="474" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">six control strategies</text>
+        <text x="474" y="100">PID &#183; PPO (stable-baselines3)</text>
+        <text x="474" y="116">MPC &#8212; CasADi NLP, horizon 50</text>
+        <text x="474" y="132">SNN-MPC &#8212; horizon 50 &#8594; 100</text>
+        <text x="474" y="148">GRPO &#183; DAPO &#8212; MLP policies</text>
+        <text x="474" y="164" fill="var(--ink-3)">setpoint 70 &#176;C, limit 85 &#176;C</text>
+
+        <text x="474" y="228" font-size="12.5" font-weight="600" fill="var(--ink)">workload + trend detectors</text>
+        <text x="474" y="248">power / util / temp &#8594; intensity</text>
+        <text x="474" y="264">SNN over the last 50 rack temps</text>
+        <text x="474" y="280" fill="var(--ink-3)">steady / rising / oscillatory</text>
+      </g>
+
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
+        <path d="M320,96 L456,96"></path>
+        <path d="M456,150 L324,150"></path>
+        <path d="M180,184 L180,252 L456,252"></path>
+        <path d="M600,206 L600,190"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
+        <text x="388" y="76" text-anchor="middle">noisy sensor read</text>
+        <text x="388" y="88" text-anchor="middle">T_rack, T_out, T_in</text>
+        <text x="390" y="166" text-anchor="middle">fan, pump &#8712; [0.2, 1]</text>
+        <text x="390" y="178" text-anchor="middle">cubic actuator power law</text>
+        <text x="200" y="244">power, util, last 50 rack temps</text>
+        <text x="610" y="201">adapts target and horizon</text>
+      </g>
+
+      <!-- ============ tier: telemetry ============ -->
+      <text x="28" y="346" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">TELEMETRY</text>
+
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
+        <path d="M160,316 L160,354"></path>
+        <path d="M430,316 L430,354"></path>
+        <path d="M518,410 L554,410"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
+        <text x="168" y="328">one row per</text>
+        <text x="168" y="340">control step</text>
+        <text x="438" y="328">one point per</text>
+        <text x="438" y="340">logged row</text>
+        <text x="536" y="402" text-anchor="middle">query</text>
+      </g>
+
+      <rect x="28"  y="358" width="250" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <rect x="318" y="358" width="200" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <rect x="558" y="358" width="200" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+
+      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+        <text x="42" y="380" font-size="12.5" font-weight="600" fill="var(--ink)">telemetry &#8212; JSON Lines</text>
+        <text x="42" y="400">one file per strategy</text>
+        <text x="42" y="416">sensor, workload, control</text>
+        <text x="42" y="432">+ 10 derived metrics</text>
+        <text x="42" y="448" fill="var(--ink-3)">MPC run: 30,702 rows</text>
+
+        <text x="332" y="380" font-size="12.5" font-weight="600" fill="var(--ink)">InfluxDB</text>
+        <text x="332" y="400">one point per row</text>
+        <text x="332" y="416">plus the MPC</text>
+        <text x="332" y="432">predicted horizon,</text>
+        <text x="332" y="448" fill="var(--ink-3)">tagged run + step</text>
+
+        <text x="572" y="380" font-size="12.5" font-weight="600" fill="var(--ink)">Grafana</text>
+        <text x="572" y="400">dashboard JSON in</text>
+        <text x="572" y="416">the repository</text>
+        <text x="572" y="432">prediction drawn</text>
+        <text x="572" y="448" fill="var(--ink-3)">against measurement</text>
+      </g>
+
+      <!-- ============ tier: policy distillation ============ -->
+      <text x="110" y="492" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">POLICY DISTILLATION</text>
+
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
+        <path d="M60,462 L60,500"></path>
+        <path d="M264,552 L296,552"></path>
+        <path d="M536,552 L568,552"></path>
+        <path d="M808,552 L846,552 L846,120 L754,120"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
+        <text x="68" y="478">MPC rows only</text>
+        <text x="280" y="544" text-anchor="middle">clone</text>
+        <text x="552" y="544" text-anchor="middle">refine</text>
+        <text x="838" y="482" text-anchor="end">refined .pt policies to the rig</text>
+      </g>
+
+      <rect x="28"  y="504" width="236" height="94" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <rect x="300" y="504" width="236" height="94" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+      <rect x="572" y="504" width="236" height="94" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+
+      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+        <text x="42" y="526" font-size="12.5" font-weight="600" fill="var(--ink)">MPC state&#8211;action pairs</text>
+        <text x="42" y="546">(T_rack, T_out, T_in)</text>
+        <text x="42" y="562">&#8594; (fan, pump)</text>
+        <text x="42" y="578" fill="var(--ink-3)">taken from the MPC log</text>
+
+        <text x="314" y="526" font-size="12.5" font-weight="600" fill="var(--ink)">behaviour clone</text>
+        <text x="314" y="546">7 &#215; 512 MLP, Gaussian head</text>
+        <text x="314" y="562">mean = 0.2 + 0.8&#183;&#963;(&#183;)</text>
+        <text x="314" y="578" fill="var(--ink-3)">max log-likelihood</text>
+
+        <text x="586" y="526" font-size="12.5" font-weight="600" fill="var(--ink)">GRPO / DAPO refinement</text>
+        <text x="586" y="546">group-relative advantage</text>
+        <text x="586" y="562">GRPO: clip 0.2 + KL</text>
+        <text x="586" y="578" fill="var(--ink-3)">DAPO: clip 0.1/0.3, no KL</text>
+      </g>
+
+      <!-- ============ tier: superAgentic ============ -->
+      <text x="28" y="624" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">SUPERAGENTIC</text>
+
+      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
+        <path d="M240,462 L240,496 L826,496 L826,636"></path>
+        <path d="M308,700 L364,700"></path>
+        <path d="M364,742 L312,742"></path>
+        <path d="M618,700 L674,700"></path>
+        <path d="M674,742 L622,742"></path>
+      </g>
+      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
+        <text x="250" y="488">the same JSON Lines files feed the agent</text>
+        <text x="336" y="692" text-anchor="middle">tool call</text>
+        <text x="338" y="758" text-anchor="middle">result path</text>
+        <text x="646" y="692" text-anchor="middle">execute</text>
+        <text x="648" y="758" text-anchor="middle">rows, plots</text>
+      </g>
+
+      <rect x="28"  y="640" width="280" height="152" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <rect x="368" y="640" width="250" height="152" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <rect x="678" y="640" width="192" height="152" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+
+      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+        <text x="42" y="662" font-size="12.5" font-weight="600" fill="var(--ink)">agent server</text>
+        <text x="42" y="682">LangGraph, one node:</text>
+        <text x="42" y="698">USER &#8594; orchestrator &#8594; END</text>
+        <text x="42" y="714">ReAct, checkpointed per thread</text>
+        <text x="42" y="730">writes the SQL, Python</text>
+        <text x="42" y="746">and Cypher itself</text>
+        <text x="42" y="770" fill="var(--ink-3)">asks the user, then ends the turn</text>
+
+        <text x="382" y="662" font-size="12.5" font-weight="600" fill="var(--ink)">digital-twin MCP server</text>
+        <text x="382" y="682">stdio &#183; 19 tools</text>
+        <text x="382" y="698">discovery 5 &#183; data 5</text>
+        <text x="382" y="714">configuration 5</text>
+        <text x="382" y="730">simulation 2 &#183; core 2</text>
+        <text x="382" y="770" fill="var(--ink-3)">tools execute, no LLM inside</text>
+
+        <text x="692" y="662" font-size="12.5" font-weight="600" fill="var(--ink)">execution targets</text>
+        <text x="692" y="682">in-memory SQLite</text>
+        <text x="692" y="698">over the JSON Lines</text>
+        <text x="692" y="714">Python + matplotlib</text>
+        <text x="692" y="730">Neo4j insight graph</text>
+        <text x="692" y="746">the simulator itself</text>
+        <text x="692" y="770" fill="var(--ink-3)">session artifact folder</text>
+      </g>
+    </svg>
+    <p>Green marks the agent side. One log is read three ways: by Grafana, by the distillation chain that turns the MPC into an MLP the rig loads back as a controller, and by the MCP server. Tools hand back paths rather than rows, which keeps a 36,000-row query out of the model's context.</p>
+  </div>
+
+  <h3>Result</h3>
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th scope="col">Metric</th>
+          <th scope="col">PID</th>
+          <th scope="col">RL</th>
+          <th scope="col">MPC</th>
+          <th scope="col">GRPO</th>
+          <th scope="col">DAPO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Total actuator energy (W&middot;h)</th><td>6</td><td>4</td><td>0.16</td><td>2.8</td><td>2.45</td></tr>
+        <tr><th scope="row">Control (inference) latency (ms)</th><td>0.000078</td><td>0.009</td><td>1.35</td><td>0.001</td><td>0.001</td></tr>
+        <tr><th scope="row">Steady-state error (&deg;C)</th><td>11</td><td>28</td><td>6.74</td><td>2</td><td>5</td></tr>
+        <tr><th scope="row">Stability margin (1 = stable)</th><td>0.14</td><td>0.1</td><td>0.1</td><td>0.38</td><td>0.39</td></tr>
+        <tr><th scope="row">Settling time (s)</th><td>120</td><td>150</td><td>&mdash;</td><td>110</td><td>100</td></tr>
+        <tr><th scope="row">Rise/fall time (s)</th><td>93</td><td>120</td><td>240</td><td>97</td><td>97</td></tr>
+        <tr><th scope="row">Response time (s)</th><td>115</td><td>155</td><td>&mdash;</td><td>112</td><td>100</td></tr>
+        <tr><th scope="row">Overshoot (%)</th><td>18</td><td>41</td><td>&mdash;</td><td>3.93</td><td>8.38</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>MPC wins energy by more than an order of magnitude, the distilled policies win latency and tracking; SNN-MPC is absent because its run logged 50 rows of placeholders, and an em-dash means unmeasured.</p>
+
+  <p class="chips"><span class="chip">Python</span><span class="chip">CasADi / MPC</span><span class="chip">PyTorch</span><span class="chip">stable-baselines3 / PPO</span><span class="chip">snntorch</span><span class="chip">behaviour cloning</span><span class="chip">GRPO / DAPO</span><span class="chip">InfluxDB / Grafana</span><span class="chip">LangGraph / MCP</span><span class="chip">Neo4j / Cypher</span></p>
+
+      <div class="links">
+        <a class="btn" href="https://github.com/saxenam06/gpu-rack-thermal-agent" rel="noopener">gpu-rack-thermal-agent</a>
+      </div>
+    </section>
+
+    ﻿<section class="proj" id="agentic-energy">
+  <div class="proj-head">
+    <h2>Agentic energy intelligence for electric fleets</h2>
+    <span class="proj-tag">independent R&amp;D &middot; concept demo</span>
+  </div>
+
+  <p class="proj-lede">An operator asks an energy or thermal question about a vehicle on a route in plain language, and an agent turns it into a structured simulation request against a thermal and energy model. Nothing runs until a human signs the request off as an editable form of parameters and typed limits, and every answer carries the run reference it came from.</p>
+
+  <h3>The problem</h3>
+  <p>Energy and thermal decisions on an electric commercial vehicle do not decompose: state of charge, pack temperature, coolant-loop behaviour, route grade, payload mass and ambient move together, so the operator's question is joint &mdash; does this vehicle finish the route under its temperature ceiling and above its state-of-charge floor. An engineer hand-builds that run &mdash; route, payload, limits &mdash; and the initial state it assumed rarely stays attached to the number.</p>
+
+  <h3>How it works</h3>
+  <ul>
+    <li><b>Classification decides the plan's shape.</b> Questions resolve into one of five classes &mdash; thermal, energy, range, diagnosis, optimisation &mdash; before drafting: feasibility becomes one drive-cycle run against a ceiling, optimisation becomes a sweep and a diff.</li>
+    <li><b>The gate is a form, not a confirmation.</b> The draft renders as a plan card &mdash; vehicle, route, starting state of charge, payload, each limit as a named signal, comparator and value &mdash; every field editable before signing.</li>
+    <li><b>Two exits, and neither is a retry.</b> Sign off and run, or adjust in words, which returns the correction to the strategist for a redraft &mdash; language edits the plan without ever becoming the execution surface.</li>
+    <li><b>Every answer carries its run.</b> KPIs come back with units; the verifier checks each against the limit the operator signed and reports headroom, and the run reference embeds the request hash that produced it.</li>
+  </ul>
+
+  <div class="diagram">
+        <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Architecture: an operator question is classified into one of five query classes and resolved against session context; a strategist drafts a structured run request that stops at a human approval gate; once signed off, a solver calls tools over a vehicle thermal and energy model; a verifier checks the returned KPIs against the signed-off limits and a narrator writes the answer, which returns to the operator with KPI cards, signal plots and a run reference.">
+          <defs>
+            <marker id="aeh" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
+            </marker>
+            <marker id="aeh-a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+            </marker>
+          </defs>
+
+          <!-- ===== row 1: intake, classification, session context ===== -->
+          <rect x="24"  y="28" width="228" height="70" rx="6" fill="var(--bg)"   stroke="var(--accent-line)" stroke-width="1.4"></rect>
+          <rect x="318" y="28" width="228" height="70" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <rect x="612" y="28" width="228" height="70" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+
+          <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+            <text x="38"  y="50" font-size="13" font-weight="600" fill="var(--ink)">operator &#183; human</text>
+            <text x="38"  y="70">asks in plain language</text>
+            <text x="38"  y="88" fill="var(--ink-3)">holds the sign-off</text>
+
+            <text x="332" y="50" font-size="13" font-weight="600" fill="var(--ink)">query intake &#183; classifier</text>
+            <text x="332" y="70">thermal &#183; energy &#183; range</text>
+            <text x="332" y="88">diagnosis &#183; optimisation</text>
+
+            <text x="626" y="50" font-size="13" font-weight="600" fill="var(--ink)">session context</text>
+            <text x="626" y="70">vehicle &#183; route &#183; scenario</text>
+            <text x="626" y="88" fill="var(--ink-3)">session id &#183; turn index</text>
+          </g>
+
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M252,63 L314,63"></path>
+            <path d="M546,63 L608,63"></path>
+            <path d="M726,98 L726,126 L432,126 L432,146"></path>
+          </g>
+          <g font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
+            <text x="283" y="52">question</text>
+            <text x="579" y="45">class</text>
+            <text x="579" y="57">+ goal</text>
+            <text x="580" y="120">resolved context</text>
+          </g>
+
+          <!-- ===== row 2: strategist ===== -->
+          <rect x="172" y="150" width="520" height="104" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+            <text x="188" y="174" font-size="13" font-weight="600" fill="var(--ink)">strategist &#8212; drafts the run request</text>
+            <text x="188" y="200">goal &#183; scope &#183; number of steps</text>
+            <text x="188" y="220">vehicle, route, starting state of charge, payload mass</text>
+            <text x="188" y="240" fill="var(--ink-3)">limits as typed constraints: <tspan font-family="var(--mono)" font-size="11.5">battery_SoC</tspan>, <tspan font-family="var(--mono)" font-size="11.5">battery_Temp</tspan></text>
+          </g>
+
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M432,254 L432,288"></path>
+          </g>
+          <text x="444" y="276" font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">draft plan &#8212; structured request</text>
+
+          <!-- redraft loop, right side -->
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M692,340 L740,340 L740,202 L688,202"></path>
+          </g>
+          <text transform="rotate(-90 756 271)" x="756" y="271" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">edits in words</text>
+
+          <!-- operator to gate, left side -->
+          <g stroke="var(--accent)" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#aeh-a)">
+            <path d="M60,98 L60,320 L168,320"></path>
+          </g>
+          <text transform="rotate(-90 44 212)" x="44" y="212" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">signs off, edits or rejects</text>
+
+          <!-- ===== row 3: the approval gate ===== -->
+          <rect x="172" y="292" width="520" height="104" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"></rect>
+          <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+            <text x="188" y="318" font-size="13" font-weight="600" fill="var(--ink)">human approval gate &#8212; nothing runs unsigned</text>
+            <text x="188" y="344">the draft is rendered as an editable plan card</text>
+            <text x="188" y="364">any parameter or limit can be retyped before signing</text>
+            <text x="188" y="384" fill="var(--ink-3)">two exits: sign off &amp; run &#183; adjust in words</text>
+          </g>
+
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M432,396 L432,412 L138,412 L138,432"></path>
+          </g>
+          <text x="290" y="406" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">signed-off request</text>
+
+          <!-- ===== row 4: solver, tools, model ===== -->
+          <rect x="24"  y="436" width="228" height="110" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <rect x="318" y="436" width="228" height="110" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <rect x="612" y="436" width="228" height="110" rx="6" fill="var(--bg)"   stroke="var(--line)"></rect>
+
+          <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+            <text x="38"  y="460" font-size="13" font-weight="600" fill="var(--ink)">solver &#8212; tool-calling loop</text>
+            <text x="38"  y="486">runs only the signed plan</text>
+            <text x="38"  y="506">streams narration + tool spans</text>
+            <text x="38"  y="526" fill="var(--ink-3)">mints the run reference</text>
+
+            <text x="332" y="460" font-size="13" font-weight="600" fill="var(--ink)">tool layer</text>
+            <text x="332" y="486" font-family="var(--mono)" font-size="11.5">run_drive_cycle &#183; tune_ems</text>
+            <text x="332" y="506" font-family="var(--mono)" font-size="11.5">sweep_params &#183; diff_runs</text>
+            <text x="332" y="526" font-family="var(--mono)" font-size="11.5">route_library &#183; fetch_kpis</text>
+
+            <text x="626" y="460" font-size="13" font-weight="600" fill="var(--ink)">thermal + energy model</text>
+            <text x="626" y="486">drive cycle over route grade</text>
+            <text x="626" y="506">pack SoC, pack temp, coolant</text>
+            <text x="626" y="526" fill="var(--ink-3)">payload mass and ambient</text>
+          </g>
+
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M252,470 L314,470"></path>
+            <path d="M314,512 L256,512"></path>
+            <path d="M546,470 L608,470"></path>
+            <path d="M608,512 L550,512"></path>
+          </g>
+          <g font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
+            <text x="283" y="460">tool call</text>
+            <text x="283" y="524">tool</text>
+            <text x="283" y="538">result</text>
+            <text x="579" y="452">run</text>
+            <text x="579" y="464">request</text>
+            <text x="579" y="524">signals</text>
+            <text x="579" y="538">and KPIs</text>
+          </g>
+
+          <!-- ===== row 5: verify, narrate, surface ===== -->
+          <rect x="24"  y="580" width="228" height="104" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <rect x="318" y="580" width="228" height="104" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
+          <rect x="612" y="580" width="228" height="104" rx="6" fill="var(--bg)"   stroke="var(--line)"></rect>
+
+          <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
+            <text x="38"  y="604" font-size="13" font-weight="600" fill="var(--ink)">verifier</text>
+            <text x="38"  y="630">each KPI against the limit</text>
+            <text x="38"  y="650">the operator signed off</text>
+            <text x="38"  y="670" fill="var(--ink-3)">reports headroom, not pass/fail</text>
+
+            <text x="332" y="604" font-size="13" font-weight="600" fill="var(--ink)">narrator</text>
+            <text x="332" y="630">writes the answer in plain</text>
+            <text x="332" y="650">language and cites the run</text>
+            <text x="332" y="670" fill="var(--ink-3)">reference as its evidence</text>
+
+            <text x="626" y="604" font-size="13" font-weight="600" fill="var(--ink)">console surfaces</text>
+            <text x="626" y="630">KPI cards &#183; signal plots</text>
+            <text x="626" y="650">role trace feed</text>
+            <text x="626" y="670" fill="var(--ink-3)">run reference and status</text>
+          </g>
+
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M138,546 L138,576"></path>
+            <path d="M726,546 L726,576"></path>
+            <path d="M252,632 L314,632"></path>
+            <path d="M546,632 L608,632"></path>
+          </g>
+          <g font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">
+            <text x="148" y="566">run record + KPIs</text>
+            <text x="736" y="566">traces to plot</text>
+            <text x="283" y="614" text-anchor="middle">limit</text>
+            <text x="283" y="626" text-anchor="middle">check</text>
+            <text x="579" y="622" text-anchor="middle">answer</text>
+          </g>
+
+          <!-- ===== return to the operator ===== -->
+          <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#aeh)">
+            <path d="M840,632 L868,632 L868,14 L138,14 L138,24"></path>
+          </g>
+          <text transform="rotate(-90 856 330)" x="856" y="330" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)">answer, KPIs and plots back to the operator</text>
+        </svg>
+  </div>
+
+  <h3>Result</h3>
+  <p>Nothing here is measured: no model validation, no classification accuracy over the five classes, no latency or token accounting. The walkthrough is scripted and synthetic throughout, and only the feasibility path is exercised end to end. That an editable gate beats a confirmation prompt is a design argument here, not an evaluated one.</p>
+
+  <p class="chips"><span class="chip">LLM agent loop</span><span class="chip">Tool calling</span><span class="chip">Query classification</span><span class="chip">strategist / solver / verifier / narrator</span><span class="chip">Human-in-the-loop approval gate</span><span class="chip">Typed limit constraints</span><span class="chip">Unit-carrying KPIs</span><span class="chip">Request hashing / run provenance</span><span class="chip">Drive-cycle simulation</span><span class="chip">HTML / CSS / vanilla JS</span></p>
+
+      <div class="links">
+        <a class="btn" href="energy_management/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a>
       </div>
     </section>
 
     <section class="section">
       <h2>Also built</h2>
       <div class="card-grid">
-
         <div class="card">
-          <h3>EEOTC &mdash; train trajectory optimisation</h3>
-          <p>Energy-efficient train driving strategies: speed trajectories optimised against gradient, speed limits and timetable constraints.</p>
+          <h3>Energy-efficient train trajectory optimisation</h3>
+          <p>Direct multiple shooting for train trajectory optimisation: reproduced the published simulations, then ran journey-time against traction-energy trade-off studies under gradient, speed restrictions and traction limits.</p>
+          <p class="card-meta">CasADi &middot; YOP &middot; optimal control</p>
         </div>
-
-        <a class="card" href="https://github.com/saxenam06/Traffic_Predictive_Model_Pipeline" rel="noopener">
-          <h3>Traffic volume forecasting pipeline</h3>
-          <p>A repeatable pipeline from raw traffic counts through feature engineering and model training to a forecast that can be re-run on new data.</p>
-          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>Traffic_<wbr>Predictive_<wbr>Model_<wbr>Pipeline</div>
-        </a>
-
-        <a class="card" href="https://github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI" rel="noopener">
-          <h3>Integrated planning and control, NMPC with CasADi</h3>
-          <p>Path planning and tracking posed as one nonlinear MPC problem and solved with CasADi, instead of a planner and a tracker tuned separately.</p>
-          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>Integrated_<wbr>Planning_<wbr>Control_<wbr>NMPC_CASADI</div>
-        </a>
-
-        <a class="card" href="https://github.com/saxenam06/Multi-Agent-Intelligent-Warehouse" rel="noopener">
-          <h3>Multi-agent intelligent warehouse</h3>
-          <p>Several agents sharing one warehouse floor, coordinating task assignment and routing without colliding over the same aisles.</p>
-          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>Multi-<wbr>Agent-<wbr>Intelligent-<wbr>Warehouse</div>
-        </a>
-
-        <a class="card" href="https://github.com/saxenam06/asammdf_agent" rel="noopener">
-          <h3>asammdf agent <span class="muted">&mdash; hobby project</span></h3>
-          <p>A small agent that answers questions about MDF measurement files by driving asammdf directly, so the channel lookup and extraction happen in code rather than by hand.</p>
-          <div class="card-meta">github.com/<wbr>saxenam06/<wbr>asammdf_agent</div>
-        </a>
-
+        <div class="card">
+          <h3>Microscopic traffic scenario pipeline</h3>
+          <p>Closed-loop traffic simulation in MATLAB &mdash; car-following driver models and junction controllers over a road-network graph &mdash; generating surrounding-traffic scenarios for speed-planning experiments.</p>
+          <p class="card-meta"><a href="https://github.com/saxenam06/Traffic_Predictive_Model_Pipeline" rel="noopener">github.com/saxenam06/Traffic_Predictive_Model_Pipeline</a></p>
+        </div>
+        <div class="card">
+          <h3>Integrated planning and control, NMPC</h3>
+          <p>Lane tracking with moving-obstacle avoidance, planner and controller solved together as one nonlinear program rather than stacked as separate layers.</p>
+          <p class="card-meta"><a href="https://github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI" rel="noopener">github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI</a></p>
+        </div>
+        <div class="card">
+          <h3>Agentic GUI &mdash; engineering tool automation <span class="muted">&mdash; hobby project</span></h3>
+          <p>A LangGraph agent that drives the asammdf desktop tool from natural language, learning from its own failures into a verified-skill library.</p>
+          <p class="card-meta"><a href="asammdf_agent/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a> &middot; <a href="https://github.com/saxenam06/asammdf_agent" rel="noopener">github.com/saxenam06/asammdf_agent</a></p>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <h2>Background</h2>
-      <div class="bio">
-        <div class="bio-text">
-          <p>Fifteen years of engineering simulation and control &mdash; currently at ZF, previously at Mercedes-Benz R&amp;D. Vehicle dynamics and NVH, multibody simulation and model order reduction, then predictive control for energy and thermal systems. Three published patents cover energy-optimal trajectory planning and model-predictive thermal management of refrigerated trailers; the r&eacute;sum&eacute; lists them in full.</p>
-          <p>I studied machine design at IIT Bombay and did a DAAD-funded master&rsquo;s at TU Berlin on model order reduction for car-axle dynamics. That grounding in how physical models are built &mdash; and where they stop being trustworthy &mdash; is what the agent work rests on.</p>
-          <div class="links">
-            <a class="btn" href="resume/Manasvi_Saxena_Resume_2026.pdf">Full r&eacute;sum&eacute; (PDF)</a>
-            <a class="btn-ghost" href="mailto:manasvisaxena.ai@gmail.com">Get in touch</a>
-          </div>
-        </div>
-        <figure class="bio-photo">
-          <img src="photos/portrait.jpg" width="660" height="1220" loading="lazy"
-               alt="Manasvi Saxena standing in front of framed photographs of Hoysala temple architecture">
-        </figure>
+      <p>Fifteen years of engineering simulation and control &mdash; currently at ZF, previously at Mercedes-Benz R&amp;D. Vehicle dynamics and NVH, multibody simulation and model order reduction, then predictive control for energy and thermal systems. Three published patents cover energy-optimal trajectory planning and model-predictive thermal management of refrigerated trailers.</p>
+      <p>I studied machine design at IIT Bombay and did a DAAD-funded master&rsquo;s at TU Berlin on model order reduction for car-axle dynamics. That grounding in how physical models are built &mdash; and where they stop being trustworthy &mdash; is what the agent work rests on.</p>
+      <div class="links">
+        <a class="btn" href="resume/Manasvi_Saxena_Resume_2026.pdf">Full r&eacute;sum&eacute; (PDF)</a>
+        <a class="btn-ghost" href="mailto:manasvisaxena.ai@gmail.com">Get in touch</a>
       </div>
     </section>
 
@@ -161,6 +1035,96 @@
     <div>&copy; 2026 Manasvi Saxena &middot; hand-written HTML and CSS</div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var NATIVE_W = 1280, NATIVE_H = 800;
+  var FALLBACK = 46000;   // must exceed the longest demo, or it truncates it
+
+  var stage    = document.getElementById('reel');
+  var viewport = document.getElementById('reelViewport');
+  if (!stage || !viewport) return;
+
+  var slides = [].slice.call(viewport.querySelectorAll('.reel-slide'));
+  var label  = document.getElementById('reelLabel');
+  var dotsEl = document.getElementById('reelDots');
+  var openEl = document.getElementById('reelOpen');
+  var idx = 0, guard = null, playing = true, token = 0, cycle = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fit() {
+    var w = viewport.clientWidth || stage.clientWidth;
+    var scale = w / NATIVE_W;
+    viewport.style.height = Math.round(NATIVE_H * scale) + 'px';
+    slides.forEach(function (s) {
+      var f = s.querySelector('iframe');
+      if (f) f.style.transform = 'scale(' + scale + ')';
+    });
+  }
+
+  function show(i) {
+    token++;                       // everything from the previous demo is now stale
+    var prev = idx;
+    idx = (i + slides.length) % slides.length;
+
+    // stop the outgoing demo dead - a half-finished one would otherwise keep
+    // running invisibly and report "done" while the NEXT demo is playing
+    if (prev !== idx) {
+      var pf = slides[prev].querySelector('iframe');
+      if (pf) pf.setAttribute('src', 'about:blank');
+    }
+
+    slides.forEach(function (s, n) { s.classList.toggle('is-active', n === idx); });
+    [].forEach.call(dotsEl.children, function (d, n) {
+      d.setAttribute('aria-selected', n === idx ? 'true' : 'false');
+    });
+
+    var s = slides[idx];
+    label.innerHTML = s.dataset.label + '<small>' + s.dataset.sub + '</small>';
+    openEl.setAttribute('href', s.dataset.src);
+    fit();
+
+    // a fresh query string forces a real reload; an identical src is a no-op
+    var f = s.querySelector('iframe');
+    if (f) f.setAttribute('src', s.dataset.src + '?reel=1&n=' + (++cycle));
+
+    arm();
+  }
+
+  function arm() {
+    clearTimeout(guard);
+    if (playing && !reduce) {
+      var mine = token;
+      guard = setTimeout(function () { if (mine === token) next(); }, FALLBACK);
+    }
+  }
+  function next() { if (playing) show(idx + 1); }
+
+  // only the demo currently on screen may advance the reel
+  window.addEventListener('message', function (e) {
+    if (!e || !e.data || e.data.asDemo !== 'done') return;
+    var active = slides[idx].querySelector('iframe');
+    if (!active || e.source !== active.contentWindow) return;   // stale, ignore
+    next();
+  });
+
+  slides.forEach(function (s, n) {
+    var d = document.createElement('button');
+    d.className = 'reel-dot';
+    d.type = 'button';
+    d.setAttribute('role', 'tab');
+    d.setAttribute('aria-label', s.dataset.label);
+    d.addEventListener('click', function () { show(n); });
+    dotsEl.appendChild(d);
+  });
+
+  stage.addEventListener('mouseenter', function () { playing = false; clearTimeout(guard); });
+  stage.addEventListener('mouseleave', function () { playing = true; arm(); });
+  window.addEventListener('resize', fit);
+
+  show(0);
+})();
+</script>
 
 </body>
 </html>

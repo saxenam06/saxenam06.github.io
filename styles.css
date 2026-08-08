@@ -590,3 +590,90 @@ p.muted{font-size:14px}
   *{transition-duration:.01ms !important;animation-duration:.01ms !important}
   a.card:hover{transform:none}
 }
+
+/* ================= rolling demo reel ================= */
+.reel-wrap{margin:6px 0 4px}
+.reel-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:12px;
+}
+.reel-title{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-family:var(--mono)}
+.reel-openlink{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.reel-openlink:hover{text-decoration:underline}
+
+.reel-stage{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  background:var(--canvas);
+  overflow:hidden;
+}
+.reel-viewport{position:relative;width:100%;overflow:hidden}
+.reel-slide{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;
+  transition:opacity .5s ease;
+}
+.reel-slide.is-active{opacity:1;visibility:visible}
+.reel-slide iframe{
+  border:0;display:block;
+  width:1280px;height:800px;
+  transform-origin:0 0;
+  background:#fff;
+  pointer-events:none;      /* the reel is a preview; the link opens the real thing */
+}
+.reel-cover{position:absolute;inset:0;cursor:pointer}
+
+.reel-bar{
+  display:flex;align-items:center;gap:14px;
+  padding:10px 14px;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+  flex-wrap:wrap;
+}
+.reel-label{font-size:14px;font-weight:600;color:var(--ink);flex:1 1 auto;min-width:0}
+.reel-label small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.reel-dots{display:flex;gap:7px;flex:0 0 auto}
+.reel-dot{
+  width:7px;height:7px;border-radius:50%;
+  border:0;padding:0;cursor:pointer;
+  background:var(--line);transition:background .2s,transform .2s;
+}
+.reel-dot:hover{background:var(--ink-4)}
+.reel-dot[aria-selected="true"]{background:var(--accent);transform:scale(1.25)}
+.reel-open{
+  flex:0 0 auto;font-family:var(--mono);font-size:12px;
+  color:var(--ink-2);border:1px solid var(--line);
+  border-radius:4px;padding:5px 9px;background:var(--bg);
+}
+.reel-open:hover{border-color:var(--accent-line);color:var(--accent)}
+
+@media (max-width:720px){
+  .reel-bar{padding:9px 11px;gap:10px}
+  .reel-label{font-size:13px;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel-slide{transition:none}
+}
+
+/* ================= single-page project sections ================= */
+.proj{padding:38px 0;border-top:1px solid var(--line)}
+.proj-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.proj-head h2{margin:0;font-size:23px;letter-spacing:-.02em;line-height:1.2;text-transform:none}
+.proj-tag{
+  flex:0 0 auto;font-family:var(--mono);font-size:11.5px;
+  color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;
+}
+.proj-lede{
+  margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--ink-2);
+  border-left:2px solid var(--accent-line);padding-left:14px;
+}
+.proj h3{
+  margin:24px 0 7px;font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-family:var(--mono);font-weight:500;
+}
+.proj p{margin:0 0 8px;line-height:1.58}
+.proj ul{margin:0;padding:0;list-style:none}
+.proj ul li{position:relative;padding-left:15px;margin-bottom:7px;line-height:1.55;color:var(--ink-2)}
+.proj ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:1px;background:var(--accent-line)}
+.proj ul li b{color:var(--ink)}
