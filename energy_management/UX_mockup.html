@@ -524,11 +524,11 @@ body{
       <div>
         <div class="rail-label">Try an example</div>
         <div class="examples">
-          <div class="ex">Does the pack hold under 39 °C on MesaClimb with HaulKite? <span class="tag">— thermal</span></div>
-          <div class="ex">Find an EMS setting that takes 12% off energy on MesaClimb <span class="tag">— energy</span></div>
-          <div class="ex">Is there SoC left to reach the depot on NightHaul with regen on? <span class="tag">— range</span></div>
-          <div class="ex">What drives the coolant rise near km 27 of MesaClimb? <span class="tag">— diagnosis</span></div>
-          <div class="ex">Rule-based against MPC cooling on MesaClimb, same payload <span class="tag">— optimisation</span></div>
+          <div class="ex">Will FreightAlpha stay below 45 °C on AlpineThermal? <span class="tag">— thermal</span></div>
+          <div class="ex">Optimise EMS for 15% lower energy on AlpineThermal with FreightAlpha <span class="tag">— energy</span></div>
+          <div class="ex">Check SoC budget for EnduranceRun with regen braking <span class="tag">— range</span></div>
+          <div class="ex">Why does cell temperature spike at km 42 on AlpineThermal? <span class="tag">— diagnosis</span></div>
+          <div class="ex">Compare heuristic vs MPC on AlpineThermal with FreightAlpha <span class="tag">— optimisation</span></div>
         </div>
       </div>
     </aside>
@@ -544,7 +544,7 @@ body{
         </div>
         <div class="hint">
           <span>↵ send · Shift+↵ newline</span>
-          <span>model: <b>HaulKite</b> · route: <b>MesaClimb</b></span>
+          <span>model: <b>FreightAlpha</b> · route: <b>AlpineThermal</b></span>
         </div>
       </div>
     </main>
@@ -570,8 +570,8 @@ body{
 
 <script>
 /* ============ scripted demo content — synthetic throughout ============ */
-const QUESTION = "Does HaulKite finish MesaClimb at full payload in 38 degC ambient if it leaves the yard at 86% SoC, ends no lower than 20% SoC, and never pushes the pack past its temperature ceiling?";
-const ANSWER_HTML = 'Yes. HaulKite clears MesaClimb under those conditions: the pack stays under its ceiling, Battery Temp ≤ 39.0 °C held with 7.4 °C to spare, and the run ends above the floor, Battery SOC ≥ 20% held with 46.4 points to spare. Evidence: <code>HaulKite-3ac97e5b12d4</code>.';
+const QUESTION = "Does FreightAlpha finish AlpineThermal at full payload in 38 degC ambient if it leaves the yard at 86% SoC, ends no lower than 20% SoC, and never pushes the pack past its temperature ceiling?";
+const ANSWER_HTML = 'Yes. FreightAlpha clears AlpineThermal under those conditions: the pack stays under its ceiling, Battery Temp ≤ 39.0 °C held with 7.4 °C to spare, and the run ends above the floor, Battery SOC ≥ 20% held with 46.4 points to spare. Evidence: <code>FreightAlpha-3ac97e5b12d4</code>.';
 
 const LOGS = {
   2:[["🔭","Reading the question and pulling session context…","live"]],
@@ -584,7 +584,7 @@ const LOGS = {
      ["🔭","PARSE: intent=new, goal=feasibility, turn=1","live"]],
   4:[["⚡","EXECUTE: agent loop up, tools=['run_drive_cycle', 'tune_ems'…"],
      ["⚡","Calling run_drive_cycle…"],
-     ["⚡","Simulating MesaClimb…"],
+     ["⚡","Simulating AlpineThermal…"],
      ["⚡","Run finished."],
      ["📋","Checking the result against the limits you signed off…"],
      ["📋","Limits cleared."],
@@ -624,13 +624,13 @@ const FEED = [
   ["strategist","think","PARSE: intent=new, goal=feasibility, turn=1"],
   ["strategist","narration","Drafting the run request (route, initial state, limits)…"],
   ["strategist","plan","DRAFT: goal=feasibility, runs=1, assumptions=[none] | Goal: feasibility | Scope: single run | Steps: 1"],
-  ["strategist","gate","Plan — Route feasibility Goal: feasibility | Scope: single run | Steps: 1 Step 1: Drive-cycle run — vehicle: HaulKite, route: MesaClimb Initial state: battery_SoC=0.86 Load: {'payload_t': 11.4} Limits: battery_SoC >= 0.20; battery_Temp <= 312.15 Sign off to run, or tell me what to change."],
+  ["strategist","gate","Plan — Route feasibility Goal: feasibility | Scope: single run | Steps: 1 Step 1: Drive-cycle run — vehicle: FreightAlpha, route: AlpineThermal Initial state: battery_SoC=0.86 Load: {'payload_t': 11.4} Limits: battery_SoC >= 0.20; battery_Temp <= 312.15 Sign off to run, or tell me what to change."],
   ["strategist","gate_resolved","{\"goal\":\"feasibility\",\"reading\":\"Goal: feasibility | Scope: single run | Steps: 1\",\"assumpt…"],
   ["solver","narration","Executing the signed-off plan…"],
   ["solver","think","EXECUTE: agent loop up, tools=['run_drive_cycle', 'tune_ems', 'fetch_kpis', 'diff_runs', 'route_library', 'sweep_params']"],
   ["solver","tool","Tool call: run_drive_cycle"],
-  ["solver","run_started","Simulating MesaClimb…"],
-  ["solver","run_done","{\"run_ref\": \"HaulKite-3ac97e5b12d4\", \"request_hash\": \"3ac97e5b12d4a6018f4c73be9d20517caa6e8f31\", \"status\": \"completed\", \"kpis\": {\"arrival_soc\": {\"name\": \"arrival_soc\", \"value\": 0.6641827309554218, \"unit\": \"1\"}, \"peak_battery_T\": {\"name\": \"peak_battery_T\", \"value\": 304.7481662033194, \"unit\": \"K\"}, \"energy_kwh\": {\"name\": \"energy_kwh\", \"value\": 90.21663048117295, \"unit\": \"kWh\"}, \"peak_coolant_T\": {\"name\": \"peak_coolant_T\", \"value\":…"]
+  ["solver","run_started","Simulating AlpineThermal…"],
+  ["solver","run_done","{\"run_ref\": \"FreightAlpha-3ac97e5b12d4\", \"request_hash\": \"3ac97e5b12d4a6018f4c73be9d20517caa6e8f31\", \"status\": \"completed\", \"kpis\": {\"arrival_soc\": {\"name\": \"arrival_soc\", \"value\": 0.6641827309554218, \"unit\": \"1\"}, \"peak_battery_T\": {\"name\": \"peak_battery_T\", \"value\": 304.7481662033194, \"unit\": \"K\"}, \"energy_kwh\": {\"name\": \"energy_kwh\", \"value\": 90.21663048117295, \"unit\": \"kWh\"}, \"peak_coolant_T\": {\"name\": \"peak_coolant_T\", \"value\":…"]
 ];
 const FEED_UPTO = {1:0, 2:1, 3:6, 4:11};
 const PERSONAS = {2:["strategist"],3:["strategist"],4:["verifier","strategist","solver","narrator"]};
@@ -652,7 +652,7 @@ function heroHTML(){return `
 <div class="hero">
   <div class="hero-bolt">⚡</div>
   <h1>Ask about a route. Get a checked answer.</h1>
-  <p>Write the question in plain language. The agent reads it, drafts a run plan, waits for your sign-off, simulates the route on the electric tractor unit HaulKite, checks the result against the limits you set, and reports with the run reference attached.</p>
+  <p>Write the question in plain language. The agent reads it, drafts a run plan, waits for your sign-off, simulates the route on the electric tractor unit FreightAlpha, checks the result against the limits you set, and reports with the run reference attached.</p>
   <div class="hero-chips">
     <span class="h-chip">🔋 Pack temperature &amp; state of charge</span>
     <span class="h-chip">❄ Coolant loop strategy</span>
@@ -679,7 +679,7 @@ function botAnswer(){return `
   <div class="bubble">
     <div class="who">energy-copilot</div>
     <p>${ANSWER_HTML}</p>
-    <span class="evidence">📄 HaulKite-3ac97e…</span>
+    <span class="evidence">📄 FreightAlpha-3ac97e…</span>
   </div>
 </div>`;}
 
@@ -692,8 +692,8 @@ function planCard(){return `
   </div>
   <div class="step">Step 1 &nbsp;<b>Drive-cycle run</b></div>
   <div class="ptable">
-    <div class="prow"><span class="k">Vehicle</span><span class="v">HaulKite</span></div>
-    <div class="prow"><span class="k">Route</span><span class="v">MesaClimb</span></div>
+    <div class="prow"><span class="k">Vehicle</span><span class="v">FreightAlpha</span></div>
+    <div class="prow"><span class="k">Route</span><span class="v">AlpineThermal</span></div>
     <div class="prow"><span class="k">Start Battery SoC</span><span class="v">0.86</span></div>
     <div class="prow"><span class="k">Payload Mass (tonnes)</span><span class="v">11.4</span></div>
   </div>
@@ -735,7 +735,7 @@ function kpiPanel(){
   const rows = RANGES.map(([k,v])=>`<div class="rrow"><span>${k}</span><span class="rv">${v}</span></div>`).join("");
   return `
   <div class="run-head">
-    <div class="run-id">HaulKite-3ac97e5</div>
+    <div class="run-id">FreightAlpha-3ac97e5</div>
     <div class="run-tags"><span class="tag-ok">✓ completed</span><span class="tag-live">live</span></div>
   </div>
   ${cards}
@@ -812,7 +812,7 @@ function signalCard(S){
 function plotsPanel(){
   return `
   <div class="run-head">
-    <div class="run-id">HaulKite-3ac97e5</div>
+    <div class="run-id">FreightAlpha-3ac97e5</div>
     <div class="run-tags"><span class="tag-ok">✓ completed</span><span class="tag-live">live</span></div>
   </div>
   ${SIGNALS.map(signalCard).join("")}`;
@@ -873,13 +873,13 @@ function render(){
   $("#simCount").style.display = S.sims?"block":"none";
   $("#simCount").textContent = S.sims===1?"1 sim":"2 sims";
   setHTML("#tbStream", S.topStream
-    ? " — Yes. HaulKite clears MesaClimb under those conditions: the pack stays under it…" : "");
+    ? " — Yes. FreightAlpha clears AlpineThermal under those conditions: the pack stays under it…" : "");
 
   /* domain rail */
   const filled = S.user || S.gate;
   setDom("#dClass",    filled?"Energy & Thermal":"—", filled);
-  setDom("#dVehicle",  filled?"HaulKite":"—",          filled);
-  setDom("#dScenario", filled?"MesaClimb":"—",         filled);
+  setDom("#dVehicle",  filled?"FreightAlpha":"—",          filled);
+  setDom("#dScenario", filled?"AlpineThermal":"—",         filled);
 
   /* personas rail */
   const pg=$("#personaGroup");
@@ -931,7 +931,7 @@ let cx=window.innerWidth*0.5, cy=window.innerHeight*0.72;
 function placeCursor(){ cur.style.transform=`translate(${cx}px,${cy}px)`; }
 placeCursor();
 
-function moveTo(sel,ms){
+function moveTo(sel,ms){ms=Math.round((ms||0)*RSPD);
   const el=document.querySelector(sel); if(!el) return;
   const r=el.getBoundingClientRect();
   cx=r.left+r.width/2; cy=r.top+r.height/2;
@@ -951,7 +951,7 @@ function clickFx(){
 let timers=[], typer=null, looping=true;
 function clearAll(){timers.forEach(clearTimeout);timers=[];clearInterval(typer);typer=null;}
 function stopPlay(){clearAll();looping=false;$("#playBtn").textContent="▶ play";}
-function at(ms,fn){timers.push(setTimeout(fn,ms));}
+var REEL=/[?&]reel=1/.test(location.search),RSPD=REEL?0.32:1;function reelDone(){if(REEL&&window.parent!==window){try{parent.postMessage({asDemo:'done'},'*');}catch(e){}}}function at(ms,fn){timers.push(setTimeout(fn,Math.round(ms*RSPD)));}function RT(ms){return Math.round(ms/RSPD);}
 
 function autosize(el){
   if(!el) return;
@@ -959,7 +959,7 @@ function autosize(el){
   if(el.value) el.style.height=Math.min(el.scrollHeight,76)+"px";
 }
 
-function typeInto(text,ms,done){
+function typeInto(text,ms,done){ms=Math.round((ms||0)*RSPD);
   S.typed=""; let i=0, step=Math.max(10,ms/text.length);
   clearInterval(typer);
   typer=setInterval(()=>{
@@ -1014,15 +1014,16 @@ function play(){
     S.log=LOG_PLAN; S.nowText="Waiting on your sign-off…"; S.steps="8 steps"; render(); });
 
   /* 5. user approves */
-  at(15800, ()=>moveTo(".btn.primary",900));
-  at(17200, ()=>{ clickFx();
+  at(15000+RT(600),  ()=>moveTo(".btn.primary", RT(550)));   /* arrives ~1.15s after the gate */
+  at(15000+RT(1400), ()=>{ clickFx();
     document.querySelector(".btn.primary")?.classList.add("pressed"); });
-  at(17600, ()=>{ S.approved=true; S.bubble="thinking"; S.sims=1;
+  /* the button stays visibly pressed for 800ms before the card is replaced */
+  at(15000+RT(2200), ()=>{ S.approved=true; S.bubble="thinking"; S.sims=1;
     S.personas=["strategist","solver"];
     S.log=LOG_SIM.slice(0,1); S.nowText=LOG_SIM[0][1]; S.steps="11 steps"; render(); });
 
   /* 6. simulation persona takes over the feed */
-  const simBeats=[[18600,7,21],[19600,8,24],[20600,9,27],[21600,10,30],[22600,11,35]];
+  const simBeats=[[22875,7,21],[23875,8,24],[24875,9,27],[25875,10,30],[26875,11,35]];
   simBeats.forEach(([ms,n,badge],i)=>at(ms,()=>{
     S.feedN=n; S.badges.pers=badge;
     S.log=LOG_SIM.slice(0,Math.min(LOG_SIM.length,i+2));
@@ -1030,26 +1031,26 @@ function play(){
     S.steps=[13,16,18,24,31][i]+" steps"; render(); }));
 
   /* 7. run complete */
-  at(23600, ()=>{ S.sims=2; S.spin=false;
+  at(27875, ()=>{ S.sims=2; S.spin=false;
     S.personas=["verifier","strategist","solver","narrator"];
     S.badges.kpi=1; S.badges.plot=1; S.badges.pers=35;
     S.nowText="Writing the answer…"; S.steps="31 steps"; render(); });
 
   /* 8. plots */
-  at(24600, ()=>moveTo('.tab[data-tab="plots"]',700));
-  at(25500, ()=>{ clickFx(); S.tab="plots"; render(); });
-  at(26600, ()=>panelScroll("bottom"));
-  at(29100, ()=>panelScroll("top"));
+  at(28875, ()=>moveTo('.tab[data-tab="plots"]',700));
+  at(29775, ()=>{ clickFx(); S.tab="plots"; render(); });
+  at(30875, ()=>panelScroll("bottom"));
+  at(33375, ()=>panelScroll("top"));
 
   /* 9. KPIs */
-  at(30000, ()=>moveTo('.tab[data-tab="kpis"]',700));
-  at(30900, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
+  at(34275, ()=>moveTo('.tab[data-tab="kpis"]',700));
+  at(35175, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
 
   /* 10. final answer */
-  at(34700, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
+  at(38975, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
 
   /* 11. loop */
-  at(48700, ()=>{ if(looping) play(); });
+  at(48700, ()=>{ if(REEL){reelDone();return;} if(looping) play(); });
 }
 
 document.querySelectorAll(".tab").forEach(b=>{

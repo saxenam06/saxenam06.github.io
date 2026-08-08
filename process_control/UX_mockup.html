@@ -178,7 +178,7 @@ body{
 
 /* ---------- center ---------- */
 .center{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--canvas)}
-.thread{flex:1 1 0;min-height:0;overflow-y:auto;padding:26px 30px 8px;display:flex;flex-direction:column;gap:16px}
+.thread{flex:1 1 0;min-height:0;overflow-y:auto;overflow-anchor:none;padding:26px 30px 8px;display:flex;flex-direction:column;gap:16px}
 .thread > *{flex:0 0 auto}
 #workingSlot{flex:0 0 auto}
 .composer{flex:0 0 auto}
@@ -1273,6 +1273,7 @@ const S = {
 };
 
 function reset(){
+  threadHold = false; threadSeq++; clearTimeout(threadLand);
   Object.assign(S,{typed:"",user:false,bubble:null,gate:false,approved:false,
     feedN:0,log:[],nowText:"",steps:"",spin:true,personas:[],tab:"plots",
     engine:"connecting",badges:{kpi:null,plot:null,pers:null},
@@ -1335,7 +1336,7 @@ function render(){
   toggleCount("#nKpi",S.badges.kpi); toggleCount("#nPlot",S.badges.plot); toggleCount("#nPers",S.badges.pers);
   paintTabs();
 
-  const th=$("#thread"); if(th) th.scrollTop=th.scrollHeight;
+  const th=$("#thread"); if(th && !threadHold) th.scrollTop=th.scrollHeight;
   const lb=$("#logBox"); if(lb) lb.scrollTop=lb.scrollHeight;
 }
 
@@ -1356,7 +1357,42 @@ function toggleCount(sel,v){
    a jump followed by a stare. This glides over the full duration instead —
    slow, but never idle. */
 let scrollAnim = null;
-function panelScroll(where, dur){
+/* at() scales by RSPD - RT() converts a real duration into a schedule offset */
+  const RT = ms => Math.round(ms / RSPD);
+  let threadAnim = null, threadHold = false, threadLand = null, threadSeq = 0;
+  /* the conversation itself never scrolled - the answer just appeared below the fold */
+  function threadScroll(where, dur){
+    const tb = $("#thread"); if(!tb) return;
+    threadHold = true;          /* we drive the scroll now, not render() */
+    const max = Math.max(0, (tb.scrollHeight||0) - (tb.clientHeight||0));
+    const from = tb.scrollTop || 0;
+    let to;
+    if(where === "top") to = 0;
+    else if(where === "answer"){
+      /* put the first line of the reply just under the top edge */
+      const msgs = tb.querySelectorAll(".msg.bot");
+      const el = msgs[msgs.length-1];
+      to = el ? Math.min(max, Math.max(0, el.offsetTop - tb.offsetTop - 12)) : max;
+    }
+    else to = max;
+    if(threadAnim) cancelAnimationFrame(threadAnim);
+    clearTimeout(threadLand);
+    if(!dur || from === to){ tb.scrollTop = to; return; }
+    const mine = ++threadSeq;
+    const t0 = performance.now();
+    (function step(now){
+      if(mine !== threadSeq) return;
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+      tb.scrollTop = from + (to - from) * e;
+      if(k < 1) threadAnim = requestAnimationFrame(step);
+    })(t0);
+    /* rAF is throttled when the reel is off-screen; the beat timeline is not.
+       Make sure the glide always ends where it was aimed. */
+    threadLand = setTimeout(()=>{ if(mine === threadSeq) tb.scrollTop = to; }, dur + 40);
+  }
+
+  function panelScroll(where, dur){
   const pb = $("#panelBody"); if(!pb) return;
   const max  = Math.max(0, (pb.scrollHeight||0) - (pb.clientHeight||0));
   const from = pb.scrollTop || 0;
@@ -1395,7 +1431,7 @@ let cx=window.innerWidth*0.5, cy=window.innerHeight*0.72;
 function placeCursor(){ cur.style.transform=`translate(${cx}px,${cy}px)`; }
 placeCursor();
 
-function moveTo(sel,ms){
+function moveTo(sel,ms){ms=Math.round((ms||0)*RSPD);
   const el=document.querySelector(sel); if(!el) return;
   const r=el.getBoundingClientRect();
   cx=r.left+r.width/2; cy=r.top+r.height/2;
@@ -1420,7 +1456,7 @@ function clearAll(){
   $("#composerInput")?.classList.remove("typing");
 }
 function stopPlay(){clearAll();looping=false;$("#playBtn").textContent="▶ play";}
-function at(ms,fn){timers.push(setTimeout(fn,ms));}
+var REEL=/[?&]reel=1/.test(location.search),RSPD=REEL?0.28:1;function reelDone(){if(REEL&&window.parent!==window){try{parent.postMessage({asDemo:'done'},'*');}catch(e){}}}function at(ms,fn){timers.push(setTimeout(fn,Math.round(ms*RSPD)));}
 
 function autosize(el){
   if(!el) return;
@@ -1431,7 +1467,7 @@ function autosize(el){
 /* Types text[from..to]. Leaving `to` short of the end lets the operator
    break off mid-message — the caret keeps blinking through the pause, so
    the composer reads as "half-written", not "idle". */
-function typeInto(text,ms,done,from=0,to=text.length){
+function typeInto(text,ms,done,from=0,to=text.length){ms=Math.round((ms||0)*RSPD);
   let i=from; S.typed=text.slice(0,i);
   const n=Math.max(1,to-from), step=Math.max(10,ms/n);
   clearInterval(typer);
@@ -1496,8 +1532,8 @@ function play(){
   /* The operator asks the moment the rise is unmistakable — two samples in,
      already +7.9 K and accelerating. Whole question, one pass, straight to
      send at 12.4 s. */
-  at(4800, ()=>moveTo("#composerInput",800));
-  at(5600, ()=>typeInto(QUESTION,5200));    /* ≈44 ms/char — unhurried; starts
+  at(6400, ()=>moveTo("#composerInput",800));
+  at(7200, ()=>typeInto(QUESTION,2600));    /* ≈44 ms/char — unhurried; starts
                                                a touch earlier so the send only
                                                slips 400 ms */
 
@@ -1505,7 +1541,9 @@ function play(){
   const ASK = 11400;                        /* typing ends ≈10800, then send */
   at(ASK-600, ()=>moveTo(".send",450));
   at(ASK, ()=>{ clickFx();
+    clearInterval(typer); typer=null;               /* typing can overrun the send at reel speed */
     S.user=true; S.bubble="thinking"; S.typed="";
+    { const ci=$("#composerInput"); if(ci){ ci.value=""; ci.classList.remove("typing"); autosize(ci); } }
     /* deliberately NOT switching tabs — the plant is the story for the next
        14 s, and the agent working in the background is the point */
     S.log=[[...LOG_PLAN[0],"live"]]; S.nowText=LOG_PLAN[0][1]; S.steps="3 steps";
@@ -1576,10 +1614,12 @@ function play(){
      operator commits. That pause IS the stake: it's the window in which the
      decision has to happen, and the switch is what closes it. */
   const APPROVE = RISE_END + 2500;
-  at(APPROVE,      ()=>moveTo(".btn.primary",550));
-  at(APPROVE+800,  ()=>{ clickFx();
+  at(APPROVE,          ()=>moveTo(".btn.primary", RT(550)));
+  at(APPROVE+RT(800),  ()=>{ clickFx();
     document.querySelector(".btn.primary")?.classList.add("pressed"); });
-  at(APPROVE+1150, ()=>{ S.approved=true; S.bubble="thinking";
+  /* the operator's click has to be seen: hold the press for 800ms */
+  const RUN = APPROVE + RT(1600);
+  at(RUN, ()=>{ S.approved=true; S.bubble="thinking";
     /* gate_resolved lands the moment the operator decides */
     S.feedN=17; S.badges.pers=17;
     S.log=LOG_RUN.slice(0,1); S.nowText=LOG_RUN[0][1]; S.steps="26 steps"; render(); });
@@ -1593,7 +1633,7 @@ function play(){
     [4700, 21, 5, "31 steps", SWITCH_IDX+5],
     [5600, 21, 5, "31 steps", ROWS.length]
   ];
-  runBeats.forEach(([off,n,logN,steps,liveN])=>at(APPROVE+off,()=>{
+  runBeats.forEach(([off,n,logN,steps,liveN])=>at(RUN+off-1150,()=>{
     S.feedN=n; S.badges.pers=n; S.liveN=liveN;
     if(n>=19) S.mode="nl_mpc_cbf (CBF on)";
     S.log=LOG_RUN.slice(0,logN);
@@ -1601,7 +1641,7 @@ function play(){
     S.steps=steps; render(); }));
 
   /* run complete */
-  const DONE = APPROVE + 6400;
+  const DONE = RUN + 5250;
   at(DONE, ()=>{ S.spin=false; S.feedN=21; S.badges.pers=21; S.badges.kpi=1;
     S.log=LOG_RUN; S.nowText="Composing the final answer…"; S.steps="31 steps"; render(); });
 
@@ -1614,8 +1654,12 @@ function play(){
   at(DONE+6800, ()=>moveTo('.tab[data-tab="kpis"]',600));
   at(DONE+7600, ()=>{ clickFx(); S.tab="kpis"; S.kpiAnim=true; render(); });
   at(DONE+9800, ()=>{ S.bubble="answer"; S.topStream=true; render(); });
+  /* read the reply from its first line - 6.4s of real time, at any reel speed */
+  at(DONE+9800+RT(500),  ()=>threadScroll("answer", 1200));  /* opening line to the top */
+  at(DONE+9800+RT(3900), ()=>threadScroll("bottom", 2800));  /* dwell, then down through it */
+  at(DONE+9800+RT(7000), ()=>threadScroll("bottom", 400));
 
-  at(DONE+16200, ()=>{ if(looping) play(); });
+  at(DONE+9800+RT(7600), ()=>{ if(REEL){reelDone();return;} if(looping) play(); });
 }
 
 document.querySelectorAll(".tab").forEach(b=>{
