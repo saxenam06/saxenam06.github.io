@@ -24,7 +24,7 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="#agentic-cae">Agentic CAE</a>
       <a href="#agentic-process-control">Agentic process control</a>
-      <a href="#agentic-energy">Agentic energy</a>
+      <a href="#agentic-energy">Agentic energy management</a>
       <a href="#agentic-workflow-automation">Agentic workflow automation</a>
     </nav>
   </div>
@@ -551,237 +551,6 @@
       </div>
     </section>
 
-    <section class="proj" id="gpu-thermal">
-  <div class="proj-head">
-    <h2>Benchmarking six thermal control strategies for AI racks</h2>
-    <span class="proj-tag">independent R&amp;D · benchmark</span>
-  </div>
-
-  <p class="proj-lede">Six control strategies for a liquid-cooled GPU rack &mdash; PID, a PPO agent, an MPC, an SNN-gated MPC, and two MPC-distilled policies refined with GRPO and DAPO &mdash; each run closed-loop against the same three-state thermal model and the same workload ramp. MPC lands 0.16&nbsp;W&middot;h against 2.45&ndash;6&nbsp;W&middot;h for everything else, while the distilled policies decide roughly 1,350&times; faster and track more tightly &mdash; with none of the MPC's constraints inside them.</p>
-
-  <h3>The problem</h3>
-  <p>Actuator power goes as the <em>cube</em> of commanded speed &mdash; <code>&Sigma; (fan&sup3;&middot;200&nbsp;W + pump&sup3;&middot;100&nbsp;W)&middot;dt</code> &mdash; so a controller that sees a load ramp coming and cools early gains far more than one reacting to the error it can already measure. The MPC buys that anticipation by solving a nonlinear program every second, per rack. The question is how much of its behaviour a single forward pass can recover, and what is lost.</p>
-
-  <h3>How it works</h3>
-  <ul>
-    <li><b>One closed loop per strategy</b> &mdash; each drives its own plant instance at a 1&nbsp;s control step; nothing is replayed, so every controller sees the trajectory its own actions produced, under 0.5&nbsp;&deg;C sensor noise.</li>
-    <li><b>The learned policies are distilled, not trained from scratch</b> &mdash; a 7&times;512 MLP clones the MPC's logged <code>(T_rack, T_out, T_in) &rarr; (fan, pump)</code> pairs, with actuator bounds squashed into the output layer as <code>0.2 + 0.8&middot;sigmoid(&middot;)</code>.</li>
-    <li><b>GRPO keeps a KL tether to the clone, DAPO does not</b> &mdash; GRPO clips the probability ratio at 0.2 with a KL penalty; DAPO clips asymmetrically 0.1/0.3 and discards groups where every episode returns the same reward.</li>
-    <li><b>SNN gating on the MPC</b> &mdash; a spiking network reads the last 50 rack temperatures and labels the thermal state steady, rising or oscillatory; on <em>rising</em>, the prediction horizon extends from 50 to 100 steps.</li>
-  </ul>
-
-  <div class="diagram">
-    <svg viewBox="0 0 900 820" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Architecture: a benchmark rig runs one closed loop per control strategy against a three-state rack thermal model; every step is logged to JSON Lines and InfluxDB and drawn in Grafana; the MPC log is distilled into an MLP policy which is refined by GRPO and DAPO and loaded back into the rig; the same JSON Lines files are loaded into an in-memory SQLite table for a single LangGraph orchestrator that reaches the plant through a nineteen-tool MCP server.">
-      <defs>
-        <marker id="gt-arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
-        </marker>
-      </defs>
-
-      <!-- ============ container: the benchmark rig ============ -->
-      <rect x="14" y="26" width="872" height="290" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1" stroke-dasharray="5 4"></rect>
-      <text x="30" y="45" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">BENCHMARK RIG &#183; ONE CLOSED LOOP PER STRATEGY &#183; 1 s CONTROL STEP &#183; SCENARIO 1 GRADUAL RAMP</text>
-
-      <rect x="30"  y="58"  width="290" height="126" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
-      <rect x="460" y="58"  width="290" height="126" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
-      <rect x="460" y="206" width="290" height="92"  rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
-
-      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
-        <text x="44" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">plant &#8212; thermal simulator</text>
-        <text x="44" y="100">3 states: rack, coolant in / out</text>
-        <text x="44" y="116">rack 200 kJ/K &#183; GPU up to 100 kW</text>
-        <text x="44" y="132">pump 100 W, fan 200 W at full speed</text>
-        <text x="44" y="148">sensor noise &#963; = 0.5 &#176;C</text>
-        <text x="44" y="164" fill="var(--ink-3)">scenario drives GPU utilisation</text>
-
-        <text x="474" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">six control strategies</text>
-        <text x="474" y="100">PID &#183; PPO (stable-baselines3)</text>
-        <text x="474" y="116">MPC &#8212; CasADi NLP, horizon 50</text>
-        <text x="474" y="132">SNN-MPC &#8212; horizon 50 &#8594; 100</text>
-        <text x="474" y="148">GRPO &#183; DAPO &#8212; MLP policies</text>
-        <text x="474" y="164" fill="var(--ink-3)">setpoint 70 &#176;C, limit 85 &#176;C</text>
-
-        <text x="474" y="228" font-size="12.5" font-weight="600" fill="var(--ink)">workload + trend detectors</text>
-        <text x="474" y="248">power / util / temp &#8594; intensity</text>
-        <text x="474" y="264">SNN over the last 50 rack temps</text>
-        <text x="474" y="280" fill="var(--ink-3)">steady / rising / oscillatory</text>
-      </g>
-
-      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
-        <path d="M320,96 L456,96"></path>
-        <path d="M456,150 L324,150"></path>
-        <path d="M180,184 L180,252 L456,252"></path>
-        <path d="M600,206 L600,190"></path>
-      </g>
-      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
-        <text x="388" y="76" text-anchor="middle">noisy sensor read</text>
-        <text x="388" y="88" text-anchor="middle">T_rack, T_out, T_in</text>
-        <text x="390" y="166" text-anchor="middle">fan, pump &#8712; [0.2, 1]</text>
-        <text x="390" y="178" text-anchor="middle">cubic actuator power law</text>
-        <text x="200" y="244">power, util, last 50 rack temps</text>
-        <text x="610" y="201">adapts target and horizon</text>
-      </g>
-
-      <!-- ============ tier: telemetry ============ -->
-      <text x="28" y="346" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">TELEMETRY</text>
-
-      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
-        <path d="M160,316 L160,354"></path>
-        <path d="M430,316 L430,354"></path>
-        <path d="M518,410 L554,410"></path>
-      </g>
-      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
-        <text x="168" y="328">one row per</text>
-        <text x="168" y="340">control step</text>
-        <text x="438" y="328">one point per</text>
-        <text x="438" y="340">logged row</text>
-        <text x="536" y="402" text-anchor="middle">query</text>
-      </g>
-
-      <rect x="28"  y="358" width="250" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
-      <rect x="318" y="358" width="200" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
-      <rect x="558" y="358" width="200" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
-
-      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
-        <text x="42" y="380" font-size="12.5" font-weight="600" fill="var(--ink)">telemetry &#8212; JSON Lines</text>
-        <text x="42" y="400">one file per strategy</text>
-        <text x="42" y="416">sensor, workload, control</text>
-        <text x="42" y="432">+ 10 derived metrics</text>
-        <text x="42" y="448" fill="var(--ink-3)">MPC run: 30,702 rows</text>
-
-        <text x="332" y="380" font-size="12.5" font-weight="600" fill="var(--ink)">InfluxDB</text>
-        <text x="332" y="400">one point per row</text>
-        <text x="332" y="416">plus the MPC</text>
-        <text x="332" y="432">predicted horizon,</text>
-        <text x="332" y="448" fill="var(--ink-3)">tagged run + step</text>
-
-        <text x="572" y="380" font-size="12.5" font-weight="600" fill="var(--ink)">Grafana</text>
-        <text x="572" y="400">dashboard JSON in</text>
-        <text x="572" y="416">the repository</text>
-        <text x="572" y="432">prediction drawn</text>
-        <text x="572" y="448" fill="var(--ink-3)">against measurement</text>
-      </g>
-
-      <!-- ============ tier: policy distillation ============ -->
-      <text x="110" y="492" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">POLICY DISTILLATION</text>
-
-      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
-        <path d="M60,462 L60,500"></path>
-        <path d="M264,552 L296,552"></path>
-        <path d="M536,552 L568,552"></path>
-        <path d="M808,552 L846,552 L846,120 L754,120"></path>
-      </g>
-      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
-        <text x="68" y="478">MPC rows only</text>
-        <text x="280" y="544" text-anchor="middle">clone</text>
-        <text x="552" y="544" text-anchor="middle">refine</text>
-        <text x="838" y="482" text-anchor="end">refined .pt policies to the rig</text>
-      </g>
-
-      <rect x="28"  y="504" width="236" height="94" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
-      <rect x="300" y="504" width="236" height="94" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
-      <rect x="572" y="504" width="236" height="94" rx="6" fill="var(--rail)" stroke="var(--line)"></rect>
-
-      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
-        <text x="42" y="526" font-size="12.5" font-weight="600" fill="var(--ink)">MPC state&#8211;action pairs</text>
-        <text x="42" y="546">(T_rack, T_out, T_in)</text>
-        <text x="42" y="562">&#8594; (fan, pump)</text>
-        <text x="42" y="578" fill="var(--ink-3)">taken from the MPC log</text>
-
-        <text x="314" y="526" font-size="12.5" font-weight="600" fill="var(--ink)">behaviour clone</text>
-        <text x="314" y="546">7 &#215; 512 MLP, Gaussian head</text>
-        <text x="314" y="562">mean = 0.2 + 0.8&#183;&#963;(&#183;)</text>
-        <text x="314" y="578" fill="var(--ink-3)">max log-likelihood</text>
-
-        <text x="586" y="526" font-size="12.5" font-weight="600" fill="var(--ink)">GRPO / DAPO refinement</text>
-        <text x="586" y="546">group-relative advantage</text>
-        <text x="586" y="562">GRPO: clip 0.2 + KL</text>
-        <text x="586" y="578" fill="var(--ink-3)">DAPO: clip 0.1/0.3, no KL</text>
-      </g>
-
-      <!-- ============ tier: superAgentic ============ -->
-      <text x="28" y="624" font-family="var(--mono)" font-size="10" fill="var(--ink-3)" letter-spacing=".1em">SUPERAGENTIC</text>
-
-      <g stroke="var(--ink-3)" stroke-width="1.2" fill="none" marker-end="url(#gt-arrow)">
-        <path d="M240,462 L240,496 L826,496 L826,636"></path>
-        <path d="M308,700 L364,700"></path>
-        <path d="M364,742 L312,742"></path>
-        <path d="M618,700 L674,700"></path>
-        <path d="M674,742 L622,742"></path>
-      </g>
-      <g font-family="var(--sans)" font-size="11" fill="var(--ink-3)">
-        <text x="250" y="488">the same JSON Lines files feed the agent</text>
-        <text x="336" y="692" text-anchor="middle">tool call</text>
-        <text x="338" y="758" text-anchor="middle">result path</text>
-        <text x="646" y="692" text-anchor="middle">execute</text>
-        <text x="648" y="758" text-anchor="middle">rows, plots</text>
-      </g>
-
-      <rect x="28"  y="640" width="280" height="152" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-      <rect x="368" y="640" width="250" height="152" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-      <rect x="678" y="640" width="192" height="152" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
-
-      <g font-family="var(--sans)" font-size="12" fill="var(--ink-2)">
-        <text x="42" y="662" font-size="12.5" font-weight="600" fill="var(--ink)">agent server</text>
-        <text x="42" y="682">LangGraph, one node:</text>
-        <text x="42" y="698">USER &#8594; orchestrator &#8594; END</text>
-        <text x="42" y="714">ReAct, checkpointed per thread</text>
-        <text x="42" y="730">writes the SQL, Python</text>
-        <text x="42" y="746">and Cypher itself</text>
-        <text x="42" y="770" fill="var(--ink-3)">asks the user, then ends the turn</text>
-
-        <text x="382" y="662" font-size="12.5" font-weight="600" fill="var(--ink)">digital-twin MCP server</text>
-        <text x="382" y="682">stdio &#183; 19 tools</text>
-        <text x="382" y="698">discovery 5 &#183; data 5</text>
-        <text x="382" y="714">configuration 5</text>
-        <text x="382" y="730">simulation 2 &#183; core 2</text>
-        <text x="382" y="770" fill="var(--ink-3)">tools execute, no LLM inside</text>
-
-        <text x="692" y="662" font-size="12.5" font-weight="600" fill="var(--ink)">execution targets</text>
-        <text x="692" y="682">in-memory SQLite</text>
-        <text x="692" y="698">over the JSON Lines</text>
-        <text x="692" y="714">Python + matplotlib</text>
-        <text x="692" y="730">Neo4j insight graph</text>
-        <text x="692" y="746">the simulator itself</text>
-        <text x="692" y="770" fill="var(--ink-3)">session artifact folder</text>
-      </g>
-    </svg>
-    <p>Green marks the agent side. One log is read three ways: by Grafana, by the distillation chain that turns the MPC into an MLP the rig loads back as a controller, and by the MCP server. Tools hand back paths rather than rows, which keeps a 36,000-row query out of the model's context.</p>
-  </div>
-
-  <h3>Result</h3>
-  <div class="tbl-scroll">
-    <table class="tbl">
-      <thead>
-        <tr>
-          <th scope="col">Metric</th>
-          <th scope="col">PID</th>
-          <th scope="col">RL</th>
-          <th scope="col">MPC</th>
-          <th scope="col">GRPO</th>
-          <th scope="col">DAPO</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Total actuator energy (W&middot;h)</th><td>6</td><td>4</td><td>0.16</td><td>2.8</td><td>2.45</td></tr>
-        <tr><th scope="row">Control (inference) latency (ms)</th><td>0.000078</td><td>0.009</td><td>1.35</td><td>0.001</td><td>0.001</td></tr>
-        <tr><th scope="row">Steady-state error (&deg;C)</th><td>11</td><td>28</td><td>6.74</td><td>2</td><td>5</td></tr>
-        <tr><th scope="row">Stability margin (1 = stable)</th><td>0.14</td><td>0.1</td><td>0.1</td><td>0.38</td><td>0.39</td></tr>
-        <tr><th scope="row">Settling time (s)</th><td>120</td><td>150</td><td>&mdash;</td><td>110</td><td>100</td></tr>
-        <tr><th scope="row">Rise/fall time (s)</th><td>93</td><td>120</td><td>240</td><td>97</td><td>97</td></tr>
-        <tr><th scope="row">Response time (s)</th><td>115</td><td>155</td><td>&mdash;</td><td>112</td><td>100</td></tr>
-        <tr><th scope="row">Overshoot (%)</th><td>18</td><td>41</td><td>&mdash;</td><td>3.93</td><td>8.38</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>MPC wins energy by more than an order of magnitude, the distilled policies win latency and tracking; SNN-MPC is absent because its run logged 50 rows of placeholders, and an em-dash means unmeasured.</p>
-
-  <p class="chips"><span class="chip">Python</span><span class="chip">CasADi / MPC</span><span class="chip">PyTorch</span><span class="chip">stable-baselines3 / PPO</span><span class="chip">snntorch</span><span class="chip">behaviour cloning</span><span class="chip">GRPO / DAPO</span><span class="chip">InfluxDB / Grafana</span><span class="chip">LangGraph / MCP</span><span class="chip">Neo4j / Cypher</span></p>
-
-      <div class="links">
-        <a class="btn" href="https://github.com/saxenam06/gpu-rack-thermal-agent" rel="noopener">gpu-rack-thermal-agent</a>
-      </div>
-    </section>
 
     ﻿<section class="proj" id="agentic-energy">
   <div class="proj-head">
@@ -993,6 +762,11 @@
           <h3>Integrated planning and control, NMPC</h3>
           <p>Lane tracking with moving-obstacle avoidance, planner and controller solved together as one nonlinear program rather than stacked as separate layers.</p>
           <p class="card-meta"><a href="https://github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI" rel="noopener">github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI</a></p>
+        </div>
+        <div class="card" id="gpu-thermal">
+          <h3>Thermal control benchmark for AI racks</h3>
+          <p>Six controllers for a liquid-cooled GPU rack &mdash; PID, PPO, an MPC and two MPC-distilled policies refined with GRPO and DAPO &mdash; each closed-loop against the same three-state thermal model. MPC holds 0.16&nbsp;W&middot;h against 2.45&ndash;6&nbsp;W&middot;h; the distilled policies decide roughly 1,350&times; faster, with none of the MPC's constraints inside them.</p>
+          <p class="card-meta">digital twin &middot; MPC distillation &middot; GRPO / DAPO</p>
         </div>
         <div class="card" id="agentic-workflow-automation">
           <h3>Agentic GUI &mdash; engineering tool and workflow automation</h3>
