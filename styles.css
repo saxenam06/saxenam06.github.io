@@ -264,18 +264,6 @@ strong,b{font-weight:600;color:var(--ink)}
   color:var(--ink-4);
 }
 
-/* the competency list carries the weight, so its lead-ins sit at full ink */
-.section ol > li > b{color:var(--ink);font-weight:600}
-.section ol > li{margin-top:13px;line-height:1.6}
-
-.bg-note{
-  margin-top:26px;
-  padding-top:16px;
-  border-top:1px solid var(--line-soft);
-  font-size:14.5px;
-  color:var(--ink-3);
-}
-
 /* ---------- case-study lede ---------- */
 
 .lede{
