@@ -110,7 +110,7 @@ strong,b{font-weight:600;color:var(--ink)}
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:6px 18px;
+  gap:6px 0;
 }
 
 /* the word is said once and governs the four names after it */
@@ -120,20 +120,39 @@ strong,b{font-weight:600;color:var(--ink)}
   font-weight:500;
   letter-spacing:.17em;
   text-transform:uppercase;
-  color:var(--ink-4);
-  padding-right:2px;
-  border-right:1px solid var(--line);
-  margin-right:2px;
+  color:var(--accent);
+  padding-right:9px;
+  border-right:1px solid var(--accent-line);
+  margin-right:14px;
   padding-block:1px 2px;
 }
 .site-nav a{
   font-size:13.5px;
   color:var(--ink-2);
   padding:2px 0;
-  border-bottom:1px solid transparent;
+  margin-right:18px;
+  border-bottom:1px solid var(--accent-line);
+  white-space:nowrap;
   transition:color .15s ease,border-color .15s ease;
 }
-.site-nav a:hover{color:var(--ink);border-bottom-color:var(--accent-line)}
+.site-nav a:last-child{margin-right:0}
+
+/* Each name rolls into the leftmost slot and pushes the ones already there to
+   the right. Revealed last-to-first, so the row lands in reading order.
+   Only armed once the script is running, so a scriptless page shows the row. */
+.roll-nav .site-nav a{
+  max-width:0;
+  margin-right:0;
+  opacity:0;
+  overflow:hidden;
+  transition:color .15s ease,border-color .15s ease,
+             max-width .52s cubic-bezier(.2,.8,.25,1),
+             margin-right .52s cubic-bezier(.2,.8,.25,1),
+             opacity .34s ease .06s;
+}
+.roll-nav .site-nav a.rolled{max-width:15rem;margin-right:18px;opacity:1}
+.roll-nav .site-nav a:last-child.rolled{margin-right:0}
+.site-nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .site-nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 
 /* ---------- hero ---------- */
@@ -616,19 +635,22 @@ p.muted{font-size:14px}
 }
 
 @media (prefers-reduced-motion:reduce){
+  .site-nav a{max-width:15rem;margin-right:18px;opacity:1}
   *{transition-duration:.01ms !important;animation-duration:.01ms !important}
   a.card:hover{transform:none}
 }
 
 /* ================= rolling demo reel ================= */
 .reel-wrap{margin:6px 0 4px}
+/* the caption rides above the stage: below it, it fell past the fold and was
+   never read while the demo it describes was playing */
 .reel-head{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;margin-bottom:12px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px 22px;flex-wrap:wrap;margin-bottom:12px;
 }
 .reel-title{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-family:var(--mono)}
-.reel-openlink{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
-.reel-openlink:hover{text-decoration:underline}
+.reel-hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-4);margin-left:auto;text-align:right}
+
 
 .reel-stage{
   position:relative;
@@ -660,8 +682,10 @@ p.muted{font-size:14px}
   background:var(--bg);
   flex-wrap:wrap;
 }
-.reel-label{font-size:14px;font-weight:600;color:var(--ink);flex:1 1 auto;min-width:0}
-.reel-label small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:1px}
+/* fixed so the bar does not change height as the reel rotates, which would
+   jog everything below it every time a demo hands over */
+.reel-label{font-size:14px;font-weight:600;color:var(--ink);flex:1 1 0;min-width:0;min-height:74px}
+.reel-label small{display:block;font-weight:400;font-size:12px;line-height:1.52;color:var(--ink-3);margin-top:3px}
 .reel-dots{display:flex;gap:7px;flex:0 0 auto}
 .reel-dot{
   width:7px;height:7px;border-radius:50%;
