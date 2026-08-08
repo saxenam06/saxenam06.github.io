@@ -129,7 +129,8 @@ strong,b{font-weight:600;color:var(--ink)}
   flex-direction:row-reverse;
   align-items:flex-start;
   gap:36px;
-  padding:58px 0 34px;
+  /* kept tight on purpose: the demos are the point, so they start above the fold */
+  padding:26px 0 18px;
 }
 .hero > div{min-width:0;flex:1 1 auto}
 
@@ -568,7 +569,7 @@ p.muted{font-size:14px}
 /* ---- bio: text + environmental portrait ---- */
 .bio{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 260px;
+  grid-template-columns:minmax(0,1fr) 190px;
   gap:34px;
   align-items:start;
 }
@@ -581,9 +582,19 @@ p.muted{font-size:14px}
   border-radius:var(--r);
   border:1px solid var(--line);
 }
+.photo-meta{
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:11px;
+  line-height:1.6;
+  color:var(--ink-3);
+  word-break:break-word;
+}
+.photo-meta a{color:var(--ink-2);border-bottom:1px solid var(--line)}
+.photo-meta a:hover{color:var(--accent);border-bottom-color:var(--accent-line);text-decoration:none}
 @media (max-width:720px){
   .bio{grid-template-columns:minmax(0,1fr);gap:24px}
-  .bio-photo{max-width:230px}
+  .bio-photo{max-width:190px}
 }
 
 @media (prefers-reduced-motion:reduce){
