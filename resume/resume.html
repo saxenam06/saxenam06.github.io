@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manasvi Saxena — Résumé</title>
+<meta name="description" content="Manasvi Saxena — AI Engineer, agentic systems for physics and engineering simulation. 15 years in modeling, simulation and control: NVH, vehicle dynamics, energy and thermal management, predictive optimal control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --canvas:#fbfbfa; --rail:#f5f6f5;
+  --bg:#ffffff; --rail:#f5f6f5;
   --line:#e4e6e4; --line-soft:#eeefee;
   --ink:#1b201e; --ink-2:#4c5450; --ink-3:#8b938f; --ink-4:#a9b0ac;
-  --accent:#2f9e79; --accent-soft:#e6f2ee; --accent-line:#bcdfd2;
-  --amber:#c8791f; --danger:#c0392b; --bolt:#e2622b;
+  --accent:#2f9e79; --accent-line:#bcdfd2;
   --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
   --r:6px;
@@ -24,8 +24,8 @@ html{-webkit-text-size-adjust:100%}
 
 body{
   font-family:var(--sans);
-  font-size:8.2pt;
-  line-height:1.34;
+  font-size:8.1pt;
+  line-height:1.33;
   color:var(--ink);
   background:var(--bg);
   font-feature-settings:"kern" 1,"liga" 1,"calt" 1;
@@ -34,18 +34,14 @@ body{
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
 }
-
 a{color:inherit;text-decoration:none}
 
-/* --------------------------------------------------------------- page shell */
-
-.page{max-width:184mm;margin:0 auto;padding:0}
-
+.page{max-width:184mm;margin:0 auto}
 @media screen{
   body{background:var(--rail);padding:24px 12px}
   .page{
     width:210mm;max-width:100%;
-    padding:14mm 13mm;
+    padding:13mm 13mm;
     background:var(--bg);
     border:1px solid var(--line);
     border-radius:var(--r);
@@ -55,698 +51,255 @@ a{color:inherit;text-decoration:none}
 
 /* ------------------------------------------------------------------ header */
 
-.masthead{
-  padding-bottom:7pt;
-  border-bottom:1.5pt solid var(--ink);
-  margin-bottom:2pt;
-}
-
+.masthead{padding-bottom:6pt;border-bottom:1.5pt solid var(--ink);margin-bottom:6pt}
 .name{
-  font-size:21.5pt;
-  font-weight:700;
-  letter-spacing:-.024em;
-  line-height:1.02;
+  font-size:20pt;font-weight:700;letter-spacing:-.022em;
+  line-height:1.02;color:var(--ink);
 }
-
 .headline{
-  margin-top:4.5pt;
-  font-size:9.6pt;
-  font-weight:600;
-  letter-spacing:-.01em;
-  color:var(--accent);
+  font-size:9.3pt;font-weight:600;letter-spacing:-.005em;
+  color:var(--ink);margin-top:2.5pt;
 }
-
-.subhead{
-  margin-top:2pt;
-  font-size:8.5pt;
-  color:var(--ink-2);
-  max-width:158mm;
-}
-
+.subhead{font-size:8.3pt;color:var(--ink-2);margin-top:2pt;line-height:1.34}
 .contact{
-  margin-top:5pt;
-  font-family:var(--mono);
-  font-size:7.1pt;
-  letter-spacing:-.015em;
-  color:var(--ink-2);
-  line-height:1.5;
+  font-family:var(--mono);font-size:6.9pt;letter-spacing:.005em;
+  color:var(--ink-2);margin-top:4pt;line-height:1.6;
 }
-
-.contact .sep{color:var(--accent-line);padding:0 4.5pt}
 .contact a{color:var(--ink-2);border-bottom:.5pt solid var(--accent-line)}
+.contact .sep{color:var(--ink-4);padding:0 4pt}
 .contact .loc{color:var(--ink-3)}
-.contact .pending{color:var(--ink-4)}
-
-.rule-accent{
-  height:2pt;width:42pt;
-  background:var(--accent);
-  border-radius:1pt;
-  margin-bottom:7pt;
-}
 
 /* ---------------------------------------------------------------- sections */
 
-section{margin-bottom:4.5pt}
-
+section{margin-bottom:5pt}
 h2{
-  display:flex;
-  align-items:center;
-  gap:7pt;
-  font-size:7.9pt;
-  font-weight:700;
-  letter-spacing:.145em;
-  text-transform:uppercase;
-  margin-bottom:3.5pt;
-  break-after:avoid;
-  page-break-after:avoid;
+  display:flex;align-items:center;gap:6pt;
+  font-size:7.7pt;font-weight:700;letter-spacing:.145em;text-transform:uppercase;
+  margin-bottom:3.2pt;break-after:avoid;page-break-after:avoid;
 }
-
-h2::before{
-  content:"";
-  flex:0 0 auto;
-  width:5pt;height:5pt;
-  background:var(--accent);
-  border-radius:1pt;
-}
-
-h2::after{
-  content:"";
-  flex:1 1 auto;
-  height:.7pt;
-  background:var(--line);
-}
-
+h2::before{content:"";flex:0 0 auto;width:5pt;height:5pt;background:var(--accent);border-radius:1pt}
+h2::after{content:"";flex:1 1 auto;height:.7pt;background:var(--line)}
 h2 .qual{
-  flex:0 0 auto;
-  font-family:var(--mono);
-  font-size:6.7pt;
-  font-weight:400;
-  letter-spacing:.02em;
-  text-transform:none;
-  color:var(--ink-3);
+  flex:0 0 auto;font-family:var(--mono);font-size:6.6pt;font-weight:400;
+  letter-spacing:.02em;text-transform:none;color:var(--ink-3);
 }
+h2 .qual a{border-bottom:.5pt solid var(--accent-line)}
 
-/* ----------------------------------------------------------------- summary */
-
-.summary{
-  font-size:8.6pt;
-  line-height:1.4;
-  color:var(--ink-2);
-}
+.summary{font-size:8.4pt;line-height:1.4;color:var(--ink-2)}
 .summary strong{color:var(--ink);font-weight:600}
 
-/* ------------------------------------------------------------ competencies */
+/* ---------------------------------------------------------------- key rows */
 
-.comp{
-  margin-bottom:2.2pt;
-  color:var(--ink-2);
-  line-height:1.38;
-  break-inside:avoid;
-  page-break-inside:avoid;
+.row{
+  margin-bottom:2pt;color:var(--ink-2);line-height:1.36;
+  break-inside:avoid;page-break-inside:avoid;
 }
-.comp:last-child{margin-bottom:0}
-.comp b{color:var(--ink);font-weight:600}
-.comp .dot{color:var(--accent);font-weight:600;padding:0 3.5pt 0 1.5pt}
+.row:last-child{margin-bottom:0}
+.row b{color:var(--ink);font-weight:600}
+.row .dot{color:var(--accent);font-weight:600;padding:0 3.5pt 0 1.5pt}
 
 /* ----------------------------------------------------------------- entries */
 
-.entry{
-  margin-bottom:4pt;
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
+.entry{margin-bottom:4.2pt;break-inside:avoid;page-break-inside:avoid}
 .entry:last-child{margin-bottom:0}
-
-/* blocks too tall to fit one page must split, or they leave a hole behind */
-.entry.tall,.post.tall{break-inside:auto;page-break-inside:auto}
+.entry.tall{break-inside:auto;page-break-inside:auto}
 
 .entry-head{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:10pt;
-  margin-bottom:1pt;
-  break-after:avoid;
-  page-break-after:avoid;
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:8pt;margin-bottom:1.4pt;
 }
-
-.entry-title{
-  font-size:9.1pt;
-  font-weight:600;
-  letter-spacing:-.012em;
-  color:var(--ink);
-}
-
+.entry-title{font-size:8.7pt;font-weight:600;letter-spacing:-.008em;color:var(--ink);line-height:1.24}
 .dates{
-  flex:0 0 auto;
-  font-family:var(--mono);
-  font-size:6.9pt;
-  letter-spacing:-.015em;
-  color:var(--ink-3);
-  white-space:nowrap;
+  flex:0 0 auto;font-family:var(--mono);font-size:6.8pt;
+  letter-spacing:.01em;color:var(--ink-3);white-space:nowrap;
 }
-
-.role{font-size:8.6pt;font-weight:600;color:var(--ink)}
-
-.strap{
-  font-size:8.2pt;
-  color:var(--ink-3);
-  margin-bottom:1.8pt;
-}
-
-/* ----------------------------------------------------------------- bullets */
+.org{font-size:8.1pt;color:var(--ink-3);margin-bottom:1.6pt}
+.org b{color:var(--ink-2);font-weight:500}
 
 ul{list-style:none}
-
 li{
-  position:relative;
-  padding-left:9pt;
-  margin-bottom:1.2pt;
-  color:var(--ink-2);
-  line-height:1.34;
-  break-inside:avoid;
-  page-break-inside:avoid;
+  position:relative;padding-left:8.5pt;margin-bottom:1.5pt;
+  color:var(--ink-2);line-height:1.36;
 }
 li:last-child{margin-bottom:0}
-
 li::before{
-  content:"";
-  position:absolute;
-  left:1pt;top:3.7pt;
-  width:2.8pt;height:2.8pt;
-  background:var(--accent-line);
-  border-radius:.5pt;
+  content:"";position:absolute;left:1.5pt;top:3.5pt;
+  width:2.6pt;height:2.6pt;border-radius:50%;background:var(--accent-line);
 }
-
-li b,li strong{color:var(--ink);font-weight:600}
-li em{font-style:italic;color:var(--ink)}
-
-code{
-  font-family:var(--mono);
-  font-size:.9em;
-  color:var(--ink);
-  background:var(--rail);
-  border:.5pt solid var(--line);
-  border-radius:2pt;
-  padding:0 1.5pt;
-}
-
-.num{
-  font-family:var(--mono);
-  font-size:7.7pt;
-  font-weight:500;
-  color:var(--ink);
-  background:var(--accent-soft);
-  padding:.3pt 2pt;
-  border-radius:2pt;
-  white-space:nowrap;
-}
-
-/* ------------------------------------------------------------ link / stack */
-
-.link{
-  margin-top:1.8pt;
-  font-family:var(--mono);
-  font-size:6.9pt;
-  letter-spacing:-.018em;
-  color:var(--accent);
-}
-.link::before{content:"→";padding-right:3.5pt;color:var(--accent-line)}
-.link a{color:var(--accent)}
-.link .div{color:var(--accent-line);padding:0 3.5pt}
+li b{color:var(--ink);font-weight:600}
+.num{font-family:var(--mono);font-size:.94em;font-weight:500;color:var(--ink)}
 
 .stack{
-  margin-top:1.8pt;
-  font-family:var(--mono);
-  font-size:6.9pt;
-  letter-spacing:-.018em;
-  color:var(--ink-3);
-  line-height:1.4;
+  margin-top:1.8pt;font-family:var(--mono);font-size:6.7pt;
+  letter-spacing:.01em;color:var(--ink-3);line-height:1.5;
 }
 .stack b{color:var(--ink-2);font-weight:500}
 
-.hobby{
-  margin-top:4pt;
-  padding-top:3pt;
-  border-top:.7pt solid var(--line-soft);
-  color:var(--ink-2);
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
-.hobby b{color:var(--ink);font-weight:600}
-.hobby .tag{
-  font-family:var(--mono);
-  font-size:6.7pt;
-  color:var(--ink-3);
-  text-transform:uppercase;
-  letter-spacing:.09em;
-  padding-right:4.5pt;
-}
-.hobby a{color:var(--accent);font-family:var(--mono);font-size:6.9pt}
+/* --------------------------------------------------------------- two-up */
 
-/* --------------------------------------------------------------- employers */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5pt 14pt}
+.mini{font-size:7.7pt;line-height:1.36;color:var(--ink-2)}
+.mini b{color:var(--ink);font-weight:600}
+.mini .yr{font-family:var(--mono);font-size:6.7pt;color:var(--ink-3)}
 
-.employer{margin-bottom:5.5pt}
-.employer:last-child{margin-bottom:0}
-
-.employer-head{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:10pt;
-  padding-bottom:2pt;
-  border-bottom:.7pt solid var(--accent-line);
-  margin-bottom:4pt;
-  break-after:avoid;
-  page-break-after:avoid;
-}
-
-.employer-name{
-  font-size:9.9pt;
-  font-weight:700;
-  letter-spacing:-.016em;
-}
-
-.employer-meta{
-  flex:0 0 auto;
-  font-family:var(--mono);
-  font-size:6.9pt;
-  color:var(--ink-3);
-  white-space:nowrap;
-}
-
-.post{
-  margin-bottom:5pt;
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
-.post:last-child{margin-bottom:0}
-
-.post-head{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:10pt;
-  margin-bottom:2pt;
-  break-after:avoid;
-  page-break-after:avoid;
-}
-
-.project{
-  margin-top:3.5pt;
-  /* splittable: .project-name carries break-after:avoid, so the heading can
-     never be orphaned, and a tall project no longer jumps a whole page */
-  break-inside:auto;
-  page-break-inside:auto;
-}
-
-.project-name{
-  font-size:8.4pt;
-  font-weight:600;
-  color:var(--ink);
-  margin-bottom:1pt;
-  break-after:avoid;
-  page-break-after:avoid;
-}
-
-.project-name .kicker{
-  font-family:var(--mono);
-  font-size:6.5pt;
-  font-weight:500;
-  letter-spacing:.09em;
-  text-transform:uppercase;
-  color:var(--accent);
-  padding-right:4.5pt;
-}
-
-/* ------------------------------------------------------------- list blocks */
-
-.rows{border-top:.7pt solid var(--line-soft)}
-
-.row{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:10pt;
-  padding:1.7pt 0;
-  border-bottom:.7pt solid var(--line-soft);
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
-
-.row-main{color:var(--ink-2)}
-.row-main b{color:var(--ink);font-weight:600}
-.row-main .sub{display:block;color:var(--ink-3);font-size:8pt;margin-top:.3pt}
-
-.row-meta{
-  flex:0 0 auto;
-  font-family:var(--mono);
-  font-size:6.9pt;
-  color:var(--ink-3);
-  white-space:nowrap;
-  text-align:right;
-}
-
-.patent-title{color:var(--ink);font-weight:500}
-
-
-/* ---------------------------------------------------------------- print/A4 */
-
-@page{
-  size:A4;
-  margin:14mm 13mm;
-}
-
+@page{size:A4;margin:13mm 13mm}
 @media print{
-  body{background:#fff;padding:0;font-size:8.2pt}
-  .page{
-    width:auto;max-width:none;
-    padding:0;margin:0;
-    border:0;border-radius:0;box-shadow:none;
-  }
-  h2,.employer-head,.employer-name,.project-name,.entry-head,.post-head{
-    break-after:avoid;page-break-after:avoid;
-  }
-  .entry,.post,.row,.comp,.hobby,.masthead{
-    break-inside:avoid;page-break-inside:avoid;
-  }
+  body{background:#fff;padding:0;font-size:8.1pt}
+  .page{width:auto;max-width:none;padding:0;margin:0;border:0;border-radius:0;box-shadow:none}
+  h2,.entry-head,.masthead{break-after:avoid;page-break-after:avoid}
+  .entry,.row,.mini{break-inside:avoid;page-break-inside:avoid}
   section{break-inside:auto}
-  /* taller than the space a page can offer: must be allowed to split */
-  .entry.tall,.post.tall,.employer,.project{break-inside:auto;page-break-inside:auto}
-  /* a long bullet may wrap across the page edge, but never leave one lone line */
-  li,p{break-inside:auto;page-break-inside:auto;orphans:2;widows:2}
+  .entry.tall{break-inside:auto;page-break-inside:auto}
+  li,p{orphans:2;widows:2}
 }
 </style>
 </head>
 <body>
 <div class="page">
 
-<!-- ============================================================== 1. HEADER -->
-<header class="masthead">
-  <h1 class="name">Manasvi Saxena</h1>
-  <p class="headline">AI Engineer — Agentic Systems for Physics &amp; Engineering Simulation</p>
-  <p class="subhead">15 years in vehicle dynamics, NVH, thermal and optimal control — now building LLM agents that plan and run that work on real solvers, gated on an engineer's approval.</p>
-  <p class="contact">
-    <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a><span class="sep">·</span><span>+91 96116 34159</span><span class="sep">·</span><a href="https://github.com/saxenam06">github.com/saxenam06</a><span class="sep">·</span><a href="https://saxenam06.github.io">saxenam06.github.io</a><span class="sep">·</span><a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/">linkedin.com/in/manasvi-saxena</a><br>
-    <span class="loc">Bangalore, India · Open to relocation (Singapore / UK / EU)</span>
-  </p>
-</header>
-<div class="rule-accent"></div>
+  <header class="masthead">
+    <div class="name">Manasvi Saxena</div>
+    <div class="headline">AI Engineer &mdash; Agentic Systems for Physics &amp; Engineering Simulation</div>
+    <p class="subhead">15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management, and predictive optimal control. Now building AI agents that plan and execute that work over real solvers &mdash; MATLAB/Simscape estates, CasADi optimisers and live plant simulations &mdash; gated on an engineer&rsquo;s approval.</p>
+    <p class="contact">
+      <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a><span class="sep">&middot;</span>+91 96116 34159<span class="sep">&middot;</span><span class="loc">Bangalore, India</span><br>
+      <a href="https://saxenam06.github.io">saxenam06.github.io</a><span class="sep">&middot;</span><a href="https://github.com/saxenam06">github.com/saxenam06</a><span class="sep">&middot;</span><a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/">linkedin.com/in/manasvi-saxena</a>
+    </p>
+  </header>
 
-<!-- ============================================================= 2. SUMMARY -->
-<section>
-  <h2>Summary</h2>
-  <p class="summary">
-    AI engineer with 15 years in vehicle dynamics, NVH, thermal systems and optimal control, now building <strong>LLM agent systems that drive real solvers</strong> — MATLAB/Simscape, OpenModelica, CasADi — end to end. I build the whole loop: the physics model, the controller, and the agent orchestration around it. Independent work covers agentic CAE over a live Simulink estate, a process-control copilot that diagnoses a running plant and switches its controller, and a benchmark of learned against model-predictive thermal control. At ZF I lead predictive energy and thermal control for commercial vehicles: three published patents, MPC through production toolchains, and a multi-agent problem-management system in LangGraph.
-  </p>
-</section>
+  <section>
+    <h2>Core competencies</h2>
+    <div class="row"><b>Agentic AI systems</b><span class="dot">&middot;</span>LangGraph state machines and ReAct orchestration &middot; MCP tool servers over real solvers &middot; RAG over vector stores (ChromaDB, sentence-transformers) &middot; knowledge graphs (Neo4j, Cypher) &middot; human-in-the-loop approval gates &middot; persistent working memory &middot; skill libraries and run provenance</div>
+    <div class="row"><b>Modeling &amp; simulation</b><span class="dot">&middot;</span>1-D and high-fidelity multibody and FE models of electric powertrain, driveline and vehicle &middot; MATLAB / Simulink / Simscape Multibody, OpenModelica, SIMPACK, ANSA, NASTRAN, ABAQUS &middot; model order reduction &middot; measurement-validated correlation &middot; hybrid FE-SEA</div>
+    <div class="row"><b>Predictive optimal control</b><span class="dot">&middot;</span>Model predictive control in CasADi / IPOPT &middot; control Lyapunov barrier functions for safety guarantees &middot; hierarchical and economic MPC &middot; moving-horizon estimation &middot; direct collocation and multiple shooting &middot; differentiable neural surrogates (RNN, partially connected RNN, PINN) inside the optimiser</div>
+    <div class="row"><b>Machine learning for physical systems</b><span class="dot">&middot;</span>Physics-informed neural networks &middot; deep reinforcement learning (DDPG, PPO, model-based actor-critic) &middot; MPC distillation refined with GRPO and DAPO &middot; imitation learning &middot; spiking networks &middot; surrogate models for design optimisation &middot; PyTorch, TensorFlow</div>
+    <div class="row"><b>Data engineering &amp; DevOps</b><span class="dot">&middot;</span>PySpark, Spark MLlib, Spark Structured Streaming, Kafka, PostgreSQL &middot; Azure DevOps CI/CD for automated scenario validation &middot; FastAPI services &middot; ROS2, MQTT &middot; Python, MATLAB, Stateflow</div>
+  </section>
 
-<!-- ==================================================== 3. CORE COMPETENCIES -->
-<section>
-  <h2>Core Competencies</h2>
-  <div class="comp"><b>Agentic AI &amp; LLM systems</b><span class="dot">·</span>LangGraph · LangChain · DSPy · Model Context Protocol (MCP) · ReAct and multi-agent orchestration · policy-driven routing · tool and skill registries · human-in-the-loop approval gates · checkpointed multi-turn state · reflection and self-correction · LLM-as-judge evaluation · RAG over engineering knowledge · cost budgeting</div>
-  <div class="comp"><b>Optimal &amp; predictive control</b><span class="dot">·</span>MPC · NMPC · hierarchical MPC · data-driven and learned-model MPC · control Lyapunov–barrier MPC (CLBF-MPC) · moving-horizon estimation · direct multiple shooting · CasADi + IPOPT · qpOASES · horizon preprocessing · trajectory planning and tracking</div>
-  <div class="comp"><b>Machine learning for physical systems</b><span class="dot">·</span>physics-informed neural networks · deep reinforcement learning (actor–critic, model-based) · GRPO and DAPO · RNN / GRU / physics-constrained-RNN surrogates · workload and regime classification · Kalman filtering · model order reduction</div>
-  <div class="comp"><b>Simulation &amp; CAE</b><span class="dot">·</span>MATLAB · Simulink · Simscape · OpenModelica · SIMPACK · ANSA · NASTRAN · ABAQUS · multibody dynamics · NVH and test correlation · 0-D transient thermal · 1-D battery-electric powertrain and heat pump · closed-loop plant simulation</div>
-  <div class="comp"><b>Engineering domains</b><span class="dot">·</span>vehicle dynamics · driveline and transmission NVH · gear-mesh dynamics · ADAS and adaptive cruise control · refrigerated-transport thermal management · energy-optimal speed planning · process control · data-centre cooling</div>
-  <div class="comp"><b>Software &amp; platform</b><span class="dot">·</span>Python · MATLAB · FastAPI · React / TypeScript · PostgreSQL · SQLite · Neo4j / Memgraph · ChromaDB · Azure OpenAI · Docker · GitHub Actions · Azure DevOps · Grafana</div>
-</section>
+  <section>
+    <h2>Agentic AI systems <span class="qual">independent R&amp;D &middot; live demos and architecture at <a href="https://saxenam06.github.io">saxenam06.github.io</a></span></h2>
 
-<!-- ==================================================== 4. INDEPENDENT WORK -->
-<section>
-  <h2>Selected Independent Work <span class="qual">agentic systems for engineering</span></h2>
-
-  <!-- ---------------------------------------------------------- agentic CAE -->
-  <article class="entry tall">
-    <div class="entry-head">
-      <div class="entry-title">Agentic CAE over a live MATLAB/Simscape estate</div>
-      <div class="dates">147 · 84 · 40 commits</div>
-    </div>
-    <p class="strap">Agents are handed a Simulink/Simscape repository and made to earn their knowledge from it.</p>
-    <ul>
-      <li><b>Deterministic extraction</b> — a read-only MATLAB pass transcribes the model's wiring and runs its own configurator once per choice to record the configuration axes and named cases it produces; a Python builder derives which parameters are live from connectivity and emits a typed graph of levers, couplings and observables. No LLM is involved, and the graph carries identities and meaning only — values are read from the live model at query time.</li>
-      <li><b>Investigation agent</b> — answers natural-language engineering questions with budgeted simulation campaigns. Each reasoning step is a bounded retrieve → reason → emit episode wrapped by a deterministic spine of gates, success floors and critics: the LLM proposes, the harness disposes. Geometry-grounded diagnosis reads the physical trajectory rather than lagging signals, so it root-causes a failed conveyor transfer, fixes both belts, re-diagnoses and sizes the actuator torque.</li>
-      <li><b>Conversational agent</b> — holds no model in context; investigates only through an MCP fact surface, threads several goals across turns, and pauses mid-turn to ask a question or get plan approval. Swapping the simulation estate is an MCP change, not an agent change.</li>
-      <li><b>Evidence enforced in code</b> — the estate is reachable only through one MCP surface that returns raw channels and a run status, with no verdict, threshold or fix in any output, and the agent never writes MATLAB. Every applied override is read back from the live model, where a mismatch fails the run; the agent may not finish a turn on a run it has not recorded a finding against.</li>
-    </ul>
-    <p class="stack"><b>Cockpit</b> React over a thin FastAPI transport — chat, live activity feed, run panel, per-run simulation video, measured charts, show-your-work equations<br><b>Stack</b> Python · LangGraph · LangChain · MCP · MATLAB / Simulink / Simscape · FastAPI · React / TypeScript</p>
-    <p class="link"><a href="https://saxenam06.github.io/#agentic-cae">saxenam06.github.io/#agentic-cae</a><span class="div">·</span><a href="https://github.com/saxenam06/cae-engineer">github.com/saxenam06/cae-engineer</a><span class="div">·</span><a href="https://github.com/saxenam06/cae-matlab">/cae-matlab</a><span class="div">·</span><a href="https://github.com/saxenam06/cae-engineer-ui">/cae-engineer-ui</a></p>
-  </article>
-
-  <!-- ----------------------------------------------- agentic process control -->
-  <article class="entry tall">
-    <div class="entry-head">
-      <div class="entry-title">Process Control Copilot for a live chemical plant</div>
-      <div class="dates">98 commits · ~9.2k LOC</div>
-    </div>
-    <ul>
-      <li>A two-tank CSTR-in-series running continuously in the cloud: a daemon integrates the ODE, applies controller actions and surfaces noisy sensors at 1× real time, so operator and agent both get realistic seconds to think between samples. PID and three CLBF-MPC variants (nonlinear, RNN, partially connected RNN) share one controller package with the offline analysis playground.</li>
-      <li><b>Information-asymmetry contract</b> — the agent must not learn which fault is running, enforced at three layers: port level (the agent app never registers the scenario routes), API allow-lists (ground-truth columns and scenario events stripped), and schema level (two separate SQLite historians; the agent-side file lacks the leaky columns, so even file access reveals nothing).</li>
-      <li>A 20-scenario fault library — process disturbances, equipment faults, sensor faults, aging — triggered from the operator tab. The agent may only <em>recommend</em> a controller switch; nothing changes until a human approves, by long-lived token or per-decision password.</li>
-      <li>React + TypeScript console: operator tab with truth-versus-sensor charts, cost, a safety-violation trace and phase-plane contour plots (Lyapunov region, unsafe ellipse, live trajectory); agent tab restricted to sensor-only plots, chat and an approval card. Containerised through GitHub Actions, deployed to a cloud pod.</li>
-    </ul>
-    <p class="stack"><b>Stack</b> Python · FastAPI · SQLite · React / TypeScript / Vite · Docker · GitHub Actions</p>
-    <p class="link"><a href="https://saxenam06.github.io/#agentic-process-control">saxenam06.github.io/#agentic-process-control</a><span class="div">·</span><a href="https://github.com/saxenam06/cstr">github.com/saxenam06/cstr</a></p>
-  </article>
-
-  <!-- ----------------------------------------------------------- gpu thermal -->
-  <article class="entry tall">
-    <div class="entry-head">
-      <div class="entry-title">Benchmarking thermal control strategies for high-density AI racks</div>
-      <div class="dates">MPC · RL · GRPO / DAPO</div>
-    </div>
-    <ul>
-      <li>One plant, six controllers, one scenario set. Thermal plant for a GPU rack in Python: sensor simulation with Kalman filtering, workload-intensity classification with power prediction, fan / pump / valve actuation, thread-separated control and telemetry loops feeding Grafana. Compared PID, deep RL, MPC, spiking-network-based MPC, and MPC-guided GRPO and DAPO against identical scenarios and metrics.</li>
-      <li>Benchmark report, Scenario 1 (gradual ramp): MPC used <span class="num">0.16 W·h</span> of actuator energy against <span class="num">2.45–6 W·h</span> for the alternatives, but at <span class="num">1.35 ms</span> inference latency against <span class="num">0.001 ms</span> for GRPO and DAPO; GRPO held <span class="num">2 °C</span> steady-state error. Settling, response time and overshoot were not measured for MPC and are reported as such, not filled in with the telemetry initialisation constant.</li>
-      <li><b>superAgentic</b> — a single-orchestrator ReAct agent over a 19-tool MCP digital-twin server. The agent writes its own SQL, Python and Cypher; the tools only execute, with no LLM inside them. Session artifacts pass between tools by path, so follow-up questions reuse prior work instead of reloading it, and insights are written back to a knowledge graph.</li>
-    </ul>
-    <p class="stack"><b>Stack</b> Python · LangGraph · MCP · Neo4j / Cypher · Grafana · NumPy / SciPy</p>
-    <p class="link"><a href="https://saxenam06.github.io/#gpu-thermal">saxenam06.github.io/#gpu-thermal</a></p>
-  </article>
-
-  <!-- -------------------------------------------------------- agentic energy -->
-  <article class="entry">
-    <div class="entry-head">
-      <div class="entry-title">Agentic energy intelligence for electric fleets</div>
-      <div class="dates">interaction prototype</div>
-    </div>
-    <ul>
-      <li>Operator console concept in which a fleet manager asks an energy question in plain language and watches the agent gather signals, reason over route and thermal state, then commit to a recommendation — every intermediate step legible rather than hidden behind a spinner. Self-contained HTML/CSS/JS prototype on entirely synthetic vehicles, routes and figures; the interaction pattern and its timing are the deliverable.</li>
-    </ul>
-    <p class="link"><a href="https://saxenam06.github.io/#agentic-energy">saxenam06.github.io/#agentic-energy</a></p>
-  </article>
-
-  <!-- ------------------------------------------------------------------ PINN -->
-  <!-- ----------------------------------------------------------------- EEOTC -->
-  <article class="entry">
-    <div class="entry-head">
-      <div class="entry-title">Energy-efficient train trajectory optimisation</div>
-      <div class="dates">direct multiple shooting</div>
-    </div>
-    <ul>
-      <li>Worked through an open-source direct-multiple-shooting formulation for train trajectory optimisation: reproduced the published simulations, then ran scenario studies of the journey-time against traction-energy trade-off under gradient, speed restrictions and traction/braking limits.</li>
-    </ul>
-    <p class="link"><a href="https://github.com/saxenam06">github.com/saxenam06</a></p>
-  </article>
-
-  <!-- ------------------------------------------------------- traffic pipeline -->
-  <article class="entry">
-    <div class="entry-head">
-      <div class="entry-title">Microscopic traffic scenario pipeline</div>
-      <div class="dates">MATLAB</div>
-    </div>
-    <ul>
-      <li>Closed-loop microscopic traffic simulation in MATLAB — car-following driver models and junction/signal controllers over a road-network graph — generating surrounding-traffic scenarios for speed-planning and cruise-control experiments instead of hand-authored waypoint traces.</li>
-    </ul>
-    <p class="link"><a href="https://github.com/saxenam06">github.com/saxenam06</a></p>
-  </article>
-
-  <!-- ------------------------------------------------------------ NMPC/CasADi -->
-  <article class="entry">
-    <div class="entry-head">
-      <div class="entry-title">Integrated planning and control for lane tracking with moving-obstacle avoidance</div>
-      <div class="dates">NMPC · CasADi</div>
-    </div>
-    <ul>
-      <li>Nonlinear MPC in CasADi that fuses moving-obstacle states into the ego vehicle's dynamic model, tracking lane waypoints to a goal while avoiding road boundaries and moving traffic on a structured highway.</li>
-      <li>Rollover safety entered the formulation directly: vertical load on each wheel evaluated from lateral and longitudinal weight transfer, constrained against wheel lift-off; closed-loop runs respected every state and control constraint.</li>
-    </ul>
-    <p class="link"><a href="https://github.com/saxenam06">github.com/saxenam06</a></p>
-  </article>
-
-  <p class="hobby"><span class="tag">Hobby</span><b>asammdf agent</b> — six-node LangGraph state machine turning a natural-language measurement-data task into Windows GUI automation: ChromaDB-indexed knowledge base, failure learnings attached to the pattern that caused them, human verification, reusable verified skills. <a href="https://github.com/saxenam06">github.com/saxenam06</a></p>
-</section>
-
-<!-- =========================================================== 5. EMPLOYMENT -->
-<section>
-  <h2>Employment</h2>
-
-  <!-- -------------------------------------------------------------------- ZF -->
-  <div class="employer">
-    <div class="employer-head">
-      <div class="employer-name">ZF TCI</div>
-      <div class="employer-meta">Hyderabad, India</div>
-    </div>
-
-    <div class="post tall">
-      <div class="post-head">
-        <div class="role">Technical Lead — Vehicle Efficiency &amp; Control (AI CoC)</div>
-        <div class="dates">Jun 2022 – present</div>
-      </div>
-
-      <div class="project">
-        <div class="project-name"><span class="kicker">AI</span>Problem management — multi-agent LLM orchestration</div>
-        <ul>
-          <li>End-to-end multi-agent LLM orchestration with human-in-the-loop review, so engineers assemble high-quality troubleshooting tickets in materially less time: the system pre-answers the follow-up questions instead of generating another round of them, cutting back-and-forth cycles before investigation can start.</li>
-          <li><b>Three-layer hybrid architecture</b> — an outer ReAct agent for open-ended intent (validation, search, browsing) over an inner deterministic LangGraph state machine that guarantees the ticket-creation workflow, plus a session-memory layer for cross-session personalisation. Agent-level adaptability where the input is unpredictable; pipeline-level invariants where the operation is high-stakes.</li>
-          <li><b>Deterministic pipeline with adaptive enhancements</b> — a 10-node state machine routing conditionally across 8 stages, bounded retry with reflective diagnosis over 3 deterministic failure patterns, gates (context, search fingerprint, extraction significance) that skip redundant stages, and parallel fan-out for historical search and synthesis: <span class="num">~30–40%</span> lower latency.</li>
-          <li><b>Evidence-based domain model with quality verification</b> — Pydantic-typed fields carrying per-field evidence, an explicit question lifecycle (<code>UNANSWERED → PARTIALLY_ANSWERED → ANSWERED/CONFLICTED</code>), source-aware merge under a field-ownership policy (user / ALM / historical / synthesised) across 15+ structured fields, and a verifier quality-gate on draft consistency before it reaches review.</li>
-          <li><b>Hybrid retrieval with statistical consensus</b> — RRF fusion similarity search over Memgraph/Neo4j, recommendations gated on minimum agreement count and dominant score ratio, search fingerprinting against redundant queries, and episodic memory that pre-fills known fields for returning users.</li>
-          <li><b>Expertise-adapted extraction</b> — DSPy-compiled extraction on the first turn, LLM normalisation with wider field capture thereafter, and a questioner that varies depth by user expertise: fewer questions of experts, more guidance for newcomers.</li>
-          <li><b>Resilient external integration</b> — enterprise ALM APIs through a ReAct agent with strategy selection (retrieve-first / validate-first / validate-only), graceful degradation to user-sourced fields when a backend is unavailable, clarification retry bounded at 2 with reflection-based failure diagnosis, and tool preconditions that rule out bad call sequences without hardcoding them.</li>
-          <li><b>Human-in-the-loop approval with cross-layer state continuity</b> — a structured review gate with approve / reject / override paths, checkpointer-backed persistence across turns, an outer-agent relay for seamless multi-turn interaction, and episode recording that feeds pattern consolidation.</li>
-        </ul>
-        <p class="stack"><b>Stack</b> Python · LangGraph · LangChain · DSPy · Pydantic · Azure OpenAI · Memgraph / Neo4j · PostgreSQL · MCP</p>
-      </div>
-
-      <div class="project">
-        <div class="project-name"><span class="kicker">TEMPO</span>Thermal energy management for refrigerated electric trailers</div>
-        <ul>
-          <li>Built the physics: a 0-D transient thermal model of the refrigerated box plus 1-D models of the battery-electric powertrain and heat pump, in OpenModelica and Simulink.</li>
-          <li>Ran offline optimisation in Python with CasADi to establish the energy floor achievable over drive and delivery cycles, then distilled two predictive rule-based cooling algorithms from the optimal solutions — both patented.</li>
-          <li>Implemented the online controller as a hierarchical MPC in Simulink: a target-generation layer above the tracking controller, with horizon preprocessing to keep it solvable in real time.</li>
-          <li>Automated the scenario matrix in Azure DevOps, so every controller change was re-evaluated across all scenarios, not only the case that motivated it.</li>
-        </ul>
-      </div>
-
-      <div class="project">
-        <div class="project-name"><span class="kicker">Green ACC</span>Energy-efficient adaptive cruise control</div>
-        <ul>
-          <li>Energy-optimal speed planning that folds road topography and traffic data into the prediction horizon, formulated as MPC in CasADi. Measured <b>8% energy reduction in real-world test</b>.</li>
-          <li>Patented a computationally efficient energy-based horizon sweep for the trajectory planning, so the optimisation fits the real-time budget without discarding the topography preview. Verified through Azure DevOps pipelines and MATLAB unit testing over the controller code.</li>
-        </ul>
-      </div>
-
-      <div class="project">
-        <div class="project-name"><span class="kicker">PINN</span>Physics-informed models for vehicle motion control</div>
-        <ul>
-          <li>Trained a physics-informed neural network for vehicle-dynamics state prediction and benchmarked it against feedforward and GRU baselines on identical data and an identical training budget: it matched GRU accuracy at up to <span class="num">7×</span> lower training time, and improved on the feedforward networks without increasing training time.</li>
-          <li>The comparison is the result — it locates where a physics residual buys data efficiency and where it does not, which decides whether a learned model is worth putting inside a prediction horizon at all.</li>
-        </ul>
-        <p class="stack"><b>Stack</b> PyTorch · single-track vehicle model · Pacejka tire model · CasADi</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- -------------------------------------------------------------- Mercedes -->
-  <div class="employer">
-    <div class="employer-head">
-      <div class="employer-name">Mercedes-Benz Research &amp; Development India</div>
-      <div class="employer-meta">Bangalore, India</div>
-    </div>
-
-    <div class="post">
-      <div class="post-head">
-        <div class="role">Domain Expert — Vehicle Function &amp; Powertrain</div>
-        <div class="dates">Aug 2018 – May 2022</div>
-      </div>
+    <div class="entry">
+      <div class="entry-head"><div class="entry-title">Agentic CAE Engineer over a live MATLAB/Simscape estate</div></div>
       <ul>
-        <li>Fully connected neural network trained by deep reinforcement learning for safe, efficient and comfortable longitudinal control, evaluated against an MPC baseline.</li>
-        <li>Model-based actor–critic deep RL for trajectory tracking; the actor's steering action compared against an MPC benchmark solved with CasADi and IPOPT.</li>
-        <li>Online planetary-gear mode selection — engine, electric and regenerative — balancing efficiency against performance across the drive cycle.</li>
+        <li>A deterministic pipeline ingests a MATLAB/Simscape repository and builds a typed knowledge graph of its test cases, variants, configuration axes, parameters and observables. No model changes or annotations are required.</li>
+        <li>Given an engineering objective in natural language, the agent identifies the relevant configurations, determines the parameter values that meet the objective, and executes the studies on live MATLAB sessions. <span class="num">37</span> MCP tools reach the graph, the sessions and post-processing; sessions stay compiled and are reused across studies through Fast Restart. Nothing runs unsigned.</li>
+      </ul>
+      <p class="stack"><b>Stack</b> Python 3.11 &middot; LangGraph &middot; LangChain &middot; MCP &middot; MATLAB R2026a / Simulink / Simscape Multibody &middot; MATLAB Engine for Python &middot; FastAPI &middot; React</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><div class="entry-title">Process Control Copilot for a live chemical plant</div></div>
+      <ul>
+        <li>A two-tank CSTR runs in real time in a cloud pod and publishes noisy sensor measurements at a fixed control interval. The agent diagnoses drift toward operating limits, ranks the faults most consistent with the observed behaviour, and presents the evidence behind each diagnosis.</li>
+        <li>Five controllers are evaluated by closed-loop rollout from the current plant state: a PID baseline and four MPCs carrying <b>control Lyapunov barrier function</b> constraints, over first-principles models or differentiable RNN and partially connected RNN surrogates embedded in CasADi. One optimises an economic objective alongside safety.</li>
+        <li>Recommendations carry supporting evidence and require operator approval. Ground truth and fault injection sit behind a separate credentialed service, so diagnoses must be inferred from observable behaviour.</li>
+      </ul>
+      <p class="stack"><b>Stack</b> Python &middot; FastAPI &middot; CasADi / IPOPT &middot; TensorFlow &middot; InfluxDB &middot; cloud pod deployment</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><div class="entry-title">Agentic Energy Copilot for electric fleets</div></div>
+      <ul>
+        <li>Turns a vehicle requirement stated in words into the study that answers it &mdash; a feasibility run checked against its limits, a parameter sweep, a comparative investigation or a constrained optimisation &mdash; and identifies the operating conditions it must satisfy: route, ambient temperature, payload and starting state of charge.</li>
+        <li>The study is composed as an editable plan of parameters and typed constraints (monitored signal, comparator, threshold), signed off before execution, then run against a vehicle thermal and energy model. KPIs return with engineering units, traced to the approved request by run provenance and request hashing.</li>
       </ul>
     </div>
 
-    <div class="post">
-      <div class="post-head">
-        <div class="role">Senior CAE Analyst / CAE Analyst — Vehicle Dynamics &amp; Driveline NVH</div>
-        <div class="dates">Aug 2011 – Jul 2018</div>
-      </div>
+    <div class="entry">
+      <div class="entry-head"><div class="entry-title">Agentic GUI automation for engineering tools</div></div>
       <ul>
-        <li>Model order reduction with high-fidelity multibody models of vehicle, transmission and driveline for NVH prediction and test correlation, in SIMPACK, ANSA, NASTRAN and ABAQUS.</li>
-        <li>Driveline torsional vibration isolation, and electric transmission whine — from source identification through to design change.</li>
-        <li>Linearised frequency-domain model of a time-varying nonlinear hypoid gear mesh, replacing repeated transient runs and making NVH optimisation fast enough to use inside a design loop.</li>
+        <li>A seven-node LangGraph state machine drives asammdf from natural language through a fourteen-tool desktop MCP server &mdash; for measurement-file conversion, batch export and log correlation in an application with no programmatic interface.</li>
+        <li>Procedures are retrieved from a vector store built offline from the application&rsquo;s own documentation. At each step the agent reads the live window and resolves a named control to a coordinate, so a moved control is found again instead of clicked blind. A failed run attaches its error to the procedure that caused it and decays that procedure&rsquo;s trust score; an operator-verified run is stored as a reusable parameterised skill.</li>
+      </ul>
+      <p class="stack"><b>Stack</b> Python &middot; LangGraph &middot; MCP &middot; ChromaDB &middot; sentence-transformers &middot; Pydantic schemas &middot; Windows UI automation</p>
+    </div>
+
+    <div class="entry tall">
+      <div class="entry-head"><div class="entry-title">Also built</div></div>
+      <ul>
+        <li><b>Benchmarking physics-based and AI-based controllers on a GPU rack.</b> Six controllers on one liquid-cooled GPU rack &mdash; PID, PPO, MPC, an adaptive MPC whose horizon a spiking network extends, and two neural policies distilled from MPC and refined with <b>GRPO</b> and <b>DAPO</b> &mdash; over three scenarios. MPC held temperature on <span class="num">0.16 Wh</span> of actuator energy on a gradual ramp against <span class="num">2.45&ndash;6 Wh</span>; under cooling failure its model mismatch cost <span class="num">23&nbsp;&deg;C</span> of steady-state error where the learned policies held <span class="num">4.2</span> and <span class="num">5.3&nbsp;&deg;C</span> at <span class="num">0.001 ms</span> per step against the MPC&rsquo;s <span class="num">1.3 ms</span> solve.</li>
+        <li><b>Agentic analytics over a thermal digital twin.</b> One orchestrating ReAct agent over a <span class="num">19</span>-tool MCP server that only executes: the agent writes its own SQL, Python and Cypher, configures and runs the twin, computes metrics, and writes each investigation&rsquo;s findings back into a Neo4j knowledge graph the next one reads.</li>
+        <li><b>Traffic prediction pipeline for predictive control.</b> Spark MLlib trains twenty-four hourly regression models over historical counts; Kafka and Spark Structured Streaming score live records through the same feature encodings into a table predictive planners query directly.</li>
+        <li><b>Integrated planning and control, NMPC.</b> Lane tracking with moving-obstacle avoidance solved as one nonlinear program in CasADi, with per-wheel load transfer in the formulation so rollover enters as an explicit constraint.</li>
+        <li><b>Energy-efficient train trajectory optimisation.</b> Direct collocation in Yop/CasADi under gradient, speed and traction limits against a fixed journey time; modelling powertrain and battery losses inside the optimiser rather than only in the plant cut energy by <span class="num">11%</span> on the same schedule.</li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================================================== 6. PATENTS -->
-<section>
-  <h2>Patents <span class="qual">ZF · all published</span></h2>
-  <div class="rows">
-    <div class="row">
-      <div class="row-main"><span class="patent-title">Computationally efficient &amp; Energy Optimal Trajectory Planning: Green ACC 1.0 Concept 3f Energy based Horizon Sweep</span></div>
-      <div class="row-meta">2023</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="patent-title">Energy Efficient Thermal Management of Refrigerated Trailers using Model Predictive Temperature based Search Method</span></div>
-      <div class="row-meta">2024</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><span class="patent-title">Energy Efficient Thermal Management of Refrigerated Trailers using Model Predictive Greedy Rule based Cooling Power Allocation Method</span></div>
-      <div class="row-meta">2024</div>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>Employment</h2>
 
-<!-- ========================================================== 7. CONFERENCES -->
-<section>
-  <h2>Conference Presentations</h2>
-  <div class="rows">
-    <div class="row">
-      <div class="row-main"><b>Green ACC — energy-efficient adaptive cruise control</b></div>
-      <div class="row-meta">ZF TCI conference · 2023</div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Technical Lead &mdash; Vehicle Efficiency &amp; Motion Control, AI CoC</div>
+        <div class="dates">Jun 2022 &mdash; Present</div>
+      </div>
+      <div class="org"><b>ZF Technology Center India</b>, Hyderabad</div>
+      <ul>
+        <li><b>Energy-efficient adaptive cruise control.</b> Energy-optimal trajectory planning by MPC in CasADi, leveraging road topography and traffic states from map data and V2I &mdash; <span class="num">8%</span> energy saving in real-world vehicle tests. Cut solver cost by replacing FORCESPRO with CasADi to train the policy by imitation learning.</li>
+        <li><b>Predictive thermal energy management of a refrigerated e-trailer.</b> 0-D transient thermal model with 1-D battery, powertrain and heat-pump models in OpenModelica and Simulink; offline optimisation in CasADi; an online hierarchical MPC framework with target generation and horizon preprocessing, closed-loop against the driveline plant. Two patented rule-based algorithms were derived from the offline optimisation.</li>
+        <li>Azure DevOps CI/CD pipelines and MATLAB unit testing for automated scenario runs across optimisation-based and rule-based controllers, and for parameter selection balancing journey time against energy.</li>
+        <li>Applied clustering and retrieval-augmented generation with LLMs to triage safety-critical Electric Drive Platform tickets, and LLM-backed ROS nodes for system-log analysis.</li>
+      </ul>
     </div>
-    <div class="row">
-      <div class="row-main"><b>Deep reinforcement learning local planner</b></div>
-      <div class="row-meta">ZF Data &amp; AI conference · 2023</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><b>Bearing failure detection through NVH</b></div>
-      <div class="row-meta">Daimler NVH conference · 2019</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><b>Multibody simulation of rear-axle whine</b></div>
-      <div class="row-meta">SIMULIA conference · 2018</div>
-    </div>
-  </div>
-</section>
 
-<!-- ============================================================== 8. COURSES -->
-<section>
-  <h2>Courses</h2>
-  <div class="rows">
-    <div class="row">
-      <div class="row-main"><b>Automated and Connected Driving</b></div>
-      <div class="row-meta">RWTH Aachen University</div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Domain Expert &mdash; Vehicle Function &amp; Powertrain</div>
+        <div class="dates">Aug 2018 &mdash; May 2022</div>
+      </div>
+      <div class="org"><b>Mercedes-Benz Research &amp; Development India</b>, Bangalore</div>
+      <ul>
+        <li>Data-driven MPC framework for vehicle trajectory tracking under rollover and collision-safety constraints, with a <b>physics-informed neural network</b> estimating tire coefficients online for control accuracy.</li>
+        <li>Deep reinforcement learning for longitudinal and path-tracking control (DDPG, model-based actor-critic), with the learned policy validated against MPC on time-to-collision, headway, jerk and steering action.</li>
+        <li>Technically led the electric transmission and driveline NVH team of eight, on transmission whine and driveline torsional vibration isolation.</li>
+      </ul>
     </div>
-    <div class="row">
-      <div class="row-main"><b>MLOps with Microsoft Azure</b></div>
-      <div class="row-meta">Udacity</div>
-    </div>
-  </div>
-</section>
 
-<!-- ============================================================ 9. EDUCATION -->
-<section>
-  <h2>Education</h2>
-  <div class="rows">
-    <div class="row">
-      <div class="row-main"><b>M.Sc.</b> — Technische Universität Berlin, Germany<span class="sub">DAAD scholarship · Thesis: model order reduction for dynamic analysis of a car axle</span></div>
-      <div class="row-meta">Sep 2010 – May 2011</div>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Senior CAE Analyst &mdash; Electric Transmission NVH</div>
+        <div class="dates">Aug 2015 &mdash; Jul 2018</div>
+      </div>
+      <div class="org"><b>Mercedes-Benz Research &amp; Development India</b>, Bangalore</div>
+      <ul>
+        <li>High-fidelity multibody models of vehicle, transmission and driveline for structural dynamics, NVH and vehicle dynamics in SIMPACK, with model order reduction for flexible multibody analysis and test correlation.</li>
+        <li>Linearised frequency-domain model of a time-varying nonlinear hypoid gear mesh, for fast NVH optimisation of electric vehicle transmissions.</li>
+        <li>Online planetary gear mode selection (engine / electric / regenerative) balancing energy efficiency against performance.</li>
+      </ul>
     </div>
-    <div class="row">
-      <div class="row-main"><b>M.Tech, Machine Design</b> — Indian Institute of Technology Bombay<span class="sub">CPI 9.40</span></div>
-      <div class="row-meta">2008 – 2011</div>
-    </div>
-    <div class="row">
-      <div class="row-main"><b>B.Tech, Manufacturing Technology</b> — JSS Academy of Technical Education<span class="sub">70.14%</span></div>
-      <div class="row-meta">2004 – 2008</div>
-    </div>
-  </div>
-</section>
 
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">CAE Analyst &mdash; Vehicle Body &amp; Driveline NVH</div>
+        <div class="dates">Aug 2011 &mdash; Jul 2015</div>
+      </div>
+      <div class="org"><b>Mercedes-Benz Research &amp; Development India</b>, Bangalore</div>
+      <ul>
+        <li>Simulation method for wiper squeal and chatter, validated against test on system modes and contact-pressure distribution; medium-to-high frequency cabin noise from engine and road excitation using hybrid FE-SEA.</li>
+        <li>Multibody dynamics and FE simulation for NVH optimisation of drivelines and planetary gear systems in SIMPACK, ANSA, NASTRAN and ABAQUS.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Patents &amp; conferences</h2>
+    <div class="two">
+      <div class="mini"><b>Patents.</b> Computationally efficient and energy-optimal trajectory planning &mdash; Green ACC energy-based horizon sweep <span class="yr">2023</span>. Energy-efficient thermal management of refrigerated trailers, model-predictive temperature search <span class="yr">2024</span>, and model-predictive greedy rule-based cooling power allocation <span class="yr">2024</span>.</div>
+      <div class="mini"><b>Conferences.</b> ZF TCI &mdash; Green ACC, energy-efficient cruise control <span class="yr">2023</span>. ZF Data &amp; AI &mdash; deep-RL local planner for highway driving <span class="yr">2023</span>. Daimler NVH &mdash; bearing failure in planetary gearbox <span class="yr">2019</span>. SIMULIA Multibody &mdash; rear axle whine simulation in SIMPACK <span class="yr">2018</span>.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="two">
+      <div class="mini"><b>M.Sc. thesis, Technische Universit&auml;t Berlin</b> <span class="yr">2010&ndash;2011</span><br>DAAD scholarship. Model order reduction methods for dynamic analysis of a car axle.</div>
+      <div class="mini"><b>M.Tech, Indian Institute of Technology Bombay</b> <span class="yr">2008&ndash;2011</span><br>Machine Design, CPI 9.40. Research assistant, Vibration &amp; Acoustics Lab.</div>
+      <div class="mini"><b>B.Tech, JSS Academy of Technical Education</b> <span class="yr">2004&ndash;2008</span><br>Manufacturing Technology.</div>
+      <div class="mini"><b>Courses.</b> Automated and Connected Driving Challenges, RWTH Aachen. Machine Learning Operations Engineer with Microsoft Azure, Udacity.</div>
+    </div>
+  </section>
 
 </div>
 </body>
