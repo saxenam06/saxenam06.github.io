@@ -445,7 +445,7 @@ code{
 <header class="masthead">
   <h1 class="name">Manasvi Saxena</h1>
   <p class="headline">AI Engineer — Agentic Systems for Physics &amp; Engineering Simulation</p>
-  <p class="subhead">15 years in vehicle dynamics, NVH, thermal and optimal control — now building LLM agents that drive real solvers end to end.</p>
+  <p class="subhead">15 years in vehicle dynamics, NVH, thermal and optimal control — now building LLM agents that plan and run that work on real solvers, gated on an engineer's approval.</p>
   <p class="contact">
     <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a><span class="sep">·</span><span>+91 96116 34159</span><span class="sep">·</span><a href="https://github.com/saxenam06">github.com/saxenam06</a><span class="sep">·</span><a href="https://saxenam06.github.io">saxenam06.github.io</a><span class="sep">·</span><a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/">linkedin.com/in/manasvi-saxena</a><br>
     <span class="loc">Bangalore, India · Open to relocation (Singapore / UK / EU)</span>
@@ -457,7 +457,7 @@ code{
 <section>
   <h2>Summary</h2>
   <p class="summary">
-    AI engineer with 15 years in vehicle dynamics, NVH, thermal systems and optimal control, now building <strong>LLM agent systems that drive real solvers</strong> — MATLAB/Simscape, OpenModelica, CasADi — end to end. I build the whole loop: the physics model, the controller, the agent orchestration around it, and the evaluation harness that decides whether the agent was right. Independent work covers agentic CAE over a live Simulink estate, an agentic operator console fronting a CLBF-MPC plant, and a benchmark of learned against model-predictive thermal control. At ZF I lead predictive energy and thermal control for commercial vehicles: three published patents, MPC through production toolchains, and a multi-agent problem-management system in LangGraph.
+    AI engineer with 15 years in vehicle dynamics, NVH, thermal systems and optimal control, now building <strong>LLM agent systems that drive real solvers</strong> — MATLAB/Simscape, OpenModelica, CasADi — end to end. I build the whole loop: the physics model, the controller, and the agent orchestration around it. Independent work covers agentic CAE over a live Simulink estate, a process-control copilot that diagnoses a running plant and switches its controller, and a benchmark of learned against model-predictive thermal control. At ZF I lead predictive energy and thermal control for commercial vehicles: three published patents, MPC through production toolchains, and a multi-agent problem-management system in LangGraph.
   </p>
 </section>
 
@@ -496,11 +496,11 @@ code{
   <!-- ----------------------------------------------- agentic process control -->
   <article class="entry tall">
     <div class="entry-head">
-      <div class="entry-title">Agentic operator console for a CLBF-MPC plant</div>
+      <div class="entry-title">Process Control Copilot for a live chemical plant</div>
       <div class="dates">98 commits · ~9.2k LOC</div>
     </div>
     <ul>
-      <li>A two-tank CSTR-in-series running continuously in the cloud: a daemon integrates the ODE, applies controller actions and surfaces noisy sensors at 1× real time, so operator and agent both get realistic seconds to think between samples. PID and three CLBF-MPC variants (nonlinear, RNN, physics-constrained RNN) share one controller package with the offline analysis playground.</li>
+      <li>A two-tank CSTR-in-series running continuously in the cloud: a daemon integrates the ODE, applies controller actions and surfaces noisy sensors at 1× real time, so operator and agent both get realistic seconds to think between samples. PID and three CLBF-MPC variants (nonlinear, RNN, partially connected RNN) share one controller package with the offline analysis playground.</li>
       <li><b>Information-asymmetry contract</b> — the agent must not learn which fault is running, enforced at three layers: port level (the agent app never registers the scenario routes), API allow-lists (ground-truth columns and scenario events stripped), and schema level (two separate SQLite historians; the agent-side file lacks the leaky columns, so even file access reveals nothing).</li>
       <li>A 20-scenario fault library — process disturbances, equipment faults, sensor faults, aging — triggered from the operator tab. The agent may only <em>recommend</em> a controller switch; nothing changes until a human approves, by long-lived token or per-decision password.</li>
       <li>React + TypeScript console: operator tab with truth-versus-sensor charts, cost, a safety-violation trace and phase-plane contour plots (Lyapunov region, unsafe ellipse, live trajectory); agent tab restricted to sensor-only plots, chat and an approval card. Containerised through GitHub Actions, deployed to a cloud pod.</li>
