@@ -268,10 +268,28 @@ strong,b{font-weight:600;color:var(--ink)}
 }
 
 .section p{
-  max-width:68ch;
+  max-width:none;
   color:var(--ink-2);
 }
 .section p + p{margin-top:15px}
+
+/* ---------- justified prose ---------- */
+/* Hyphenation is not optional alongside justification: with nothing to break on, the
+   browser stretches the word spaces instead and the paragraph opens rivers of white
+   down its middle. It matters more now that the text runs the full column width.
+   `lang="en"` on <html> is what lets it hyphenate at all. */
+.section p,
+.proj p,
+.proj .proj-lede,
+.build p{
+  text-align:justify;
+  -webkit-hyphens:auto;
+  hyphens:auto;
+  hyphenate-limit-chars:8 4 3;   /* leave words under 8 letters whole */
+}
+/* the mono credit lines and the chip rows are not prose */
+.build .build-meta,
+.proj .chips{text-align:left;-webkit-hyphens:none;hyphens:none}
 
 .section ul{max-width:68ch;margin-top:14px}
 .section ul li{
@@ -320,68 +338,50 @@ strong,b{font-weight:600;color:var(--ink)}
 }
 .lede strong{color:var(--ink);font-weight:600}
 
-/* ---------- cards ---------- */
+/* ---------- also built: full-width entries ---------- */
+/* these were a card grid, and one long entry stretched every other card in its
+   row to match. Each is now its own full-width block and takes the height its
+   own text needs. */
 
-.card-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:14px;
-}
-/* exactly four cards read better two-up than as a ragged 3 + 1 */
-.card-grid:has(> :nth-child(4):last-child){
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
-}
+.build-list{display:flex;flex-direction:column}
 
-.card{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  padding:20px 20px 18px;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  color:inherit;
-  transition:border-color .15s ease,background-color .15s ease,transform .15s ease;
+.build{
+  padding:24px 0 26px;
+  border-top:1px solid var(--line-soft);
 }
-a.card:hover{
-  border-color:var(--accent-line);
-  background:var(--canvas);
-  transform:translateY(-1px);
-  text-decoration:none;
-}
+.build:first-child{padding-top:0;border-top:0}
+.build:last-child{padding-bottom:0}
 
-.card h3{
-  margin:0 0 8px;
-  font-size:15.5px;
+.build h3{
+  margin:0 0 10px;
+  font-size:17px;
   font-weight:600;
   line-height:1.35;
-  letter-spacing:-.012em;
+  letter-spacing:-.014em;
   color:var(--ink);
 }
-a.card:hover h3{color:var(--accent)}
 
-.card p{
+.build p{
   margin:0;
   max-width:none;
-  font-size:14px;
-  line-height:1.55;
+  font-size:15px;
+  line-height:1.6;
   color:var(--ink-2);
 }
+.build p + p{margin-top:13px}
 
-.card .card-meta{
-  display:block;
-  margin-top:auto;
-  padding-top:13px;
-  border-top:1px solid var(--line-soft);
+.build .build-meta{
+  margin-top:15px;
+  max-width:none;
   font-family:var(--mono);
-  font-size:11px;
+  font-size:11.5px;
   line-height:1.7;
   letter-spacing:.02em;
   color:var(--ink-3);
   overflow-wrap:anywhere;
 }
-.card .card-meta a{color:var(--ink-2);letter-spacing:.02em;overflow-wrap:anywhere}
-.card .card-meta a:hover{color:var(--accent)}
+.build .build-meta a{color:var(--ink-2);overflow-wrap:anywhere}
+.build .build-meta a:hover{color:var(--accent)}
 
 /* ---------- tables ---------- */
 
@@ -603,7 +603,8 @@ p.muted{font-size:14px}
 
   .section{padding:34px 0}
   .lede{font-size:16.5px;padding-left:14px}
-  .card-grid{grid-template-columns:minmax(0,1fr)}
+  .build{padding:20px 0 22px}
+  .build h3{font-size:16px}
   .diagram{padding:16px 12px}
   .btn,.btn-ghost{padding:9px 14px}
   .site-foot{padding:26px 0 34px}
@@ -612,7 +613,7 @@ p.muted{font-size:14px}
 /* ---- bio: text + environmental portrait ---- */
 .bio{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 190px;
+  grid-template-columns:minmax(0,1fr) 210px;
   gap:34px;
   align-items:start;
 }
@@ -620,9 +621,14 @@ p.muted{font-size:14px}
 .bio-photo{margin:0}
 .bio-photo img{
   display:block;
+  /* the column is the portrait's width, so the photo, the contact card and the
+     meta lines below it all share one left and one right edge */
   width:100%;
+  aspect-ratio:1 / 1;
   height:auto;
-  border-radius:var(--r);
+  object-fit:cover;
+  object-position:50% 22%;
+  border-radius:50%;
   border:1px solid var(--line);
 }
 .photo-meta{
@@ -635,14 +641,45 @@ p.muted{font-size:14px}
 }
 .photo-meta a{color:var(--ink-2);border-bottom:1px solid var(--line)}
 .photo-meta a:hover{color:var(--accent);border-bottom-color:var(--accent-line);text-decoration:none}
+
+/* the address sat as the second of four mono lines and read as filing detail.
+   It is the one thing on the page a reader might act on. */
+.contact-card{
+  margin:12px 0 14px;
+  padding:11px 10px 12px;
+  background:var(--accent-soft);
+  border:1px solid var(--accent-line);
+  border-radius:var(--r);
+}
+.contact-label{
+  display:block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  font-weight:500;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+.photo-meta a.contact-mail{
+  display:block;
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:-.004em;
+  color:var(--ink);
+  border-bottom:0;
+  overflow-wrap:normal;
+}
+.photo-meta a.contact-mail:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:720px){
   .bio{grid-template-columns:minmax(0,1fr);gap:24px}
-  .bio-photo{max-width:190px}
+  .bio-photo{max-width:210px}
 }
 
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms !important;animation-duration:.01ms !important}
-  a.card:hover{transform:none}
 }
 
 /* ================= rolling demo reel ================= */
@@ -715,9 +752,16 @@ p.muted{font-size:14px}
   flex-wrap:wrap;
 }
 /* fixed so the bar does not change height as the reel rotates, which would
-   jog everything below it every time a demo hands over */
-.reel-label{font-size:14px;font-weight:600;color:var(--ink);flex:1 1 0;min-width:0;min-height:74px}
-.reel-label small{display:block;font-weight:400;font-size:12px;line-height:1.52;color:var(--ink-3);margin-top:3px}
+   jog everything below it every time a demo hands over. 118px is the tallest of
+   the four captions at the measure below — 74px was set against shorter copy and
+   had stopped holding, so the bar was jogging 19px on every handover. */
+.reel-label{font-size:14px;font-weight:600;color:var(--ink);flex:1 1 0;min-width:0;min-height:118px}
+/* the caption runs the full column, flush with the stage below it */
+.reel-label small{
+  display:block;font-weight:400;font-size:12px;line-height:1.52;
+  color:var(--ink-3);margin-top:3px;
+  text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:8 4 3;
+}
 .reel-dots{display:flex;gap:7px;flex:0 0 auto}
 .reel-dot{
   width:7px;height:7px;border-radius:50%;
@@ -744,23 +788,37 @@ p.muted{font-size:14px}
 }
 
 /* ================= single-page project sections ================= */
-.proj{padding:38px 0;border-top:1px solid var(--line)}
-.proj-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.proj{padding:38px 0 34px;border-top:1px solid var(--line)}
+/* Also-built follows the last project, and without this the boundary was 84px of blank
+   page with no rule across it */
+.proj + .section{border-top:1px solid var(--line);padding-top:38px}
+.proj .diagram{margin:18px 0 4px}
+.proj .diagram + p{margin-top:20px}
+/* the architecture figure sets the column width, and every text block reaches it, so
+   the section has one right edge from the title down to the tech chips */
+.proj-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .proj-head h2{margin:0;font-size:23px;letter-spacing:-.02em;line-height:1.2;text-transform:none}
-.proj-tag{
-  flex:0 0 auto;font-family:var(--mono);font-size:11.5px;
-  color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;
-}
-.proj-lede{
-  margin:12px 0 0;font-size:17px;line-height:1.5;color:var(--ink-2);
-  border-left:2px solid var(--accent-line);padding-left:14px;
-}
 .proj h3{
-  margin:24px 0 7px;font-size:12px;letter-spacing:.13em;
+  margin:26px 0 8px;font-size:12px;letter-spacing:.13em;
   text-transform:uppercase;color:var(--ink-3);font-family:var(--mono);font-weight:500;
 }
-.proj p{margin:0 0 8px;line-height:1.58}
-.proj ul{margin:0;padding:0;list-style:none}
-.proj ul li{position:relative;padding-left:15px;margin-bottom:7px;line-height:1.55;color:var(--ink-2)}
-.proj ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:1px;background:var(--accent-line)}
-.proj ul li b{color:var(--ink)}
+
+/* body copy: same size and same measure as the Also-built entries, so the page reads
+   at one text size throughout. Both were once different and the projects ran the full
+   832px column, which set a longer line than anything below it. */
+.proj p{
+  margin:0;
+  max-width:none;
+  font-size:15px;
+  line-height:1.62;
+  color:var(--ink-2);
+}
+.proj p + p{margin-top:13px}
+
+/* the lede stays a step up, and outranks .proj p on specificity */
+.proj .proj-lede{
+  margin:14px 0 0;max-width:none;
+  font-size:16.5px;line-height:1.55;color:var(--ink-2);
+  border-left:2px solid var(--accent-line);padding-left:14px;
+}
+.proj .chips{margin-top:22px}
