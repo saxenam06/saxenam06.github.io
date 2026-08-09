@@ -186,7 +186,8 @@ body{
 /* hero — the four capabilities as one closed cycle */
 .hero{margin:auto;text-align:center;max-width:640px;padding-bottom:30px}
 .hero-bolt{font-size:30px;color:var(--bolt);line-height:1;margin-bottom:14px}
-.hero h1{font-size:22px;letter-spacing:-.02em;font-weight:700;margin-bottom:20px}
+.hero h1{font-size:22px;letter-spacing:-.02em;font-weight:700;line-height:1.24;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--bolt)}
 
 .loop{
   position:relative;
@@ -677,6 +678,93 @@ body{
 
 
 <script>
+/* Pausable clock. The reel can freeze this demo where it stands and start it
+   again from the same instant: every pending timer keeps the time it still
+   owes, the video stops on its frame, and keyframe animations park. Patched
+   here rather than at each call site so nothing scheduled later escapes it. */
+(function () {
+  var NT = window.setTimeout, NI = window.setInterval,
+      NCT = window.clearTimeout, NCI = window.clearInterval;
+  /* well clear of the native id space, so a stray clear from before this ran
+     is passed through instead of cancelling one of ours by coincidence */
+  var recs = Object.create(null), seq = 1000000, paused = false, sheet = null, wake = [];
+
+  function fire(id, r) { delete recs[id]; r.fn(); }
+
+  window.setTimeout = function (fn, ms) {
+    var id = ++seq, r = { fn: fn, ms: +ms || 0, iv: false, h: null };
+    r.due = Date.now() + r.ms; recs[id] = r;
+    if (!paused) r.h = NT(function () { fire(id, r); }, r.ms);
+    return id;
+  };
+  window.setInterval = function (fn, ms) {
+    var id = ++seq, r = { fn: fn, ms: +ms || 0, iv: true, h: null };
+    recs[id] = r;
+    if (!paused) r.h = NI(fn, r.ms);
+    return id;
+  };
+  window.clearTimeout = function (id) {
+    var r = recs[id];
+    if (r) { if (r.h) NCT(r.h); delete recs[id]; } else if (id != null) NCT(id);
+  };
+  window.clearInterval = function (id) {
+    var r = recs[id];
+    if (r) { if (r.h) NCI(r.h); delete recs[id]; } else if (id != null) NCI(id);
+  };
+
+  function park(on) {
+    if (!sheet) {
+      sheet = document.createElement('style');
+      sheet.textContent = '.reel-frozen *,.reel-frozen *::before,.reel-frozen *::after' +
+                          '{animation-play-state:paused!important}';
+      (document.head || document.documentElement).appendChild(sheet);
+    }
+    document.documentElement.classList[on ? 'add' : 'remove']('reel-frozen');
+  }
+
+  window.__reelHold = function () {
+    if (paused) return;
+    paused = true;
+    var now = Date.now(), id, r;
+    for (id in recs) {
+      r = recs[id];
+      if (r.iv) NCI(r.h); else { NCT(r.h); r.ms = Math.max(0, r.due - now); }
+      r.h = null;
+    }
+    /* only media stopped here may be started again - one the demo paused on
+       purpose has to stay paused */
+    wake = [];
+    var m = document.querySelectorAll('video,audio');
+    for (var i = 0; i < m.length; i++) {
+      if (!m[i].paused) { wake.push(m[i]); try { m[i].pause(); } catch (e) {} }
+    }
+    park(true);
+  };
+
+  window.__reelPlay = function () {
+    if (!paused) return;
+    paused = false;
+    var now = Date.now();
+    Object.keys(recs).forEach(function (id) {
+      var r = recs[id];
+      if (r.iv) r.h = NI(r.fn, r.ms);
+      else { r.due = now + r.ms; r.h = NT(function () { fire(id, r); }, r.ms); }
+    });
+    wake.forEach(function (el) {
+      try { var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    });
+    wake = [];
+    park(false);
+  };
+
+  addEventListener('message', function (e) {
+    if (!e || !e.data) return;
+    if (e.data.reel === 'hold') window.__reelHold();
+    else if (e.data.reel === 'play') window.__reelPlay();
+  });
+})();
+</script>
+<script>
 /* ============ content grounded in the repo ============ */
 /* Same three asks as before — observation, cause, act — just tighter, so it
    types at a readable pace instead of a blur. */
@@ -897,8 +985,8 @@ const CAPABILITIES = [
        "Reads both reactors continuously and scores how close each one is to the unsafe set."],
   ["🔍","Root Cause Diagnosis",
        "Ranks fault hypotheses against the catalog and shows the evidence behind each score."],
-  ["⚗","Comparison of Controllers in Closed-loop",
-       "Comparison of safety-guaranteed controllers — control Lyapunov barrier functions over physics, RNN and PCRNN models — each rolled forward in closed loop from the current plant state, then ranked."],
+  ["⚗","Closed-loop Controller Comparison",
+       "Rolls every safety-guaranteed controller forward from the live plant state — control Lyapunov barrier functions over physics, RNN and partially connected RNN models — and ranks them on the margin they recover."],
   ["🎛","Live-Control Actuation",
        "Applies the winning controller to the running plant — gated on your approval."]
 ];
@@ -918,8 +1006,8 @@ function capCard(i){
 function heroHTML(){return `
 <div class="hero">
   <div class="hero-bolt">⚗</div>
-  <h1>Agentic Process Control</h1>
-  <div class="loop" role="list" aria-label="Continuous operating loop: live state monitoring, root cause diagnosis, comparison of controllers in closed-loop, live-control actuation, repeating">
+  <h1>Ask why the plant is <em>drifting</em>. The agent tests the fix before it reaches the plant.</h1>
+  <div class="loop" role="list" aria-label="Continuous operating loop: live state monitoring, root cause diagnosis, closed-loop controller comparison, live-control actuation, repeating">
     <svg class="ring" viewBox="0 0 400 264" preserveAspectRatio="none" aria-hidden="true">
       <ellipse cx="200" cy="132" rx="150" ry="96"
                fill="none" stroke="#2f9e79" stroke-opacity=".55"
@@ -949,14 +1037,14 @@ function userMsg(){return `
 function botThinking(){return `
 <div class="msg bot">
   <div class="avatar bot">⚗</div>
-  <div class="bubble"><div class="who">cstr-operator-copilot</div><div class="thinking">Thinking…</div></div>
+  <div class="bubble"><div class="who">process-control-copilot</div><div class="thinking">Thinking…</div></div>
 </div>`;}
 
 function botAnswer(){return `
 <div class="msg bot">
   <div class="avatar bot">⚗</div>
   <div class="bubble">
-    <div class="who">cstr-operator-copilot</div>
+    <div class="who">process-control-copilot</div>
     <p>${ANSWER_HTML}</p>
     <span class="evidence">📄 thr-9c41e2a7 · 31 steps · ${TOOL_TOTAL} MCP calls</span>
   </div>
@@ -1450,7 +1538,7 @@ function clearAll(){
   $("#composerInput")?.classList.remove("typing");
 }
 function stopPlay(){clearAll();looping=false;$("#playBtn").textContent="▶ play";}
-var REEL=/[?&]reel=1/.test(location.search),RSPD=REEL?0.28:1;function reelDone(){if(REEL&&window.parent!==window){try{parent.postMessage({asDemo:'done'},'*');}catch(e){}}}function at(ms,fn){timers.push(setTimeout(fn,Math.round(ms*RSPD)));}
+var REEL=/[?&]reel=1/.test(location.search),RSPD=REEL?0.36:1;function reelDone(){if(REEL&&window.parent!==window){try{parent.postMessage({asDemo:'done'},'*');}catch(e){}}}function at(ms,fn){timers.push(setTimeout(fn,Math.round(ms*RSPD)));}
 
 function autosize(el){
   if(!el) return;

@@ -463,12 +463,12 @@ body{font-family:var(--sans);background:#e8eae9;color:var(--ink);-webkit-font-sm
   <section class="prologue" id="prologue" aria-label="How a MATLAB repository becomes a natural-language interface">
     <div class="pro-head">
       <div class="pro-eyebrow">00 · ingest</div>
-      <h1 class="pro-h1">Ask for an <em>engineering outcome</em>, not a configuration.</h1>
-      <p class="pro-sub">A <b>deterministic pipeline</b> reads a MATLAB<sup>&reg;</sup> repository as it stands and builds an
-        <b>addressable knowledge graph</b> of every lever, observable and configuration axis — variant switches such as an
-        ideal joint against a real motor, named cases such as <i>Default</i>, <i>BoxFlip</i> or <i>Test&nbsp;Pivot</i>. On top of
-        it the <b>agent layer</b> retrieves from that graph which cases and variants exist and which levers are live in them,
-        settles the parameter values, runs them and answers the goal grounded in the simulation results.</p>
+      <h1 class="pro-h1">Ask for an <em>engineering outcome</em>. The agent configures the run.</h1>
+      <p class="pro-sub">A <b>deterministic pipeline</b> reads a MATLAB/Simscape repository as it stands and builds a
+        <b>knowledge graph</b> of every lever, observable and configuration axis — the variants, the test cases etc. The
+        agent takes the engineer&rsquo;s question in natural language, retrieves from the graph which test cases and variants exist
+        and which levers are live in them, determines the parameter values that meet the objective, runs them on a live MATLAB session and answers
+        grounded in the results.</p>
     </div>
 
     <div class="pro-stage">
@@ -528,8 +528,8 @@ body{font-family:var(--sans);background:#e8eae9;color:var(--ink);-webkit-font-sm
             <span class="cnt"><b id="cObs">0</b> observables</span>
             <span class="cnt"><b id="cCase">0</b> cases</span>
           </div>
-          <div class="st-note">Levers, observables, configuration axes, containment and couplings — each addressable,
-            each carrying its baseline and bounds.</div>
+          <div class="st-note">Levers, observables, configuration axes, containment and couplings — each retrievable by
+            name, each carrying its baseline and bounds.</div>
         </div>
       </div>
 
@@ -616,6 +616,93 @@ body{font-family:var(--sans);background:#e8eae9;color:var(--ink);-webkit-font-sm
   cae&#183;engineer is an independent project, not affiliated with or endorsed by The MathWorks, Inc.</span>
 </p>
 
+<script>
+/* Pausable clock. The reel can freeze this demo where it stands and start it
+   again from the same instant: every pending timer keeps the time it still
+   owes, the video stops on its frame, and keyframe animations park. Patched
+   here rather than at each call site so nothing scheduled later escapes it. */
+(function () {
+  var NT = window.setTimeout, NI = window.setInterval,
+      NCT = window.clearTimeout, NCI = window.clearInterval;
+  /* well clear of the native id space, so a stray clear from before this ran
+     is passed through instead of cancelling one of ours by coincidence */
+  var recs = Object.create(null), seq = 1000000, paused = false, sheet = null, wake = [];
+
+  function fire(id, r) { delete recs[id]; r.fn(); }
+
+  window.setTimeout = function (fn, ms) {
+    var id = ++seq, r = { fn: fn, ms: +ms || 0, iv: false, h: null };
+    r.due = Date.now() + r.ms; recs[id] = r;
+    if (!paused) r.h = NT(function () { fire(id, r); }, r.ms);
+    return id;
+  };
+  window.setInterval = function (fn, ms) {
+    var id = ++seq, r = { fn: fn, ms: +ms || 0, iv: true, h: null };
+    recs[id] = r;
+    if (!paused) r.h = NI(fn, r.ms);
+    return id;
+  };
+  window.clearTimeout = function (id) {
+    var r = recs[id];
+    if (r) { if (r.h) NCT(r.h); delete recs[id]; } else if (id != null) NCT(id);
+  };
+  window.clearInterval = function (id) {
+    var r = recs[id];
+    if (r) { if (r.h) NCI(r.h); delete recs[id]; } else if (id != null) NCI(id);
+  };
+
+  function park(on) {
+    if (!sheet) {
+      sheet = document.createElement('style');
+      sheet.textContent = '.reel-frozen *,.reel-frozen *::before,.reel-frozen *::after' +
+                          '{animation-play-state:paused!important}';
+      (document.head || document.documentElement).appendChild(sheet);
+    }
+    document.documentElement.classList[on ? 'add' : 'remove']('reel-frozen');
+  }
+
+  window.__reelHold = function () {
+    if (paused) return;
+    paused = true;
+    var now = Date.now(), id, r;
+    for (id in recs) {
+      r = recs[id];
+      if (r.iv) NCI(r.h); else { NCT(r.h); r.ms = Math.max(0, r.due - now); }
+      r.h = null;
+    }
+    /* only media stopped here may be started again - one the demo paused on
+       purpose has to stay paused */
+    wake = [];
+    var m = document.querySelectorAll('video,audio');
+    for (var i = 0; i < m.length; i++) {
+      if (!m[i].paused) { wake.push(m[i]); try { m[i].pause(); } catch (e) {} }
+    }
+    park(true);
+  };
+
+  window.__reelPlay = function () {
+    if (!paused) return;
+    paused = false;
+    var now = Date.now();
+    Object.keys(recs).forEach(function (id) {
+      var r = recs[id];
+      if (r.iv) r.h = NI(r.fn, r.ms);
+      else { r.due = now + r.ms; r.h = NT(function () { fire(id, r); }, r.ms); }
+    });
+    wake.forEach(function (el) {
+      try { var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    });
+    wake = [];
+    park(false);
+  };
+
+  addEventListener('message', function (e) {
+    if (!e || !e.data) return;
+    if (e.data.reel === 'hold') window.__reelHold();
+    else if (e.data.reel === 'play') window.__reelPlay();
+  });
+})();
+</script>
 <script>
 /* Transcribed from edit1.mp4. Run ids, elapsed, narration, blockers, confirmed facts,
    tool traces, answers and costs are as recorded. */
@@ -1149,7 +1236,7 @@ function clickFx(){cur.classList.add("click");
 
 /* ── timeline ──────────────────────────────────────────── */
 let timers=[],typer=null,ticker=null,looping=true;
-var REEL=/[?&]reel=1/.test(location.search),RSPD=REEL?0.28:1;function reelDone(){if(REEL&&window.parent!==window){try{parent.postMessage({asDemo:'done'},'*');}catch(e){}}}const at=(ms,fn)=>timers.push(setTimeout(fn,Math.round(ms*RSPD)));
+var REEL=/[?&]reel=1/.test(location.search),RSPD=REEL?0.36:1;function reelDone(){if(REEL&&window.parent!==window){try{parent.postMessage({asDemo:'done'},'*');}catch(e){}}}const at=(ms,fn)=>timers.push(setTimeout(fn,Math.round(ms*RSPD)));
 function clearAll(){timers.forEach(clearTimeout);timers=[];clearInterval(typer);typer=null;
   clearInterval(ticker);ticker=null;$("#composerInput")?.classList.remove("typing");}
 function stopPlay(){clearAll();looping=false;$("#playBtn").textContent="▶ play";hidePro();}
