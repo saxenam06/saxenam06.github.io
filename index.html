@@ -39,20 +39,23 @@
         <div class="bio-text">
           <p class="eyebrow">MANASVI SAXENA</p>
           <h1 class="hero-title">AI Engineer &mdash; Agentic Systems for Physics &amp; Engineering Simulation</h1>
-          <p class="hero-sub">15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management and predictive optimal control.</p>
-          <p class="hero-sub">Now building AI agents that plan and run that work, gated on an engineer&rsquo;s approval:</p>
+          <p class="hero-sub">15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management, and predictive optimal control.</p>
+          <p class="hero-sub">Now building AI agents that plan and execute that work, gated on an engineer&rsquo;s approval:</p>
           <ul class="hero-list">
-            <li>configure plant models and simulations</li>
-            <li>size and optimise a design to a stated objective</li>
-            <li>compare safety-guaranteed controllers on the live plant, switching to the best</li>
-            <li>automate engineering tools and workflows</li>
+            <li>configure simulation models and engineering studies</li>
+            <li>size and optimise designs to stated objectives</li>
+            <li>diagnose, compare and recommend safety-guaranteed controllers on live systems</li>
+            <li>automate engineering analysis tools and workflows</li>
           </ul>
         </div>
         <figure class="bio-photo">
           <img src="photos/profile.jpg" width="720" height="720" alt="Manasvi Saxena">
           <figcaption class="photo-meta">
+            <div class="contact-card">
+              <span class="contact-label">Get in touch</span>
+              <a class="contact-mail" href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a>
+            </div>
             Bangalore, India<br>
-            <a href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a><br>
             <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a><br>
             <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
           </figcaption>
@@ -71,21 +74,21 @@
 
           <div class="reel-slide is-active" data-src="engineering_simulations/UX_mockup.html"
                data-label="cae&middot;engineer"
-               data-sub="A deterministic pipeline reads a MATLAB/Simscape repository as it stands and builds a knowledge graph of every lever, observable and configuration axis &mdash; the variants, the test cases etc. The agent takes the engineer&rsquo;s question in natural language, retrieves from the graph which test cases and variants exist and which levers are live in them, determines the parameter values that meet the objective, runs them on a live MATLAB session and answers grounded in the results.">
+               data-sub="A deterministic pipeline ingests a MATLAB/Simscape repository and builds a knowledge graph of its test cases, variants, configuration axes, parameters, and observables. Given an engineering objective in natural language, the agent identifies the relevant configurations, determines the parameter values needed to meet the objective, executes the studies on a live MATLAB session, and returns conclusions grounded in simulation results.">
             <iframe title="cae-engineer demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="engineering_simulations/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the cae-engineer demo"></a>
           </div>
 
           <div class="reel-slide" data-src="process_control/UX_mockup.html"
                data-label="Process Control Copilot"
-               data-sub="Ask in natural language why a reactor is drifting toward its limits. The agent scores both reactors against the unsafe set as the plant runs, ranks the faults that would explain what it sees and shows the evidence behind each, rolls the available controllers forward in closed loop from the live plant state to see which one best recovers it from the unsafe state, then applies the winner to the running plant once you approve it.">
+               data-sub="Ask in natural language why a reactor is drifting toward its operating limits. As the plant runs, the agent continuously evaluates both reactors against their unsafe sets, ranks the faults most consistent with the observed behaviour, and presents the evidence behind each diagnosis. It then simulates the available controllers in closed loop from the current plant state, identifies the one that best restores safety margins, and recommends a switch. The change is applied to the running plant only after operator approval.">
             <iframe title="Process control demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="process_control/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the process control demo"></a>
           </div>
 
           <div class="reel-slide" data-src="energy_management/UX_mockup.html"
                data-label="Energy Copilot"
-               data-sub="State the requirement in natural language. The orchestrator works out the constraints it has to be met under &mdash; route, ambient, payload, starting state of charge &mdash; identifies the type of simulation that answers it &mdash; one run checked against its limits, a sweep of runs, or a constrained optimisation for the stated objective &mdash; and composes that run as an editable form of parameters and typed limits. A human signs it off, it runs, and the agent answers against the objective that was set: the headroom on each limit, the best point of a sweep, or the control strategy that meets the goal.">
+               data-sub="State the requirement in natural language. The orchestrator determines the operating conditions or constraints it must satisfy&mdash;route, ambient temperature, payload, and starting state of charge&mdash;then identifies the study needed to answer it: a single simulation checked against its limits, a parameter sweep, or a constrained optimisation. It composes the study as an editable plan of parameters and typed constraints, submits it for approval, executes it, and answers against the stated objective: feasibility margins, the optimal point of a sweep, or the control strategy that best achieves the goal.">
             <iframe title="Energy copilot demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="energy_management/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the energy copilot demo"></a>
           </div>
@@ -114,26 +117,21 @@
 
     <section class="proj" id="agentic-cae">
   <div class="proj-head">
-    <h2>Agentic cae&middot;engineer for a live MATLAB/Simscape estate</h2>
-    <span class="proj-tag">independent R&amp;D</span>
+    <h2>Agentic CAE Engineer for Simulation-Driven Design and Analysis</h2>
   </div>
 
-  <p class="proj-lede">A deterministic pipeline reads a MATLAB/Simscape repository as it stands and builds a knowledge graph of every lever, observable and configuration axis &mdash; the variants, the test cases etc. The agent takes the engineer&rsquo;s question in natural language, retrieves from the graph which test cases and variants exist and which levers are live in them, determines the parameter values that meet the objective, runs them on a live MATLAB session and answers grounded in the results.</p>
+  <p class="proj-lede">A deterministic pipeline ingests a MATLAB/Simscape repository and builds a knowledge graph of its test cases, variants, configuration axes, parameters, and observables. Given an engineering objective in natural language, the agent identifies the relevant configurations, determines the parameter values needed to meet the objective, executes the studies on a live MATLAB session, and returns conclusions grounded in simulation results.</p>
 
   <h3>The problem</h3>
-  <p>A simulation estate is only usable by the people who built it. Which parameter actually drives the model, which configurations are legal, what a result means &mdash; that knowledge sits with a handful of engineers, and anyone joining the project spends weeks recovering it. Even for the people who have that knowledge, a study or a requirement is turned into runs by hand: choose the test case, choose the variant, set each lever, check the combination is legal, then repeat that for every run the engineering outcome needs. The model itself is a poor guide: the same name can appear twice with only one copy connected to anything, so a change can be applied, run cleanly, and report a result that never happened.</p>
+  <p>Engineering simulation environments often contain years of accumulated models, variants, test cases, and configuration logic, yet much of the knowledge required to use them remains undocumented and accessible only to a small group of experts. This project addresses that challenge by combining knowledge-graph construction, agentic reasoning, and live simulation execution into a unified engineering copilot.</p>
 
   <h3>How it works</h3>
-  <ul>
-    <li><b>Point it at the repository.</b> Nothing is annotated or rewritten first. A deterministic pipeline reads the model as it stands and extracts which test cases and variants exist, which parameters are active in them, and what signals can be measured, then records it as the graph. The model does not say what variant a test case selects, so each one is run once and the pipeline records which variants it switches.</li>
-    <li><b>One tool surface.</b> Thirty-seven tools, grouped by what they reach: the graph, the live MATLAB session, and closed-form calculations on what a run measured. No tool carries a verdict, a threshold or a fix. Tools apply a typed configuration and its levers, run the simulation and return the measurements as raw channels and their ranges; others do the closed-form calculations on any completed run. The run itself reports completed, diverged or errored, which says the numbers are plausible and leaves the reading to the engineer. Tools read values from the live model, never from the graph, and the agent never writes MATLAB.</li>
-    <li><b>Skills.</b> Written sizing procedures &mdash; sizing a motor, sizing a belt. Each names when it applies and which tools to call in what order. The agent loads the one that fits before it acts, so the method comes from a procedure rather than from whatever it improvises, and the catalogue grows without touching the prompt.</li>
-    <li><b>Warm engines.</b> MATLAB sessions stay compiled and are routed by variant, so a parameter sweep returns to the session already warm on that configuration and rides Fast Restart instead of recompiling. Every override is read back from the live model, and drift fails the run.</li>
-    <li><b>Working memory.</b> What the agent carries between turns: the goal, the fixes a run has confirmed and what has been ruled out, the one thing blocking it now, the next step, and a note per run of what that configuration did. It is held outside the conversation, so trimming the transcript cannot reach it &mdash; each turn reseeds from this and the run ledger rather than from what was said.</li>
-  </ul>
+  <p>A deterministic analysis pipeline first ingests an existing MATLAB/Simscape repository and constructs a typed knowledge graph describing the simulation estate, including test cases, variants, configurable parameters, observables, and their relationships. No model modifications or annotations are required; the graph is generated directly from the repository as it exists.</p>
+
+  <p>At runtime, an agent accepts engineering objectives in natural language and uses the knowledge graph to determine which configurations, test cases, and parameters are relevant to the request. The agent retrieves applicable engineering procedures, identifies feasible configurations, executes studies on live MATLAB sessions, and grounds its conclusions in simulation results rather than static documentation.</p>
 
   <h3>Architecture</h3>
-  <p>Two halves. Offline and once per model, a deterministic pass turns the repository into a typed graph of what exists and what each thing connects to. At query time a cockpit hands one question to the orchestrator, whose per-turn agent carries its own tools, skills and middleware. Everything that agent can reach &mdash; the graph, the calculators, the MATLAB sessions &mdash; sits behind one door, and the sessions behind it stay compiled between runs.</p>
+  <p>The system exposes simulation capabilities through a structured tool layer spanning the knowledge graph, live MATLAB sessions, and post-processing calculations. Long-running MATLAB sessions remain compiled and are reused across studies, enabling parameter sweeps and iterative investigations to execute efficiently through Fast Restart rather than repeated recompilation.</p>
 
   <div class="diagram">
     <svg viewBox="0 0 900 676" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:680px" role="img" aria-labelledby="arch-t arch-d" font-family="var(--sans)">
@@ -292,6 +290,8 @@
     
   </div>
 
+  <p>To support multi-step engineering investigations, the agent maintains persistent working memory that records objectives, validated findings, rejected hypotheses, blockers, and run outcomes. This allows analyses to continue across conversations while preserving traceability and engineering context. The result is an engineering copilot that transforms simulation repositories from expert-only assets into accessible, queryable, and executable engineering knowledge systems.</p>
+
   <p class="chips"><span class="chip">Python 3.11</span><span class="chip">LangGraph</span><span class="chip">LangChain 1.x</span><span class="chip">MCP</span><span class="chip">MATLAB R2026a</span><span class="chip">Simulink</span><span class="chip">Simscape Multibody</span><span class="chip">MATLAB Engine for Python</span><span class="chip">FastAPI</span><span class="chip">React / TypeScript / Vite</span></p>
 
       <div class="links">
@@ -304,26 +304,25 @@
 
     <section class="proj" id="agentic-process-control">
   <div class="proj-head">
-    <h2>Process Control Copilot for a live chemical plant</h2>
-    <span class="proj-tag">independent R&amp;D</span>
+    <h2>Process Control Copilot for a Live Chemical Plant</h2>
   </div>
 
-  <p class="proj-lede">Ask in natural language why a reactor is drifting toward its limits. The agent scores both reactors against the unsafe set as the plant runs, ranks the faults that would explain what it sees and shows the evidence behind each, rolls the available controllers forward in closed loop from the live plant state to see which one best recovers it from the unsafe state, then applies the winner to the running plant once you approve it.</p>
+  <p class="proj-lede">Ask in natural language why a reactor is drifting toward its operating limits. As the plant runs, the agent continuously evaluates both reactors against their unsafe sets, ranks the faults most consistent with the observed behaviour, and presents the evidence behind each diagnosis. It then simulates the available controllers in closed loop from the current plant state, identifies the one that best restores safety margins, and recommends a switch. The change is applied to the running plant only after operator approval.</p>
 
   <h3>The problem</h3>
-  <p>An operator watching a reactor sees noisy sensors, not the true state. When something starts to drift, the questions are which fault explains it, whether the controller running now can hold the plant inside its safe set, and whether switching to another one is worth the disturbance. Answering that today means an engineer reading trends, running offline studies and deciding by hand, while the plant carries on moving.</p>
+  <p>Modern process operators must make control decisions using noisy sensor measurements rather than the true plant state. When a reactor begins drifting toward its operating limits, determining the underlying fault, assessing whether the active controller can maintain safety, and deciding whether a controller change is warranted often requires offline analysis and expert intervention. This project explores how an AI agent can assist those decisions while keeping the human operator in control.</p>
 
   <h3>How it works</h3>
-  <ul>
-    <li><b>Live plant.</b> A two-tank CSTR integrates in real time in a cloud pod and publishes noisy sensor readings at a fixed control step.</li>
-    <li><b>Five controllers.</b> A PID baseline and four model predictive controllers that each carry a control Lyapunov barrier function as a hard safety constraint &mdash; the term that holds the state out of the unsafe set. The model predictive controllers use models based either on the nonlinear physics or on one of two neural surrogates &mdash; a recurrent network (RNN) and a partially connected recurrent network (PCRNN) &mdash; whose CasADi forward pass stays differentiable inside the optimiser. One carries a different economic objective function.</li>
-    <li><b>Closed-loop comparison.</b> Before a switch is recommended, each candidate is rolled forward from the current plant state and scored on the safety margin it recovers and how long it takes.</li>
-    <li><b>Human approval.</b> The agent recommends a switch and shows the evidence behind it. The plant applies it once an operator approves; if the new controller fails to build, the running one continues.</li>
-    <li><b>Sensor-only agent.</b> The agent reads sensors, history and controller status. Ground truth and fault injection sit on the operator API, which it has no route to &mdash; so it never sees the scenario it is being asked to diagnose, and a ranking it produces cannot have come from reading the answer.</li>
-  </ul>
+  <p>The system is built around a real-time simulation of a two-tank continuous stirred-tank reactor (CSTR) running in a cloud environment. The plant publishes noisy sensor measurements at a fixed control interval, while an agent continuously monitors plant behavior, diagnoses likely causes of performance degradation, and evaluates available control strategies. The agent accepts natural-language queries such as why a reactor is drifting toward its limits and produces evidence-backed explanations based solely on the information available to an operator.</p>
+
+  <p>A portfolio of five controllers is available for evaluation, including a PID baseline and four model predictive controllers (MPCs) with Control Lyapunov Barrier Function (CLBF) constraints that explicitly enforce safety requirements. The MPC implementations use either first-principles process models or differentiable neural surrogate models, including recurrent neural networks (RNNs) and partially connected recurrent neural networks (PCRNNs), embedded directly within the optimization problem through CasADi. One controller additionally optimizes an economic objective alongside safety and control performance.</p>
+
+  <p>Before recommending a controller switch, the agent performs closed-loop rollouts from the current plant state using each candidate controller and compares their ability to restore safety margins and recover normal operation. Recommendations are accompanied by supporting evidence and remain subject to operator approval. If a selected controller cannot be successfully instantiated, the currently running controller continues uninterrupted.</p>
+
+  <p>A key design principle is information asymmetry. The agent has access only to sensor measurements, historical observations, and controller status. Ground-truth process states and fault-injection capabilities are isolated behind an operator-only interface protected by administrative credentials. As a result, fault diagnoses and controller recommendations must be inferred from observable behavior rather than privileged knowledge of the active scenario.</p>
 
   <h3>Architecture</h3>
-  <p>Two FastAPI layers over one running plant process, sharing a single in-memory state while the control loop steps the reactor in its own thread. One layer is everything the agent may see: the sensor readings, the history, the events and which controller is running, plus the single thing it is allowed to ask for &mdash; a switch. The other belongs to the operator: it injects the fault and returns the true state, and nothing on it opens without an admin credential. Approval is separated by credential rather than by layer, so the agent can recommend a switch, but only an operator&rsquo;s password applies it. A switch is a flag on the shared state, and the green path follows one across the diagram from the recommendation to the rebuilt controller. The databases only record what happened; no decision is ever read back out of them.</p>
+  <p>The architecture consists of two FastAPI services layered over a single running plant process that maintains shared in-memory state. The public agent-facing service exposes plant telemetry, event history, controller status, and a human-in-the-loop controller-switch request interface. A separate operator-facing service manages fault injection, scenario control, access to ground-truth process states, and approval of controller changes. Agent recommendations, operator actions, and plant telemetry are recorded for traceability, while the decision-making process itself remains isolated from historical outcomes.</p>
 
   <div class="diagram">
     <svg viewBox="0 0 900 736" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Architecture: a cloud pod runs the CSTR plant daemon, a scenario engine and a controller bank; it writes to two historians with different schemas, which are read by two separate API surfaces on ports 8000 and 8001; the agent service reads only the port 8000 surface, while the human operator sees ground truth through the operator tab. A green path follows a switch end to end: the agent recommends it with request_switch over the agent surface, POST /controller/switch; the pending switch is shown in the console and approved back on POST /controller/approve; the approved flag then sits on the shared plant state with no API between, and the control loop rebuilds the controller on its next tick.">
@@ -513,6 +512,8 @@
     
   </div>
 
+  <p>By combining fault diagnosis, safety-aware controller evaluation, model predictive control, and human-in-the-loop decision making, the Process Control Copilot demonstrates how AI agents can support real-time industrial operations without removing human oversight from safety-critical control actions.</p>
+
   <p class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">CasADi / IPOPT</span><span class="chip">TensorFlow</span><span class="chip">CLBF-MPC</span><span class="chip">LangGraph</span><span class="chip">deepagents</span><span class="chip">MCP / FastMCP</span><span class="chip">Neo4j</span><span class="chip">React / TypeScript</span></p>
 
       <div class="links">
@@ -524,25 +525,23 @@
 
     ﻿<section class="proj" id="agentic-energy">
   <div class="proj-head">
-    <h2>Agentic Energy Copilot for electric fleets</h2>
-    <span class="proj-tag">independent R&amp;D</span>
+    <h2>Agentic Energy Copilot for Electric Fleets</h2>
   </div>
 
-  <p class="proj-lede">State the requirement in natural language. The orchestrator works out the constraints it has to be met under &mdash; route, ambient, payload, starting state of charge &mdash; identifies the type of simulation that answers it &mdash; one run checked against its limits, a sweep of runs, or a constrained optimisation for the stated objective &mdash; and composes that run as an editable form of parameters and typed limits. A human signs it off, it runs, and the agent answers against the objective that was set: the headroom on each limit, the best point of a sweep, or the control strategy that meets the goal.</p>
+  <p class="proj-lede">State the requirement in natural language. The orchestrator determines the operating conditions or constraints it must satisfy&mdash;route, ambient temperature, payload, and starting state of charge&mdash;then identifies the study needed to answer it: a single simulation checked against its limits, a parameter sweep, or a constrained optimisation. It composes the study as an editable plan of parameters and typed constraints, submits it for approval, executes it, and answers against the stated objective: feasibility margins, the optimal point of a sweep, or the control strategy that best achieves the goal.</p>
 
   <h3>The problem</h3>
-  <p>A vehicle engineer is handed a requirement, not a simulation. The requirement usually arrives as a sentence &mdash; &ldquo;can this truck finish the route at full payload in 38&nbsp;&deg;C ambient, starting at 86% charge and never dropping below 20%&rdquo; &mdash; and turning it into runs is manual: choose the drive cycle, set the ambient, the payload and the starting state of charge, decide which signals the result is judged on and at what threshold, then repeat that for every run the engineering requirement needs. The model will execute whatever configuration it is handed, and says nothing about whether that configuration answers the requirement. State of charge, pack temperature, coolant behaviour, gradient and load all move together, so a requirement rarely resolves in one run; it becomes a short chain of them. A sweep or a DOE will execute that study once it is specified, but it cannot read the sentence: whether the answer is one run checked against its limits, a sweep across variants or a constrained optimisation, and what is held fixed while it varies, is still settled by the engineer.</p>
+  <p>Vehicle engineering requirements are typically expressed in terms of operational objectives rather than simulation configurations. Questions such as whether a vehicle can complete a route under specific ambient conditions, payload constraints, and battery state-of-charge limits must be translated into simulation studies before they can be answered. This project automates that translation process by combining natural-language understanding, simulation orchestration, and human-in-the-loop approval into a single workflow.</p>
 
   <h3>How it works</h3>
-  <ul>
-    <li><b>Inferring the study.</b> The agent reads the requirement alongside what the session already knows &mdash; the vehicle, the route, the scenario &mdash; and works out which study answers it: thermal, energy, range, diagnosis or optimisation. It does that before anything is composed. A feasibility requirement becomes one drive cycle checked against its limits; an optimisation becomes a sweep and a diff.</li>
-    <li><b>An editable plan.</b> The draft renders as a card &mdash; vehicle, route, starting state of charge, payload, and each limit as a named signal, comparator and value. Every field can be changed before it is signed.</li>
-    <li><b>Two exits.</b> Sign off and run, or adjust in words, which returns the correction for a redraft. Language edits the plan and never becomes the execution surface.</li>
-    <li><b>Traceable answers.</b> KPIs come back with units, checked against the limits that were signed, with the request hash embedded in the run reference.</li>
-  </ul>
+  <p>The system accepts engineering requirements in natural language and determines the type of analysis needed to answer them. Depending on the objective, the agent may compose a single feasibility study, a parameter sweep, a comparative investigation, or a constrained optimization problem. It automatically identifies the relevant operating conditions&mdash;including route, ambient temperature, payload, and battery state of charge&mdash;and converts them into a structured simulation plan.</p>
+
+  <p>Before execution, the proposed study is presented as an editable plan containing all assumptions, parameters, and acceptance criteria. Constraints are represented explicitly as typed limits consisting of a monitored signal, comparator, and threshold value. Engineers can modify any aspect of the study before approving execution, ensuring that natural language serves only as the specification interface and never as the execution surface.</p>
+
+  <p>Once approved, the agent orchestrates the required simulations using a vehicle thermal and energy model. It evaluates results against the signed constraints and returns objective-specific conclusions, including feasibility margins, optimal operating points from parameter sweeps, or control strategies that best satisfy the stated requirements. All reported metrics retain their engineering units and are traced back to the approved request through run provenance and request hashing.</p>
 
   <h3>Architecture</h3>
-  <p>The runtime half of cae&#183;engineer, pointed at a vehicle model. A console hands one question to the orchestrator, which infers the study the requirement calls for and composes the run that fits it. The per-turn agent reaches the simulation only through one tool layer, and only once the plan has been signed.</p>
+  <p>The architecture reuses the runtime framework developed for the CAE Engineer platform but applies it directly to vehicle energy and thermal simulations. An orchestrator interprets each requirement, infers the appropriate study type, and composes a simulation workflow using a fixed set of tools for route selection, drive-cycle execution, parameter exploration, constrained optimization, and KPI extraction. The simulation model remains isolated behind a human-approval gate, ensuring that no study is executed without explicit sign-off.</p>
 
   <div class="diagram">
         <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:680px" role="img" aria-labelledby="en-t en-d" font-family="var(--sans)">
@@ -629,6 +628,8 @@
     </svg>
   </div>
 
+  <p>By shifting the interaction from simulation setup to engineering intent, the Agentic Energy Copilot enables engineers to express requirements in the language of vehicle performance while automatically generating, executing, and evaluating the simulation studies needed to answer them.</p>
+
   <p class="chips"><span class="chip">LLM agent loop</span><span class="chip">Tool calling</span><span class="chip">Study inference</span><span class="chip">strategist / solver / verifier / narrator</span><span class="chip">Human-in-the-loop approval gate</span><span class="chip">Typed limit constraints</span><span class="chip">Unit-carrying KPIs</span><span class="chip">Request hashing / run provenance</span><span class="chip">Drive-cycle simulation</span><span class="chip">HTML / CSS / vanilla JS</span></p>
 
       <div class="links">
@@ -636,41 +637,199 @@
       </div>
     </section>
 
+    <section class="proj" id="agentic-workflow-automation">
+  <div class="proj-head">
+    <h2>Agentic GUI for Engineering Tool and Workflow Automation</h2>
+  </div>
+
+  <p class="proj-lede">Ask in natural language for the task that needs doing. The agent retrieves the closest procedures by meaning from a vector store built out of the tool&rsquo;s own documentation, composes them into a plan and shows it to you step by step, then acts &mdash; reading the live window at each step to resolve what to click, driving a real desktop engineering application with mouse and keyboard, and verifying before it moves on.</p>
+
+  <h3>The problem</h3>
+  <p>A significant portion of engineering workflows still relies on desktop applications that expose little or no programmatic interface. Common tasks such as converting measurement files, batch exporting data, and correlating logs often remain manual, while traditional GUI automation scripts are fragile and frequently break when application layouts change between software releases.</p>
+
+  <h3>How it works</h3>
+  <p>To address this challenge, an agentic GUI automation framework drives asammdf. Powered by a LangGraph agent, the system translates natural-language instructions into executable workflows. The agent retrieves the most relevant procedures from a vector database built from the application&rsquo;s documentation, allowing it to ground its actions in the tool&rsquo;s intended functionality rather than relying on hard-coded scripts.</p>
+
+  <p>During execution, the agent continuously interprets the live application state, using the current window contents to determine the appropriate actions and interface elements to interact with. This enables it to adapt to changes in layout and workflow context while maintaining reliable task execution.</p>
+
+  <h3>Architecture</h3>
+  <p>Two halves. Offline and once per tool version, a parser reads the asammdf documentation and turns each GUI procedure into a typed record &mdash; where it lives, its steps, its shortcut, what must be true before it runs, and what state it leaves behind &mdash; which an indexer embeds into a vector store. At run time a LangGraph state machine of seven nodes retrieves the closest procedures, plans, pauses for the operator, then executes step by step. Everything that reaches the desktop goes through one tool server, and what a run learns goes back into the same store the planner reads from.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 752" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:680px" role="img" aria-labelledby="gui-t gui-d" font-family="var(--sans)">
+      <title id="gui-t">Agentic GUI architecture</title>
+      <desc id="gui-d">Two halves. Offline and once per tool version, a parser reads the asammdf documentation and an indexer embeds the extracted patterns into a vector store. At run time a seven-node LangGraph state machine retrieves patterns, plans, takes a human review, then executes step by step; every action reaches the desktop only through one MCP tool server, and the live application is driven with mouse and keyboard. Failures attach a learning to the pattern that caused them and decay its trust score; a verified run is saved as a reusable skill.</desc>
+
+      <defs>
+        <marker id="gah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
+        </marker>
+        <marker id="gahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+        </marker>
+      </defs>
+
+      <text x="16" y="18" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">OFFLINE &#183; ONCE PER TOOL VERSION</text>
+
+      <rect x="16" y="28" width="192" height="58" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="30" y="48" font-size="11.5" font-weight="600" fill="var(--ink)">asammdf documentation</text>
+      <text x="30" y="64" font-size="8.5" fill="var(--ink-3)">fetched over HTTP, stripped to text</text>
+      <text x="30" y="76" font-size="8.5" fill="var(--ink-3)">no model file, no screen recording</text>
+
+      <line x1="208" y1="57" x2="240" y2="57" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#gah)"></line>
+
+      <rect x="240" y="28" width="270" height="58" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="254" y="48" font-size="11.5" font-weight="600" fill="var(--ink)">pattern extraction</text>
+      <text x="254" y="64" font-size="8.5" fill="var(--ink-2)">one typed record per GUI procedure &#183; where it lives,</text>
+      <text x="254" y="76" font-size="8.5" fill="var(--ink-2)">its steps, shortcut, prerequisites, end state, citation</text>
+
+      <line x1="510" y1="57" x2="542" y2="57" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#gah)"></line>
+
+      <rect x="542" y="28" width="322" height="58" rx="6" fill="var(--canvas)" stroke="var(--line)"></rect>
+      <text x="556" y="48" font-size="11.5" font-weight="600" fill="var(--ink)">catalog &#8594; vector store</text>
+      <text x="556" y="64" font-size="8.5" fill="var(--ink-2)">every pattern embedded and searchable by meaning</text>
+      <text x="556" y="76" font-size="8.5" fill="var(--ink-3)">each carries a trust score the runtime keeps updating</text>
+
+      <text x="16" y="112" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">RUNTIME &#183; ONE TASK IN WORDS</text>
+
+      <!-- the state machine -->
+      <rect x="16" y="122" width="494" height="376" rx="7" fill="var(--canvas)" stroke="var(--line)"></rect>
+      <text x="30" y="142" font-size="12.5" font-weight="600" fill="var(--ink)">LangGraph state machine</text>
+      <text x="30" y="156" font-size="9" fill="var(--ink-3)">seven nodes on one graph &#183; the task and its parameters stay separate</text>
+
+      <rect x="30" y="166" width="466" height="40" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="44" y="184" font-size="11" font-weight="600" fill="var(--ink)">retrieve</text>
+      <text x="44" y="197" font-size="8.5" fill="var(--ink-3)">the five closest procedures by meaning, learnings attached</text>
+
+      <rect x="30" y="214" width="466" height="52" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="44" y="232" font-size="11" font-weight="600" fill="var(--ink)">plan</text>
+      <text x="44" y="245" font-size="8.5" fill="var(--ink-2)">a verified skill first, then a cached plan, then the model</text>
+      <text x="44" y="257" font-size="8.5" fill="var(--ink-3)">every step records which procedure it came from, and takes paths as placeholders</text>
+
+      <rect x="30" y="274" width="466" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <text x="44" y="295" font-size="11" font-weight="600" fill="var(--ink)">review &#8212; the operator sees the plan before anything moves</text>
+
+      <rect x="30" y="316" width="466" height="52" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="44" y="334" font-size="11" font-weight="600" fill="var(--ink)">execute, one step at a time</text>
+      <text x="44" y="347" font-size="8.5" fill="var(--ink-2)">paths substituted, then the window is read and &#8220;the Open button&#8221; becomes a coordinate</text>
+      <text x="44" y="359" font-size="8.5" fill="var(--ink-3)">so a moved control is found again instead of clicked blind</text>
+
+      <rect x="30" y="376" width="228" height="46" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="44" y="394" font-size="11" font-weight="600" fill="var(--ink)">verify</text>
+      <text x="44" y="407" font-size="8.5" fill="var(--ink-3)">next step, or stop here</text>
+
+      <rect x="268" y="376" width="228" height="46" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="282" y="394" font-size="11" font-weight="600" fill="var(--ink)">on failure</text>
+      <text x="282" y="407" font-size="8.5" fill="var(--ink-3)">the run stops rather than guessing on</text>
+
+      <rect x="30" y="430" width="466" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <text x="44" y="451" font-size="11" font-weight="600" fill="var(--ink)">sign off &#8212; the operator confirms the task actually completed</text>
+
+      <text x="30" y="484" font-size="8.5" fill="var(--ink-3)">Green is the operator. Nothing runs before the first gate and nothing is learned before the second.</text>
+
+      <!-- the one door -->
+      <line x1="510" y1="342" x2="542" y2="342" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#gah)"></line>
+      <text x="526" y="334" font-size="8" fill="var(--ink-3)" text-anchor="middle">one call</text>
+
+      <rect x="542" y="122" width="322" height="376" rx="7" fill="var(--canvas)" stroke="var(--accent-line)"></rect>
+      <text x="556" y="142" font-size="12.5" font-weight="600" fill="var(--ink)">Desktop tool server &mdash; the one door</text>
+      <text x="556" y="156" font-size="9" fill="var(--ink-3)">fourteen tools, grouped by what they do</text>
+
+      <text x="556" y="184" font-size="9" font-weight="600" fill="var(--amber)">read the screen</text>
+      <text x="556" y="198" font-size="8.5" fill="var(--ink-2)">the window tree: every button, field, menu and its box</text>
+
+      <text x="556" y="226" font-size="9" font-weight="600" fill="var(--ink-2)">act on it</text>
+      <text x="556" y="240" font-size="8.5" fill="var(--ink-2)">click &#183; type &#183; key &#183; shortcut &#183; scroll &#183; drag &#183; move</text>
+
+      <text x="556" y="268" font-size="9" font-weight="600" fill="var(--ink-2)">manage the application</text>
+      <text x="556" y="282" font-size="8.5" fill="var(--ink-2)">launch &#183; switch &#183; resize &#183; clipboard &#183; wait</text>
+
+      <text x="556" y="318" font-size="8.5" fill="var(--ink-3)">the agent never sends a keystroke itself</text>
+      <text x="556" y="331" font-size="8.5" fill="var(--ink-3)">every action is a named tool with typed arguments</text>
+      <text x="556" y="344" font-size="8.5" fill="var(--ink-3)">and every one returns what happened</text>
+
+      <text x="556" y="376" font-size="9" font-weight="600" fill="var(--ink-2)">why it survives a release</text>
+      <text x="556" y="390" font-size="8.5" fill="var(--ink-3)">the plan names controls, not pixel positions</text>
+      <text x="556" y="403" font-size="8.5" fill="var(--ink-3)">the position is looked up on the window as it is now</text>
+
+      <line x1="703" y1="498" x2="703" y2="522" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#gah)"></line>
+
+      <!-- the live application -->
+      <rect x="16" y="522" width="848" height="72" rx="7" fill="var(--amber-soft)" stroke="var(--amber-line)"></rect>
+      <text x="30" y="544" font-size="12.5" font-weight="600" fill="var(--ink)">asammdf on the desktop &mdash; the live application</text>
+      <text x="30" y="560" font-size="9" fill="var(--ink-3)">the real program, driven with mouse and keyboard &#183; converting measurement files, batch exports, joining logs</text>
+      <text x="30" y="580" font-size="8.5" fill="var(--ink-3)">no plugin, no API, no scripting hook &#8212; the same surface a human operator uses</text>
+
+      <!-- the learning loop -->
+      <line x1="450" y1="594" x2="450" y2="610" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#gah)"></line>
+      <path d="M305 670 L305 692 L880 692 L880 57 L870 57" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#gahg)"></path>
+      <text x="876" y="330" font-size="8" fill="var(--accent)" text-anchor="middle" transform="rotate(-90 876 330)">what the run learns goes back</text>
+      <path d="M655 670 L655 692" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"></path>
+
+      <rect x="140" y="612" width="330" height="58" rx="6" fill="var(--bg)" stroke="var(--accent-line)"></rect>
+      <text x="154" y="632" font-size="11" font-weight="600" fill="var(--ink)">what a failed run leaves behind</text>
+      <text x="154" y="647" font-size="8.5" fill="var(--ink-2)">the error is attached to the procedure that suggested the step</text>
+      <text x="154" y="659" font-size="8.5" fill="var(--ink-3)">its trust score drops, and the next plan sees the mistake</text>
+
+      <rect x="490" y="612" width="330" height="58" rx="6" fill="var(--bg)" stroke="var(--accent-line)"></rect>
+      <text x="504" y="632" font-size="11" font-weight="600" fill="var(--ink)">what a signed-off run leaves behind</text>
+      <text x="504" y="647" font-size="8.5" fill="var(--ink-2)">the whole sequence is kept as a skill, with its parameters</text>
+      <text x="504" y="659" font-size="8.5" fill="var(--ink-3)">a close enough task reuses it and skips planning entirely</text>
+
+      <text x="16" y="722" font-size="9" fill="var(--ink-3)">Amber is the live application, green the operator and what the run teaches the catalog. Both loops close on the same store the planner reads from.</text>
+      <text x="16" y="738" font-size="9" fill="var(--ink-3)">Nothing reaches the desktop except through the tool server, so a step is always a named action on a named control.</text>
+    </svg>
+  </div>
+
+  <p>Verified operator interactions are captured and stored as reusable skills, allowing successful workflows to be replayed, refined, and shared across future tasks. The result is a more resilient and scalable approach to engineering software automation that combines documentation-aware reasoning, dynamic GUI interaction, and continuous skill accumulation.</p>
+
+  <p class="chips"><span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">ChromaDB</span><span class="chip">sentence-transformers</span><span class="chip">Pydantic schemas</span><span class="chip">Windows UI automation</span><span class="chip">Human-in-the-loop gates</span><span class="chip">Skill library</span></p>
+
+      <div class="links">
+        <a class="btn" href="asammdf_agent/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a>
+        <a class="btn-ghost" href="https://github.com/saxenam06/asammdf_agent" rel="noopener">asammdf_agent</a>
+      </div>
+    </section>
+
     <section class="section">
       <h2>Also built</h2>
-      <div class="card-grid">
-        <div class="card" id="gpu-thermal">
+      <div class="build-list">
+        <article class="build" id="gpu-thermal">
           <h3>Thermal control benchmark for AI racks</h3>
-          <p>Six controllers for a liquid-cooled GPU rack &mdash; PID, PPO, an MPC, the same MPC with its horizon switched by a spiking-network thermal-state classifier, and two MPC-distilled policies refined with GRPO and DAPO &mdash; each closed-loop against the same three-state thermal model. No controller wins outright. On a gradual workload ramp MPC holds the rack at temperature for a fraction of the actuator energy the others spend &mdash; 0.16&nbsp;W&middot;h of fan and pump work against 2.45&ndash;6&nbsp;W&middot;h &mdash; and under a sharp thermal spike the ordering reverses. Which controller is best depends on the disturbance it faces. The distilled policies are the computationally cheap ones: a single forward pass, where the others solve an optimisation at every step.</p>
-          <p class="card-meta">MPC distillation &middot; GRPO / DAPO &middot; <a href="https://github.com/saxenam06/DataCenterAgent" rel="noopener">github.com/saxenam06/DataCenterAgent</a></p>
-        </div>
-        <div class="card" id="agentic-workflow-automation">
-          <h3>Agentic GUI &mdash; engineering tool and workflow automation</h3>
-          <p>A lot of engineering work still happens in desktop tools that have no API &mdash; converting measurement files, batching exports, joining logs. It stays manual, or it gets scripted against fixed screen positions that break at the next release.</p>
-          <p>A LangGraph agent drives asammdf from natural language: it retrieves the closest procedures by meaning from a vector store built out of the tool&rsquo;s own documentation, reads the live window at each step to resolve what to click, and keeps a run the operator has verified as a reusable skill.</p>
-          <p class="card-meta"><a href="asammdf_agent/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a> &middot; <a href="https://github.com/saxenam06/asammdf_agent" rel="noopener">github.com/saxenam06/asammdf_agent</a></p>
-        </div>
-        <div class="card">
-          <h3>Agentic analytics over a thermal digital twin</h3>
-          <p>A rack digital twin accumulates runs, telemetry and configuration faster than anyone reads them, and every new question means another notebook.</p>
-          <p>One orchestrating ReAct agent over an MCP server of nineteen tools that only execute. The agent writes its own SQL, Python and Cypher, and asks the tools for the schema when it needs it. The same tools configure the twin, run it and compute the metrics, so the agent can generate the data as well as query it. Results pass between tools by path, so a follow-up question continues from the last answer. Each exploration writes its conclusions back to the knowledge graph, and the next one reads them.</p>
-          <p class="card-meta">LangGraph &middot; MCP &middot; Neo4j / Cypher &middot; <a href="https://github.com/saxenam06/DataCenterAgent/tree/singleAgent_DynamicWorkflow/superAgentic" rel="noopener">github.com/saxenam06/DataCenterAgent</a></p>
-        </div>
-        <div class="card">
-          <h3>Traffic prediction pipeline for predictive control</h3>
-          <p>The forecast a predictive planner needs. Offline, Spark encodes the categorical fields of the historical traffic, trains the model and writes the transformed records to PostgreSQL. At run time a Kafka topic carries live traffic and a Spark streaming job scores it with the saved model and its saved encodings, writing predictions to a table the planner reads. Spark on both paths is the point: a field is encoded the same way in training and in serving.</p>
-          <p class="card-meta"><a href="https://github.com/saxenam06/Traffic_Predictive_Model_Pipeline" rel="noopener">github.com/saxenam06/Traffic_Predictive_Model_Pipeline</a></p>
-        </div>
-        <div class="card">
-          <h3>Integrated planning and control, NMPC</h3>
-          <p>Lane tracking with moving-obstacle avoidance, planner and controller solved as one nonlinear program in CasADi rather than stacked as separate layers &mdash; with per-wheel load transfer carried in the formulation, so rollover enters as a constraint the solver must respect.</p>
-          <p class="card-meta"><a href="https://github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI" rel="noopener">github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI</a></p>
-        </div>
-        <div class="card">
-          <h3>Energy-efficient train trajectory optimisation</h3>
-          <p>Train trajectory optimisation by direct collocation in Yop/CasADi, under gradient, speed restrictions and traction limits: traction energy minimised against a fixed journey-time budget, quantifying what it costs to leave powertrain and battery losses out of the optimiser and model them only in the plant &mdash; about 11% on the same schedule.</p>
-          <p class="card-meta">CasADi &middot; YOP &middot; <a href="https://github.com/saxenam06/EEOCP_Vehicle_YOP" rel="noopener">github.com/saxenam06/EEOCP_Vehicle_YOP</a></p>
-        </div>
+          <p>Compared six controllers on the same liquid-cooled GPU rack: a PID controller, PPO, MPC, an adaptive MPC whose prediction horizon is extended by a spiking neural network when rack temperatures rise, and two neural policies distilled from MPC and further optimized using GRPO and DAPO. The controllers were evaluated under three operating scenarios: a ten-minute ramp to full load, an instantaneous load increase from 70% to 100%, and a cooling-system failure that severely reduced both airflow and coolant flow.</p>
+          <p>The MPC achieved the best performance when its internal model accurately represented the system dynamics. During the gradual load ramp, it maintained temperature control while consuming only 0.16&nbsp;Wh of actuator energy, whereas the other controllers required between 2.45 and 6&nbsp;Wh. However, the learned policies proved more robust when the model assumptions were violated. Under cooling-failure conditions, the MPC continued issuing commands based on expected flow responses that no longer occurred, resulting in a final temperature error of 23&deg;C&mdash;the largest deviation among all six controllers. In contrast, the GRPO- and DAPO-trained policies, having been exposed to such failures during training, limited the temperature error to 4.2&deg;C and 5.3&deg;C, respectively.</p>
+          <p>The learned policies also offer significant computational advantages. Each control action requires only a single forward pass, taking approximately 0.001&nbsp;ms per step. By comparison, the MPC must solve an optimization problem at every control interval, requiring roughly 1.3&nbsp;ms per step and typically necessitating dedicated computational hardware for deployment.</p>
+          <p class="build-meta">MPC distillation &middot; GRPO / DAPO &middot; <a href="https://github.com/saxenam06/DataCenterAgent" rel="noopener">github.com/saxenam06/DataCenterAgent</a></p>
+        </article>
+        <article class="build">
+          <h3>Agentic Analytics over a Thermal Digital Twin</h3>
+          <p>A rack-scale thermal digital twin generates simulation results, telemetry, and configuration data at a pace that far exceeds manual analysis. Traditionally, each new investigation requires custom notebooks, queries, and data-processing workflows, making exploration time-consuming and difficult to scale.</p>
+          <p>To address this, a single orchestrating ReAct agent runs over an MCP server exposing nineteen tools. The tools only execute; none of them decide. The agent first asks the server what exists &mdash; which controller telemetry files are available and what columns, row counts and time ranges they hold, what the knowledge-graph ontology contains, and which controllers, scenarios, fault types and scoring profiles the twin supports. It then writes the query itself: SQL, which the server runs against the chosen telemetry file loaded into an in-memory table; pandas, SciPy and scikit-learn code, which the server runs in a separate process; and Cypher, which the server runs against Neo4j. Because the schema is fetched at request time, the agent can work against data it has not seen before.</p>
+          <p>The same nineteen tools also drive the twin. The agent sets the controller, the scenario, the plant parameters and any injected fault &mdash; a coolant-flow or airflow limit given as a fraction of nominal capacity &mdash; runs the simulation, and reads back average and maximum rack temperature, thermal compliance and a weighted performance score, which it can recompute under a different scoring profile without rerunning. Every tool writes its output into the session directory and returns a path: the SQL result, the DataFrame an analysis produced, the plot, and the code that produced each. The next call takes that path as its input, so a follow-up question continues from the artifact instead of re-querying the raw telemetry.</p>
+          <p>To support cumulative learning, each investigation writes its findings back into a knowledge graph. Subsequent analyses can then retrieve and leverage this accumulated knowledge, allowing insights from earlier explorations to inform future reasoning and progressively improve the system&rsquo;s understanding of the digital twin.</p>
+          <p class="build-meta">LangGraph &middot; MCP &middot; Neo4j / Cypher &middot; <a href="https://github.com/saxenam06/DataCenterAgent/tree/singleAgent_DynamicWorkflow/superAgentic" rel="noopener">github.com/saxenam06/DataCenterAgent</a></p>
+        </article>
+        <article class="build">
+          <h3>Traffic Prediction Pipeline for Predictive Control</h3>
+          <p>Predictive control systems depend on accurate traffic forecasts delivered in real time. This project trains forecasting models over a large history of traffic counts using Spark MLlib, then integrates Kafka and Spark Structured Streaming to serve their predictions continuously to downstream planning and control applications.</p>
+          <p>Historical traffic data is processed offline using Apache Spark in two batch jobs. The first joins the hourly count records with the station inventory, averages the twenty-four hourly volumes for every station and direction of travel, and writes that historical profile to PostgreSQL. The second encodes ten categorical fields as one-hot index maps, saves those maps to disk, and trains twenty-four linear regression models with Spark MLlib &mdash; one for each hour of the day &mdash; on log-transformed volumes. Both the models and the encoding maps are preserved for use at inference time.</p>
+          <p>At runtime, live traffic data is ingested through a Kafka topic and processed by a Spark Structured Streaming pipeline. Each incoming record is transformed by the same feature-extraction function used during training, scored with the model belonging to the current hour, and written to a PostgreSQL table alongside the station&rsquo;s historical average for that hour and a derived congestion level. Predictive planners and control systems query that table directly.</p>
+          <p>Spark carries both halves of the pipeline. It trains the models over the full history offline and scores live records as they arrive, so the encoding maps written by the training job are the ones loaded by the streaming job and the feature-extraction code is shared between them &mdash; the predictions a planner reads are produced exactly as the model was trained to expect them.</p>
+          <p class="build-meta"><a href="https://github.com/saxenam06/Traffic_Predictive_Model_Pipeline" rel="noopener">github.com/saxenam06/Traffic_Predictive_Model_Pipeline</a></p>
+        </article>
+        <article class="build">
+          <h3>Integrated Planning and Control with Nonlinear MPC</h3>
+          <p>This project combines trajectory planning and vehicle control within a single nonlinear model predictive control (NMPC) framework, implemented using CasADi. Rather than treating planning and control as separate layers, both objectives are solved simultaneously as a unified optimization problem, enabling the controller to generate dynamically feasible trajectories while directly accounting for vehicle behavior.</p>
+          <p>The formulation addresses lane-tracking and moving-obstacle avoidance while incorporating a detailed vehicle dynamics model that captures per-wheel load transfer. This allows rollover risk to be represented explicitly as a constraint within the optimization problem, ensuring that safety limits are respected during aggressive maneuvers and obstacle avoidance scenarios. By integrating planning, control, and vehicle stability considerations into a single solver, the approach produces trajectories that are both safe and dynamically consistent.</p>
+          <p class="build-meta"><a href="https://github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI" rel="noopener">github.com/saxenam06/Integrated_Planning_Control_NMPC_CASADI</a></p>
+        </article>
+        <article class="build">
+          <h3>Energy-Efficient Train Trajectory Optimization</h3>
+          <p>This project investigates energy-optimal train operation through trajectory optimization using direct collocation in Yop and CasADi. The optimization framework computes speed and traction profiles that minimize energy consumption while satisfying a fixed journey-time requirement, track gradient profiles, speed limits, and traction constraints.</p>
+          <p>A key objective of the study is to quantify the impact of model fidelity on optimization outcomes. The optimized trajectories are compared against simulations that explicitly model powertrain and battery losses, revealing the performance penalty incurred when such losses are omitted from the optimization problem and represented only in the plant model. For the same schedule, modeling both loss sources inside the optimization reduces energy consumption by approximately 11% against an optimizer that ignores them, highlighting the importance of accurately capturing drivetrain efficiency within the control formulation.</p>
+          <p>The work demonstrates how optimal control techniques can be applied to balance operational efficiency and timetable adherence while providing insight into the trade-offs between model complexity and energy performance.</p>
+          <p class="build-meta">CasADi &middot; YOP &middot; <a href="https://github.com/saxenam06/EEOCP_Vehicle_YOP" rel="noopener">github.com/saxenam06/EEOCP_Vehicle_YOP</a></p>
+        </article>
       </div>
     </section>
 
