@@ -23,6 +23,7 @@
     </strong></a>
     <nav class="site-nav" aria-label="Primary">
       <span class="nav-prefix">Agentic</span>
+      <a href="#agentic-mechanical-design">Mechanical design</a>
       <a href="#agentic-cae">CAE</a>
       <a href="#agentic-process-control">Process control</a>
       <a href="#agentic-energy">Energy management</a>
@@ -72,7 +73,14 @@
       <div class="reel-stage" id="reel">
         <div class="reel-viewport" id="reelViewport">
 
-          <div class="reel-slide is-active" data-src="engineering_simulations/UX_mockup.html"
+          <div class="reel-slide is-active" data-src="cast_housing_design/UX_mockup.html"
+               data-label="fastcae&middot;core"
+               data-sub="State the requirements of a cast housing &mdash; its interfaces, keep-out zones, load cases, constraints and manufacturing rules. A concept explorer writes architectures that differ; a design agent builds one in Onshape&rsquo;s own features and iterates it with declared, deterministic tools &mdash; FE analysis on the GPU, topology and sizing optimisation, DFM checks on the B-rep &mdash; drawing each optimisation result as ribs until every constraint is met. The gallery then shows every design that meets them all, concept by concept, for the engineer to compare.">
+            <iframe title="fastcae-core demo" loading="lazy" scrolling="no"></iframe>
+            <a class="reel-cover" href="cast_housing_design/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the fastcae-core demo"></a>
+          </div>
+
+          <div class="reel-slide" data-src="engineering_simulations/UX_mockup.html"
                data-label="cae&middot;engineer"
                data-sub="A deterministic pipeline ingests a MATLAB/Simscape repository and builds a knowledge graph of its test cases, variants, configuration axes, parameters, and observables. Given an engineering objective in natural language, the agent identifies the relevant configurations, determines the parameter values needed to meet the objective, executes the studies on a live MATLAB session, and returns conclusions grounded in simulation results.">
             <iframe title="cae-engineer demo" loading="lazy" scrolling="no"></iframe>
@@ -108,12 +116,143 @@
         </div>
 
         <div class="reel-bar">
-          <span class="reel-hint" id="reelHint">four demos, end to end &mdash; click any frame for the full-length version</span>
+          <span class="reel-hint" id="reelHint">five demos, end to end &mdash; click any frame for the full-length version</span>
           <a class="reel-open" id="reelOpen" href="#" target="_blank" rel="noopener">Open full size &rarr;</a>
         </div>
       </div>
     </section>
 
+
+    <section class="proj" id="agentic-mechanical-design">
+  <div class="proj-head">
+    <h2>Agentic Mechanical Design: Cast Housings from Requirements to Verified Designs</h2>
+  </div>
+
+  <p class="proj-lede">The engineer states the requirements of a cast housing once: its interfaces, keep-out zones, load cases, constraints and the casting process&rsquo;s rules. A concept explorer writes architectures that differ; a design agent builds the one chosen in Onshape&rsquo;s own features and iterates it with declared, deterministic tools&mdash;FE analysis on the GPU, topology and sizing optimisation, DFM checks on the B-rep&mdash;until the physics says every constraint is met. Every call, its reason and its answer is kept, so every design can be traced.</p>
+
+  <h3>The problem</h3>
+  <p>A cast housing&rsquo;s architecture is usually fixed early, from one engineer&rsquo;s sketch, and then sized through slow loops between CAD and CAE. Alternative architectures are rarely explored, the reasons a design looks the way it does stay in people&rsquo;s heads, and manufacturability is checked late. This project gives the low-level design work&mdash;features, meshes, analyses, optimisations and rule checks&mdash;to agents, while the engineer states only what the part must do and the physics decides when a design is done.</p>
+
+  <h3>How it works</h3>
+  <p>The requirements are written in a small language of fundamental CAE elements&mdash;datum axes, cylinders held as interfaces or kept clear, reference points, named selections, a design space, load cases, responses, an objective and constraints&mdash;together with the material, the casting process and sixteen manufacturing rules. Every field declares its type, bounds and unit, and the requirements are binding: no agent and no tool can change a load, a support, a rule or a limit.</p>
+
+  <p>A concept explorer reads them and writes concepts that differ in how the case parts, how each part is cast, how load travels to the mounts, how the outline wraps the gears and how the housing is held. For the concept chosen, a design agent&mdash;Claude, in a clean headless session with a budget of time and Onshape calls&mdash;writes each revision as a tree of Onshape&rsquo;s own features and evaluates it: the build is meshed into TET10 elements and solved on the GPU, static and modal; a topology optimisation shows where material is needed, and the agent draws that result as ribs and bearing bosses; a sizing optimisation sets the declared sizes for least mass; the DFM check measures every manufacturing rule on the B-rep. No workflow is coded: the agent decides each step, and every tool answers with facts, never instructions.</p>
+
+  <h3>Architecture</h3>
+  <p>Each capability is a declared tool card with its own settings, reached through one command. The requirements, the settings and the record are data, and the code holds only mechanism, so a change to the requirements changes the designs with no code changed. A React and WebGL app reads the record back: the requirements, the runs, each design in 3D with its fields and its optimisation result, and a gallery that filters every design by how far it got.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 566" preserveAspectRatio="xMidYMid meet" width="100%" style="min-width:680px" role="img" aria-labelledby="fc-t fc-d" font-family="var(--sans)">
+      <title id="fc-t">fastcae-core architecture</title>
+      <desc id="fc-d">The engineer's requirements, binding on every agent and tool, feed a concept explorer that writes concepts that differ. For the concept picked, a design agent writes each design revision as Onshape features and drives declared, deterministic tools through one command: build in Onshape, mesh and solve on the GPU, topology and sizing optimisation, the DFM check on the B-rep and verify. The tools answer with facts. Every call, its reason and its answer, and every design, is kept in the run's record, which the app reads back.</desc>
+
+      <defs>
+        <marker id="fc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
+        </marker>
+      </defs>
+
+      <!-- ============================ ONCE PER PART ============================ -->
+      <rect x="16" y="26" width="868" height="150" rx="7" fill="var(--canvas)" stroke="var(--line)"></rect>
+      <text x="30" y="46" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">ONCE PER PART &#183; THE ENGINEER STATES IT</text>
+
+      <rect x="30" y="58" width="330" height="104" rx="6" fill="var(--accent-soft)" stroke="var(--accent-line)"></rect>
+      <text x="44" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">Requirements</text>
+      <text x="346" y="80" font-size="8.5" fill="var(--ink-3)" text-anchor="end">binding on every agent</text>
+      <text x="44" y="100" font-size="8.5" fill="var(--ink-2)">interfaces &#183; keep-outs &#183; design space &#183; datum axes</text>
+      <text x="44" y="114" font-size="8.5" fill="var(--ink-2)">load cases &#183; responses &#183; objective &#183; constraints</text>
+      <text x="44" y="128" font-size="8.5" fill="var(--ink-2)">material &#183; process &#183; sixteen manufacturing rules</text>
+      <text x="44" y="149" font-size="8" fill="var(--ink-3)">each field typed, bounded and in its unit</text>
+
+      <line x1="360" y1="110" x2="390" y2="110" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#fc-ah)"></line>
+
+      <rect x="392" y="58" width="478" height="104" rx="6" fill="var(--bg)" stroke="var(--line)"></rect>
+      <text x="406" y="80" font-size="12.5" font-weight="600" fill="var(--ink)">Concept explorer</text>
+      <text x="856" y="80" font-size="8.5" fill="var(--ink-3)" text-anchor="end">an agent &#183; calls no tool</text>
+      <text x="406" y="100" font-size="8.5" fill="var(--ink-2)">reads the requirements and the practice pages; writes concepts that differ in</text>
+      <text x="406" y="114" font-size="8.5" fill="var(--ink-2)">the parts and their split &#183; how each is cast &#183; the load path &#183; the outline &#183; the mounts</text>
+      <text x="406" y="140" font-size="8" fill="var(--ink-3)">a deep pot and a ribbed lid &#183; twin cups on legs &#183; three parts round a ring</text>
+
+      <!-- ============================ RUNTIME ============================ -->
+      <text x="30" y="206" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">RUNTIME &#183; ONE DESIGN AGENT PER CONCEPT</text>
+
+      <line x1="340" y1="162" x2="340" y2="218" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#fc-ah)"></line>
+      <text x="348" y="196" font-size="8" fill="var(--ink-3)">every limit, every rule</text>
+      <line x1="660" y1="162" x2="660" y2="218" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#fc-ah)"></line>
+      <text x="668" y="196" font-size="8" fill="var(--ink-3)">the concept picked</text>
+
+      <!-- the tools -->
+      <rect x="16" y="220" width="390" height="226" rx="7" fill="var(--canvas)" stroke="var(--line)"></rect>
+      <text x="30" y="242" font-size="12.5" font-weight="600" fill="var(--ink)">Declared tools</text>
+      <text x="392" y="242" font-size="8.5" fill="var(--ink-3)" text-anchor="end">each a card: its settings, its answer</text>
+
+      <text x="30" y="268" font-size="9" font-weight="600" fill="var(--accent)">build</text>
+      <text x="92" y="268" font-size="8.5" fill="var(--ink-2)">build &#183; new revision &#183; check design &#183; tessellate</text>
+      <text x="92" y="281" font-size="8" fill="var(--ink-3)">the part regenerated as one FeatureScript in Onshape</text>
+
+      <text x="30" y="306" font-size="9" font-weight="600" fill="var(--ink-2)">analyse</text>
+      <text x="92" y="306" font-size="8.5" fill="var(--ink-2)">mesh &#183; solve &#183; responses &#183; probe &#183; plot</text>
+      <text x="92" y="319" font-size="8" fill="var(--ink-3)">TET10 at 4 mm; static and modal, solved on the GPU</text>
+
+      <text x="30" y="344" font-size="9" font-weight="600" fill="var(--amber)">optimise</text>
+      <text x="92" y="344" font-size="8.5" fill="var(--ink-2)">topology optimisation &#183; sizing optimisation</text>
+      <text x="92" y="357" font-size="8" fill="var(--ink-3)">SIMP with GCMMA on 4 mm voxels; sizes set for least mass</text>
+
+      <text x="30" y="382" font-size="9" font-weight="600" fill="var(--ink-2)">check</text>
+      <text x="92" y="382" font-size="8.5" fill="var(--ink-2)">DFM check &#183; verify</text>
+      <text x="92" y="395" font-size="8" fill="var(--ink-3)">every manufacturing rule measured on the B-rep; verify: all rules and constraints</text>
+
+      <text x="30" y="428" font-size="8" fill="var(--ink-3)">deterministic: the same design always gives the same facts</text>
+
+      <!-- tool calls and their facts -->
+      <line x1="468" y1="300" x2="408" y2="300" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#fc-ah)"></line>
+      <text x="438" y="292" font-size="8" fill="var(--ink-3)" text-anchor="middle">tool calls</text>
+      <line x1="406" y1="340" x2="466" y2="340" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#fc-ah)"></line>
+      <text x="436" y="354" font-size="8" fill="var(--ink-3)" text-anchor="middle">facts</text>
+
+      <!-- the design agent -->
+      <rect x="470" y="220" width="414" height="226" rx="7" fill="var(--bg)" stroke="var(--accent-line)"></rect>
+      <text x="484" y="242" font-size="12.5" font-weight="600" fill="var(--ink)">Design agent</text>
+      <text x="870" y="242" font-size="8.5" fill="var(--ink-3)" text-anchor="end">Claude, headless, in its own folder</text>
+      <text x="484" y="266" font-size="8.5" fill="var(--ink-2)">a budget of time and Onshape calls</text>
+      <text x="484" y="280" font-size="8.5" fill="var(--ink-2)">writes each revision (d1, d2, &#8230;) as Onshape&#8217;s own features</text>
+      <text x="484" y="294" font-size="8.5" fill="var(--ink-2)">reads every answer, and each optimisation result as members</text>
+      <text x="484" y="308" font-size="8.5" fill="var(--ink-2)">draws them as ribs and bearing bosses; mends each fault named</text>
+      <text x="484" y="322" font-size="8.5" fill="var(--ink-2)">iterates until verify says done, or says what is still missing</text>
+
+      <rect x="484" y="336" width="386" height="26" rx="5" fill="var(--canvas)" stroke="var(--line)"></rect>
+      <text x="494" y="353" font-family="var(--mono)" font-size="8.5" fill="var(--ink)">tool.sh &lt;tool&gt; &lt;design&gt; --why "&lt;its reason, in a sentence&gt;"</text>
+
+      <text x="484" y="388" font-size="8" fill="var(--ink-3)">nothing orders its steps; no tool says what to do next</text>
+      <text x="484" y="402" font-size="8" fill="var(--ink-3)">it can never change a load, a support, a rule or a limit</text>
+
+      <!-- ============================ THE RECORD ============================ -->
+      <line x1="211" y1="446" x2="211" y2="474" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#fc-ah)"></line>
+
+      <rect x="16" y="476" width="390" height="70" rx="7" fill="var(--canvas)" stroke="var(--line)"></rect>
+      <text x="30" y="498" font-size="12.5" font-weight="600" fill="var(--ink)">Run record</text>
+      <text x="30" y="516" font-size="8.5" fill="var(--ink-2)">every call, its reason and its answer; every design and its facts</text>
+      <text x="30" y="532" font-size="8" fill="var(--ink-3)">kept as data, so each design traces back to the calls that made it</text>
+
+      <line x1="406" y1="511" x2="468" y2="511" stroke="var(--ink-3)" stroke-width="1.2" marker-end="url(#fc-ah)"></line>
+      <text x="437" y="503" font-size="8" fill="var(--ink-3)" text-anchor="middle">read back</text>
+
+      <rect x="470" y="476" width="414" height="70" rx="7" fill="var(--amber-soft)" stroke="var(--amber-line)"></rect>
+      <text x="484" y="498" font-size="12.5" font-weight="600" fill="var(--ink)">App</text>
+      <text x="870" y="498" font-size="8.5" fill="var(--ink-3)" text-anchor="end">React &#183; TypeScript &#183; WebGL</text>
+      <text x="484" y="516" font-size="8.5" fill="var(--ink-2)">the requirements &#183; the runs &#183; each design in 3D with its fields</text>
+      <text x="484" y="532" font-size="8.5" fill="var(--ink-2)">and optimisation result &#183; a gallery filtered by how far each got</text>
+    </svg>
+  </div>
+
+  <p>In the run the demo shows, the agent turned three topology optimisation results into ribs and reached a design that meets all five stiffness and frequency constraints at 6.34 kg; within its budget the manufacturing rules were not all met, and the demo says so. Across twenty-two runs of the same housing, with the same five constraints throughout, 23 designs from 11 runs meet every constraint, in concepts from twin cups on legs to three parts round a ring, and four of them also pass their run&rsquo;s manufacturing rules: a set of verified options for the engineer to compare, rather than a single answer.</p>
+
+  <p class="chips"><span class="chip">Python 3.12</span><span class="chip">Claude Code (headless agents)</span><span class="chip">Onshape REST API &#183; FeatureScript</span><span class="chip">gmsh (TET10)</span><span class="chip">CuPy &#183; cuDSS (GPU solve)</span><span class="chip">SIMP &#183; GCMMA</span><span class="chip">NumPy &#183; SciPy</span><span class="chip">React / TypeScript / Vite</span><span class="chip">WebGL</span></p>
+
+      <div class="links">
+        <a class="btn" href="cast_housing_design/UX_mockup.html" target="_blank" rel="noopener">Open the demo</a>
+      </div>
+    </section>
 
     <section class="proj" id="agentic-cae">
   <div class="proj-head">
@@ -851,7 +990,7 @@
 <script>
 (function () {
   var NATIVE_W = 1280, NATIVE_H = 800;
-  var FALLBACK = 60000;   // must exceed the longest demo (36.7s), or it truncates it
+  var FALLBACK = 60000;   // must exceed the longest demo (46.9s, fastcae-core), or it truncates it
 
   var stage    = document.getElementById('reel');
   var viewport = document.getElementById('reelViewport');
