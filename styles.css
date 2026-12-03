@@ -832,7 +832,7 @@ p.muted{font-size:14px}
 
 .lead{
   display:grid;
-  grid-template-columns:minmax(300px,380px) minmax(0,1fr);
+  grid-template-columns:minmax(300px,400px) minmax(0,1fr);
   gap:24px 44px;
   align-items:start;
   padding:24px 0 34px;
@@ -841,11 +841,17 @@ p.muted{font-size:14px}
 .lead .hero-title{font-size:clamp(25px,2.2vw,31px);line-height:1.16}
 .lead .hero-sub{font-size:14.5px}
 .lead .hero-list{font-size:14.5px;gap:5px}
+/* the offer in one sentence, a step up; the method closes the column, a step down */
+.lead .hero-lead{font-size:15.5px;line-height:1.5;color:var(--ink)}
+.lead .hero-method{margin-top:14px;font-size:13px;color:var(--ink-3)}
+/* each competency opens on its demo's section */
+.hero-list a{color:var(--ink);border-bottom:1px solid var(--accent-line)}
+.hero-list a:hover{color:var(--accent);border-bottom-color:var(--accent);text-decoration:none}
 
-/* the portrait and the ways to reach its owner, one line under the introduction */
+/* the portrait and the ways to reach its owner, under the title, so both are on the first screen */
 .who{
   display:flex;align-items:center;gap:13px;
-  margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft);
+  margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line-soft);
 }
 .who img{
   width:58px;height:58px;flex:0 0 auto;
