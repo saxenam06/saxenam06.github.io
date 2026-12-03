@@ -1031,6 +1031,7 @@
   var openEl = document.getElementById('reelOpen');
   var moreEl = document.getElementById('reelMore');
   var idx = 0, guard = null, token = 0, cycle = 0;
+  var picks = [];   // the introduction's competencies, each with the demo it plays
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Two ways the reel stops: the pointer resting on it, and the hold button.
@@ -1063,6 +1064,7 @@
     }
 
     slides.forEach(function (s, n) { s.classList.toggle('is-active', n === idx); });
+    picks.forEach(function (p) { p.li.classList.toggle('is-playing', p.n === idx); });
     [].forEach.call(dotsEl.children, function (d, n) {
       d.setAttribute('aria-selected', n === idx ? 'true' : 'false');
     });
@@ -1156,6 +1158,28 @@
   stage.addEventListener('mouseenter', function () { hovering = true; if (!touched) clearTimeout(guard); });
   stage.addEventListener('mouseleave', function () { hovering = false; resume(); });
   window.addEventListener('resize', fit);
+
+  // A competency in the introduction plays its demo: a click anywhere on its line is a click
+  // on its tab, and the reel is brought into view where it is not (on a narrow screen it sits
+  // below the list). Its link stays, so without this script it still leads to the section.
+  var bySection = {};
+  slides.forEach(function (s, n) { if (s.dataset.section) bySection[s.dataset.section] = n; });
+  [].forEach.call(document.querySelectorAll('.hero-list li'), function (li) {
+    var a = li.querySelector('a[href^="#"]');
+    var n = a ? bySection[a.getAttribute('href').slice(1)] : undefined;
+    if (n === undefined) return;
+    picks.push({ li: li, n: n });
+    li.classList.add('plays');
+    a.setAttribute('aria-controls', 'reel');
+    li.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (n !== idx) show(n);
+      var r = stage.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight) {
+        stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
+    });
+  });
 
   show(0);
 })();

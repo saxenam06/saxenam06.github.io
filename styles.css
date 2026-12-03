@@ -844,9 +844,16 @@ p.muted{font-size:14px}
 /* the offer in one sentence, a step up; the method closes the column, a step down */
 .lead .hero-lead{font-size:15.5px;line-height:1.5;color:var(--ink)}
 .lead .hero-method{margin-top:14px;font-size:13px;color:var(--ink-3)}
-/* each competency opens on its demo's section */
+/* each competency plays its demo in the reel: the whole line is the target, and the one
+   playing is marked the way its tab is */
 .hero-list a{color:var(--ink);border-bottom:1px solid var(--accent-line)}
-.hero-list a:hover{color:var(--accent);border-bottom-color:var(--accent);text-decoration:none}
+.hero-list a:hover{text-decoration:none}
+.hero-list li.plays{cursor:pointer;border-radius:4px;transition:color .15s ease}
+.hero-list li.plays:hover a,
+.hero-list li.is-playing a{color:var(--accent);border-bottom-color:var(--accent)}
+.hero-list li.is-playing{color:var(--ink)}
+.hero-list li.is-playing::before{transform:scale(1.6)}
+.hero-list li::before{transition:transform .2s ease}
 
 /* the portrait and the ways to reach its owner, under the title, so both are on the first screen */
 .who{
