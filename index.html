@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manasvi Saxena &mdash; AI Engineer, Agentic Systems for Physics &amp; Engineering Simulation</title>
-<meta name="description" content="Agentic AI over real solvers: an agent that runs MATLAB/Simscape models, a process-control copilot that diagnoses a running plant and switches its controller, and a benchmark of physics-based against AI-based controllers on a GPU rack. 15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management and predictive optimal control.">
+<title>Manasvi Saxena &mdash; AI Engineer, Agentic Systems for Engineering Design, Simulation &amp; Control</title>
+<meta name="description" content="Agentic AI over real engineering tools: a design agent that takes a cast housing from its requirements to verified designs in Onshape, an agent that runs MATLAB/Simscape studies, a process-control copilot that diagnoses a running plant and switches its controller, an energy copilot for electric fleets, and an agent that drives engineering software. 15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management and predictive optimal control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,48 +33,40 @@
 </header>
 
 <main id="top">
-  <div class="wrap">
-
-    <section class="hero">
-      <div class="bio">
-        <div class="bio-text">
-          <p class="eyebrow">MANASVI SAXENA</p>
-          <h1 class="hero-title">AI Engineer &mdash; Agentic Systems for Physics &amp; Engineering Simulation</h1>
-          <p class="hero-sub">15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management, and predictive optimal control.</p>
-          <p class="hero-sub">Now building AI agents that plan and execute that work, gated on an engineer&rsquo;s approval:</p>
-          <ul class="hero-list">
-            <li>configure simulation models and engineering studies</li>
-            <li>size and optimise designs to stated objectives</li>
-            <li>diagnose, compare and recommend safety-guaranteed controllers on live systems</li>
-            <li>automate engineering analysis tools and workflows</li>
-          </ul>
-        </div>
-        <figure class="bio-photo">
+  <!-- ============ the opening: who, what, and the demos playing beside it ============ -->
+  <!-- The demos are the point, so they share the first screen with the introduction: the
+       whole frame is in view on arrival, and the tabs under it name every capability. -->
+  <div class="wrap wide">
+    <section class="lead" aria-label="Introduction and live demonstrations">
+      <div class="lead-text">
+        <p class="eyebrow">MANASVI SAXENA</p>
+        <h1 class="hero-title">AI Engineer &mdash; Agentic Systems for Engineering Design, Simulation &amp; Control</h1>
+        <p class="hero-sub">15 years in modeling, simulation and control systems applied to NVH, vehicle dynamics, energy and thermal management, and predictive optimal control.</p>
+        <p class="hero-sub">Now building AI agents that plan and execute that work, held to the engineer&rsquo;s requirements and approval:</p>
+        <ul class="hero-list">
+          <li>design mechanical parts from requirements to verified CAD: concepts, FE analysis, topology and sizing optimisation, manufacturing checks</li>
+          <li>configure simulation models and engineering studies</li>
+          <li>size and optimise designs to stated objectives</li>
+          <li>diagnose, compare and recommend safety-guaranteed controllers on live systems</li>
+          <li>automate engineering analysis tools and workflows</li>
+        </ul>
+        <div class="who">
           <img src="photos/profile.jpg" width="720" height="720" alt="Manasvi Saxena">
-          <figcaption class="photo-meta">
-            <div class="contact-card">
-              <span class="contact-label">Get in touch</span>
-              <a class="contact-mail" href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a>
-            </div>
-            Bangalore, India<br>
-            <a href="https://github.com/saxenam06" rel="me noopener">github.com/saxenam06</a><br>
-            <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============================ rolling demo reel ============================ -->
-    <section class="reel-wrap" aria-label="Interactive demonstrations">
-      <div class="reel-head">
-        <div class="reel-label" id="reelLabel"></div>
+          <div class="who-meta">
+            <a class="contact-mail" href="mailto:manasvisaxena.ai@gmail.com">manasvisaxena.ai@gmail.com</a>
+            <span>Bangalore, India &middot; <a href="https://github.com/saxenam06" rel="me noopener">GitHub</a> &middot; <a href="https://www.linkedin.com/in/manasvi-saxena-4896b4427/" rel="me noopener">LinkedIn</a></span>
+          </div>
+        </div>
       </div>
 
+      <div class="lead-reel">
       <div class="reel-stage" id="reel">
         <div class="reel-viewport" id="reelViewport">
 
           <div class="reel-slide is-active" data-src="cast_housing_design/UX_mockup.html"
                data-label="fastcae&middot;core"
+               data-short="Mechanical design" data-section="agentic-mechanical-design"
+               data-brief="Requirements in, verified designs out: a design agent takes a cast housing from its requirements through concepts, Onshape CAD, FE analysis on the GPU, topology and sizing optimisation and manufacturing checks; the gallery shows every design that meets them all."
                data-sub="State the requirements of a cast housing &mdash; its interfaces, keep-out zones, load cases, constraints and manufacturing rules. A concept explorer writes architectures that differ; a design agent builds one in Onshape&rsquo;s own features and iterates it with declared, deterministic tools &mdash; FE analysis on the GPU, topology and sizing optimisation, DFM checks on the B-rep &mdash; drawing each optimisation result as ribs until every constraint is met. The gallery then shows every design that meets them all, concept by concept, for the engineer to compare.">
             <iframe title="fastcae-core demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="cast_housing_design/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the fastcae-core demo"></a>
@@ -82,6 +74,8 @@
 
           <div class="reel-slide" data-src="engineering_simulations/UX_mockup.html"
                data-label="cae&middot;engineer"
+               data-short="CAE" data-section="agentic-cae"
+               data-brief="An agent that turns an engineering objective into MATLAB/Simscape studies, guided by a knowledge graph of the model repository, runs them on a live session and answers from the results."
                data-sub="A deterministic pipeline ingests a MATLAB/Simscape repository and builds a knowledge graph of its test cases, variants, configuration axes, parameters, and observables. Given an engineering objective in natural language, the agent identifies the relevant configurations, determines the parameter values needed to meet the objective, executes the studies on a live MATLAB session, and returns conclusions grounded in simulation results.">
             <iframe title="cae-engineer demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="engineering_simulations/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the cae-engineer demo"></a>
@@ -89,6 +83,8 @@
 
           <div class="reel-slide" data-src="process_control/UX_mockup.html"
                data-label="Process Control Copilot"
+               data-short="Process control" data-section="agentic-process-control"
+               data-brief="Diagnoses why a running reactor drifts toward its limits, simulates the available controllers from the plant&rsquo;s current state and recommends a switch, applied only after operator approval."
                data-sub="Ask in natural language why a reactor is drifting toward its operating limits. As the plant runs, the agent continuously evaluates both reactors against their unsafe sets, ranks the faults most consistent with the observed behaviour, and presents the evidence behind each diagnosis. It then simulates the available controllers in closed loop from the current plant state, identifies the one that best restores safety margins, and recommends a switch. The change is applied to the running plant only after operator approval.">
             <iframe title="Process control demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="process_control/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the process control demo"></a>
@@ -96,6 +92,8 @@
 
           <div class="reel-slide" data-src="energy_management/UX_mockup.html"
                data-label="Energy Copilot"
+               data-short="Energy management" data-section="agentic-energy"
+               data-brief="Turns a fleet requirement into the study that answers it&mdash;a checked simulation, a parameter sweep or a constrained optimisation&mdash;runs it on approval and answers against the objective."
                data-sub="State the requirement in natural language. The orchestrator determines the operating conditions or constraints it must satisfy&mdash;route, ambient temperature, payload, and starting state of charge&mdash;then identifies the study needed to answer it: a single simulation checked against its limits, a parameter sweep, or a constrained optimisation. It composes the study as an editable plan of parameters and typed constraints, submits it for approval, executes it, and answers against the stated objective: feasibility margins, the optimal point of a sweep, or the control strategy that best achieves the goal.">
             <iframe title="Energy copilot demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="energy_management/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the energy copilot demo"></a>
@@ -104,23 +102,31 @@
 
           <div class="reel-slide" data-src="asammdf_agent/UX_mockup.html"
                data-label="Agentic GUI &mdash; engineering tool and workflow automation"
+               data-short="Workflow automation" data-section="agentic-workflow-automation"
+               data-brief="Plans an engineering tool&rsquo;s task from the tool&rsquo;s own documentation, then drives the real desktop application with mouse and keyboard, verifying each step before the next."
                data-sub="Ask in natural language for the task that needs doing. The agent retrieves the closest procedures by meaning from a vector store built out of the tool&rsquo;s own documentation, composes them into a plan and shows it to you step by step, then acts &mdash; reading the live window at each step to resolve what to click, driving a real desktop engineering application with mouse and keyboard, and verifying before it moves on.">
             <iframe title="Agentic GUI demo" loading="lazy" scrolling="no"></iframe>
             <a class="reel-cover" href="asammdf_agent/UX_mockup.html" target="_blank" rel="noopener" aria-label="Open the Agentic GUI demo"></a>
           </div>
         </div>
+      </div>
 
-        <div class="reel-controls">
-          <button class="reel-play" id="reelPlay" type="button" aria-pressed="false"></button>
-          <div class="reel-dots" id="reelDots" role="tablist" aria-label="Choose a demo"></div>
-        </div>
-
-        <div class="reel-bar">
-          <span class="reel-hint" id="reelHint">five demos, end to end &mdash; click any frame for the full-length version</span>
-          <a class="reel-open" id="reelOpen" href="#" target="_blank" rel="noopener">Open full size &rarr;</a>
+      <div class="reel-tabs">
+        <button class="reel-play" id="reelPlay" type="button" aria-pressed="false"></button>
+        <div class="reel-dots" id="reelDots" role="tablist" aria-label="Choose a demo"></div>
+      </div>
+      <div class="reel-caption">
+        <div class="reel-label" id="reelLabel"></div>
+        <div class="reel-links">
+          <a class="reel-more" id="reelMore" href="#agentic-mechanical-design">How it works</a>
+          <a class="reel-open" id="reelOpen" href="#" target="_blank" rel="noopener">Open full size</a>
         </div>
       </div>
+      </div>
     </section>
+  </div>
+
+  <div class="wrap">
 
 
     <section class="proj" id="agentic-mechanical-design">
@@ -1000,6 +1006,7 @@
   var label  = document.getElementById('reelLabel');
   var dotsEl = document.getElementById('reelDots');
   var openEl = document.getElementById('reelOpen');
+  var moreEl = document.getElementById('reelMore');
   var idx = 0, guard = null, token = 0, cycle = 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1038,8 +1045,9 @@
     });
 
     var s = slides[idx];
-    label.innerHTML = s.dataset.label + '<small>' + s.dataset.sub + '</small>';
+    label.innerHTML = s.dataset.label + '<small>' + (s.dataset.brief || s.dataset.sub) + '</small>';
     openEl.setAttribute('href', s.dataset.src);
+    if (moreEl && s.dataset.section) moreEl.setAttribute('href', '#' + s.dataset.section);
     fit();
 
     // a fresh query string forces a real reload; an identical src is a no-op
@@ -1082,11 +1090,13 @@
   });
 
   slides.forEach(function (s, n) {
+    // a tab a capability, named: the row is the page's index of what is on it
     var d = document.createElement('button');
-    d.className = 'reel-dot';
+    d.className = 'reel-tab';
     d.type = 'button';
     d.setAttribute('role', 'tab');
-    d.setAttribute('aria-label', s.dataset.label);
+    d.textContent = s.dataset.short || s.dataset.label;
+    d.title = d.textContent === s.dataset.label ? '' : s.dataset.label.replace(/&mdash;/g, '—');
     d.addEventListener('click', function () { show(n); });
     dotsEl.appendChild(d);
   });
