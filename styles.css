@@ -903,8 +903,34 @@ p.muted{font-size:14px}
 .reel-more:hover{color:var(--accent);text-decoration:none}
 .reel-caption .reel-open{margin-left:0}
 
+/* credentials close the introduction, quiet */
+.hero-creds{margin-top:12px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--ink-3)}
+
+/* how I can help: the whole profile under the opening, one entry an area, its tools under it */
+.help{padding:4px 0 34px;border-top:1px solid var(--line)}
+.help h2{
+  margin:22px 0 16px;font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 36px;margin:0}
+.help-item{min-width:0;padding-left:14px;border-left:2px solid var(--accent-line)}
+.help-item dt{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);margin-bottom:6px}
+.help-item dd{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.help-item dd.help-tools{margin-top:8px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--ink-3)}
+
+/* Wide: who and what on the left, the reel beside them. Narrow: who, then the reel, then what,
+   so the demo is never below the whole introduction. */
+.lead{grid-template-areas:"head reel" "body reel";grid-template-rows:auto 1fr}
+.lead-head{grid-area:head;min-width:0}
+.lead-body{grid-area:body;min-width:0}
+.lead-body > :first-child{margin-top:0}
+.lead-reel{grid-area:reel}
+/* the introduction runs longer than the reel: the reel stays in view beside it while it is read */
+@media (min-width:1101px){
+  .lead-reel{position:sticky;top:78px;align-self:start}
+}
 @media (max-width:1100px){
-  .lead{grid-template-columns:minmax(0,1fr);gap:22px}
+  .lead{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "reel" "body";grid-template-rows:auto;gap:22px}
 }
 @media (max-width:720px){
   .lead{padding:20px 0 26px}
